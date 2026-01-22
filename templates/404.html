@@ -1,0 +1,116 @@
+{% extends 'base.html' %}
+{% block title %}Page Not Found{% endblock %}
+
+{% block extra_css %}
+<style>
+  .error-container {
+    min-height: 60vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 80px 20px;
+  }
+
+  .error-code {
+    font-size: 150px;
+    font-weight: 700;
+    font-family: 'Geist', sans-serif;
+    color: #31F995;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  .error-title {
+    font-size: 40px;
+    font-weight: 500;
+    color: #28282A;
+    margin-bottom: 16px;
+  }
+
+  .error-message {
+    font-size: 20px;
+    color: #666;
+    margin-bottom: 40px;
+    max-width: 500px;
+  }
+
+  .error-btn {
+    display: inline-block;
+    padding: 16px 40px;
+    background-color: #4D9EFD;
+    color: white;
+    font-family: 'Geist', sans-serif;
+    font-weight: 600;
+    font-size: 14px;
+    text-transform: uppercase;
+    border-radius: 100px;
+    text-decoration: none;
+    transition: background-color 0.2s;
+  }
+
+  .error-btn:hover {
+    background-color: #3d8ee6;
+  }
+
+  /* Responsive styles */
+  @media (max-width: 767px) {
+    .error-container {
+      padding: 60px 20px;
+      min-height: 50vh;
+    }
+
+    .error-code {
+      font-size: 100px;
+      margin-bottom: 16px;
+    }
+
+    .error-title {
+      font-size: 28px;
+      margin-bottom: 12px;
+    }
+
+    .error-message {
+      font-size: 16px;
+      margin-bottom: 32px;
+    }
+
+    .error-btn {
+      padding: 14px 32px;
+      font-size: 13px;
+    }
+  }
+
+  @media (max-width: 479px) {
+    .error-container {
+      padding: 40px 16px;
+    }
+
+    .error-code {
+      font-size: 80px;
+    }
+
+    .error-title {
+      font-size: 24px;
+    }
+
+    .error-message {
+      font-size: 15px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<main>
+  <div class="error-container">
+    <div class="error-code">404</div>
+    <h1 class="error-title">Page Not Found</h1>
+    <p class="error-message">
+      The page you're looking for doesn't exist or has been moved. Let's get you back on track.
+    </p>
+    <a href="{{ url_for('index') }}" class="error-btn">Go to Homepage</a>
+  </div>
+</main>
+{% endblock %}

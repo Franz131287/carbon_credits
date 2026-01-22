@@ -1,0 +1,1148 @@
+{% extends 'base.html' %}
+{% block title %}Portfolio{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     PORTFOLIO - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  /* User menu positioning (specific override) */
+  .user-menu {
+    justify-content: center;
+  }
+
+  .user-menu img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .user-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    border-radius: 5px;
+    padding: 9px;
+    width: 173px;
+  }
+
+  .user-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 61px;
+    height: 1px;
+    background-color: #FFFDF4;
+  }
+
+  /* Hero Section Layout */
+  .hero-section {
+    position: relative;
+    margin-bottom: 0;
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 10;
+  }
+
+  .hero-gradient-wrapper {
+    position: relative;
+    margin-right: 80px;
+  }
+
+  /* Hero gradient */
+  .hero-gradient {
+    background: linear-gradient(135deg, #7A5AF0 0%, #57B3EC 100%);
+    border-radius: 10px;
+    height: 380px;
+    position: relative;
+  }
+
+  .green-background {
+    position: absolute;
+    right: 117px;
+    top: 0;
+    width: 350px;
+    height: calc(100% + 80px);
+    transform: translateY(-80px);
+    background-color: #31F995;
+    border-radius: 10px 10px 0 0;
+    z-index: 1;
+  }
+
+  /* Content Section Layout */
+  .content-section {
+    position: relative;
+    min-height: 200px;
+  }
+
+  /* Green sidebar extending from hero to stats */
+  .stats-sidebar {
+    position: absolute;
+    right: 117px;
+    top: -320px;
+    width: 350px;
+    background-color: #31F995;
+    height: 520px;
+    border-radius: 10px 10px 0 0;
+    z-index: 0;
+  }
+
+  /* Company card */
+  .company-card {
+    background-color: #FFFDF4;
+    padding: 40px 0;
+  }
+
+  /* Stats grid - 3 cards in a row */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 350px;
+    gap: 0;
+    padding: 40px 0;
+    position: relative;
+    align-items: start;
+  }
+
+  /* Stats cards */
+  .stats-card {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .stats-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover;
+  }
+
+  .stats-card-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .stats-card-label {
+    font-size: 24px;
+    color: #28282A;
+  }
+
+  .stats-card-value {
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Jost';
+    color: #28282A;
+  }
+
+  .stats-card-unit {
+    font-size: 20px;
+    font-family: 'Jost';
+    color: #28282A;
+    margin-left: 8px;
+  }
+
+  /* Total emissions offset - on green sidebar */
+  .total-offset {
+    padding-left: 20px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px;
+  }
+
+  .total-offset-label {
+    font-size: 24px;
+    color: #28282A;
+    white-space: nowrap;
+  }
+
+  .total-offset-value {
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Jost';
+    color: #28282A;
+  }
+
+  .total-offset-unit {
+    font-size: 20px;
+    font-family: 'Jost';
+    color: #28282A;
+    margin-left: 8px;
+  }
+
+  /* Table Filter Headers */
+  .table-filters {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 0;
+  }
+
+  .filter-btn {
+    background-color: #4D9EFD;
+    color: white;
+    padding: 0 24px;
+    border-radius: 10px 10px 0 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    position: relative;
+    transition: background-color 0.2s;
+    flex: 1;
+    height: 70px;
+  }
+
+  .filter-btn:hover {
+    background-color: #3d8ee6;
+  }
+
+  /* Filter icon */
+  .filter-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* Table wrapper for borders */
+  .table-wrapper {
+    border: 1px solid rgba(40, 40, 42, 0.5);
+    border-top: none;
+  }
+
+  /* Table bottom bar */
+  .table-bottom-bar {
+    height: 14px;
+    background-color: #28282A;
+    border-radius: 0 0 10px 10px;
+    width: 100%;
+  }
+
+  /* Order history table */
+  .order-table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .order-table th {
+    background-color: #4D9EFD;
+    color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    padding: 20px 24px;
+    text-align: left;
+  }
+
+  .order-table td {
+    padding: 20px 24px;
+    font-size: 20px;
+    color: #28282A;
+    border-bottom: 1px solid rgba(40, 40, 42, 0.5);
+    text-align: center;
+  }
+
+  .order-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .order-table tbody tr:hover {
+    background-color: rgba(77, 158, 253, 0.05);
+  }
+
+  .transaction-link {
+    color: #4D9EFD;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .transaction-link:hover {
+    text-decoration: underline;
+  }
+
+  /* Status badges */
+  .status-badge {
+    display: inline-block;
+    padding: 10px 24px;
+    border-radius: 10px;
+    font-size: 18px;
+    font-weight: 500;
+    font-family: 'Geist', sans-serif;
+    text-transform: uppercase;
+  }
+
+  .status-credited {
+    background-color: #31F995;
+    color: #28282A;
+  }
+
+  .status-cancelled {
+    background-color: #FF5B5E;
+    color: #28282A;
+  }
+
+  .status-pending {
+    background-color: #FFD24B;
+    color: #28282A;
+  }
+
+  .status-validated {
+    background-color: #31F995;
+    color: #28282A;
+  }
+
+  /* Pagination */
+  .pagination-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    font-family: 'Jost', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+  }
+
+  .page-size-select {
+    border: 1px solid #28282A;
+    border-radius: 10px;
+    padding: 8px 16px;
+    font-family: 'Jost', sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .pagination-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .pagination-controls span {
+    padding: 0 12px;
+  }
+
+  .pagination-divider {
+    width: 2px;
+    height: 14px;
+    background-color: #28282A;
+  }
+
+  .pagination-controls button {
+    border: none;
+    background: none;
+    cursor: pointer;
+    color: #28282A;
+    padding: 4px;
+  }
+
+  .pagination-controls button:hover {
+    color: #4D9EFD;
+  }
+
+  /* Order details section */
+  .order-details-section {
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    overflow: hidden;
+    margin-top: 60px;
+  }
+
+  .order-details-header {
+    padding: 30px 40px;
+    border-bottom: 1px solid #E5E5E5;
+  }
+
+  .order-details-content {
+    display: flex;
+  }
+
+  .order-details-left {
+    flex: 1;
+    padding: 40px;
+  }
+
+  .order-details-right {
+    width: 400px;
+    background-color: #31F995;
+    padding: 40px;
+  }
+
+  .order-image {
+    width: 280px;
+    height: 180px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-bottom: 30px;
+  }
+
+  .order-info-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    border-bottom: 1px solid #E5E5E5;
+  }
+
+  .order-info-row:last-child {
+    border-bottom: none;
+  }
+
+  .order-info-label {
+    font-size: 16px;
+    color: #666;
+  }
+
+  .order-info-value {
+    font-size: 16px;
+    color: #28282A;
+    font-weight: 500;
+  }
+
+  .order-info-value a {
+    color: #4D9EFD;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .order-info-value a:hover {
+    text-decoration: underline;
+  }
+
+  /* Co-benefits icons */
+  .co-benefits-icons {
+    display: flex;
+    gap: 12px;
+    margin-top: 20px;
+  }
+
+  .co-benefits-icons img {
+    width: 80px;
+    height: 80px;
+    border-radius: 8px;
+  }
+
+  /* Attachments */
+  .attachments-section {
+    margin-top: 30px;
+  }
+
+  .attachment-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    background-color: #F5F5F5;
+    border-radius: 8px;
+    margin-bottom: 12px;
+  }
+
+  .attachment-info {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .attachment-icon {
+    width: 40px;
+    height: 40px;
+    padding: 8px;
+    background-color: #4D9EFD;
+    border-radius: 8px;
+  }
+
+  .attachment-name {
+    font-size: 14px;
+    color: #28282A;
+  }
+
+  .download-link {
+    color: #4D9EFD;
+    font-size: 14px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .download-link:hover {
+    text-decoration: underline;
+  }
+
+  .download-icon {
+    width: 16px;
+    height: 16px;
+  }
+
+  /* Summary section */
+  .summary-title {
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 24px;
+    color: #28282A;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 0;
+    font-size: 16px;
+    color: #28282A;
+  }
+
+  .summary-row.total {
+    border-top: 1px solid #28282A;
+    margin-top: 16px;
+    padding-top: 16px;
+    font-weight: 600;
+  }
+
+  .summary-divider {
+    height: 1px;
+    background-color: rgba(40, 40, 42, 0.2);
+    margin: 20px 0;
+  }
+
+  /* Payment method */
+  .payment-method {
+    margin-top: 30px;
+  }
+
+  .payment-method-title {
+    font-size: 16px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    color: #28282A;
+  }
+
+  .payment-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: white;
+    border-radius: 8px;
+  }
+
+  .payment-card-icon {
+    width: 24px;
+    height: 24px;
+  }
+
+  .payment-card-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+
+  .payment-card-text {
+    font-size: 14px;
+    color: #28282A;
+  }
+
+  .payment-card-logos {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .payment-card-logos img {
+    height: 20px;
+  }
+
+  /* ============================================
+     PORTFOLIO - RESPONSIVE STYLES
+     ============================================ */
+
+  /* Small Laptop (MacBook Air 13", 1280px-1440px) */
+  @media (max-width: 1440px) {
+    .mx-\[117px\] {
+      margin-left: 60px !important;
+      margin-right: 60px !important;
+    }
+
+    .hero-gradient-wrapper {
+      margin-right: 60px;
+    }
+
+    .green-background,
+    .stats-sidebar {
+      width: 320px;
+      right: 60px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr 320px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .hero-gradient-wrapper {
+      margin-right: 40px;
+    }
+
+    .green-background,
+    .stats-sidebar {
+      width: 280px;
+      right: 40px;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr 1fr 280px;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    /* Reduce margins */
+    .mx-\[117px\] {
+      margin-left: 20px !important;
+      margin-right: 20px !important;
+    }
+
+    .hero-gradient {
+      height: 200px;
+    }
+
+    .hero-gradient-wrapper {
+      margin-right: 0;
+    }
+
+    .green-background {
+      display: none;
+    }
+
+    .stats-sidebar {
+      display: none;
+    }
+
+    .stats-grid {
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+
+    .stats-card {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 16px;
+    }
+
+    .stats-card img {
+      width: 100%;
+      height: 150px;
+    }
+
+    .total-offset {
+      background-color: #31F995;
+      padding: 20px;
+      border-radius: 10px;
+    }
+
+    /* Hide filter buttons - show table header */
+    .table-filters {
+      display: none !important;
+    }
+
+    .order-table thead {
+      display: table-header-group !important;
+    }
+
+    .order-table thead tr {
+      background-color: #4D9EFD;
+    }
+
+    .order-table thead th {
+      color: white;
+      font-weight: 600;
+      padding: 12px 10px;
+      font-size: 12px;
+      text-align: left;
+    }
+
+    /* Order table - horizontal scroll */
+    .table-wrapper {
+      overflow-x: auto !important;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    .order-table {
+      min-width: 650px;
+    }
+
+    .order-table th,
+    .order-table td {
+      padding: 12px 10px;
+      font-size: 13px;
+    }
+
+    .status-badge {
+      font-size: 11px;
+      padding: 6px 10px;
+    }
+
+    /* Pagination */
+    .pagination-container {
+      flex-direction: column;
+      gap: 16px;
+      align-items: flex-start;
+      font-size: 14px;
+    }
+
+    .pagination-container > div:last-child {
+      flex-direction: column;
+      gap: 12px;
+      width: 100%;
+      align-items: flex-start;
+    }
+
+    .page-size-select {
+      font-size: 14px;
+      padding: 6px 12px;
+    }
+
+    /* Order details section - stack */
+    .order-details-section {
+      margin-top: 40px;
+    }
+
+    .order-details-header {
+      padding: 20px;
+    }
+
+    .order-details-header h2 {
+      font-size: 20px !important;
+    }
+
+    .order-details-content {
+      flex-direction: column;
+    }
+
+    .order-details-left {
+      padding: 20px;
+    }
+
+    .order-details-right {
+      width: 100%;
+      padding: 20px;
+    }
+
+    .order-image {
+      width: 100%;
+      height: auto;
+    }
+
+    .co-benefits-icons img {
+      width: 60px;
+      height: 60px;
+    }
+
+    /* Text sizes */
+    .text-\[70px\] {
+      font-size: 36px !important;
+    }
+
+    .text-\[40px\] {
+      font-size: 24px !important;
+    }
+
+    h1[style*="font-size: 32px"],
+    h2[style*="font-size: 32px"] {
+      font-size: 24px !important;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 479px) {
+    .mx-\[117px\] {
+      margin-left: 16px !important;
+      margin-right: 16px !important;
+    }
+
+    .hero-gradient {
+      height: 150px;
+    }
+
+    .stats-card img {
+      height: 120px;
+    }
+
+    .stats-card-value {
+      font-size: 28px;
+    }
+
+    .stats-card-label {
+      font-size: 18px;
+    }
+
+    .total-offset-value {
+      font-size: 28px;
+    }
+
+    .total-offset-label {
+      font-size: 18px;
+    }
+
+    .order-details-header h2 {
+      font-size: 18px !important;
+    }
+
+    .co-benefits-icons img {
+      width: 50px;
+      height: 50px;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+{% include 'partials/secondary-nav-dashboard.html' %}
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main class="py-12">
+  <div class="mx-[117px]">
+
+    <!-- Company Section -->
+    <div class="company-card mb-8">
+      <h1 style="font-size: 32px;" class="font-medium font-geist text-dark mb-2">{{ current_user.company_name or current_user.name }}</h1>
+      <p class="text-base text-dark/60">{{ t('portfolio.account_created') }} {{ current_user.created_at | format_date }}</p>
+    </div>
+  </div>
+
+  <!-- Hero Section with Gradient and Green Background -->
+  <div class="hero-section">
+    <!-- Green background behind gradient -->
+    <div class="green-background"></div>
+
+    <div class="hero-content mx-[117px]">
+      <div class="hero-gradient-wrapper">
+        <!-- Hero Gradient -->
+        <div class="hero-gradient"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Stats Section -->
+  <div class="content-section">
+    <!-- Green background bar extending down -->
+    <div class="stats-sidebar"></div>
+
+    <div class="mx-[117px] stats-grid">
+      <!-- Forest Revitalization -->
+      <div class="stats-card">
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('dashboard.forest_revitalization') }}">
+        <div class="stats-card-info">
+          <span class="stats-card-label">{{ t('dashboard.forest_revitalization') }}</span>
+          <div>
+            <span class="stats-card-value">{{ portfolio.forest_credits }}</span>
+            <span class="stats-card-unit">{{ t('portfolio.credits') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Regenerative Agriculture -->
+      <div class="stats-card">
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/elly-m-y7mLAsTztQs-unsplash 1.png') }}" alt="{{ t('dashboard.regenerative_agriculture') }}">
+        <div class="stats-card-info">
+          <span class="stats-card-label">{{ t('dashboard.regenerative_agriculture') }}</span>
+          <div>
+            <span class="stats-card-value">{{ portfolio.agriculture_credits }}</span>
+            <span class="stats-card-unit">{{ t('portfolio.credits') }}</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Total Emissions Offset - on green background -->
+      <div class="total-offset">
+        <p class="total-offset-label">{{ t('portfolio.total_co2_offset') }}</p>
+        <div>
+          <span class="total-offset-value">{{ portfolio.total_co2_offset }}</span>
+          <span class="total-offset-unit">{{ t('portfolio.tonnes_co2') }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="mx-[117px]" style="margin-top: 60px;">
+
+    <!-- Order History Section -->
+    <div class="mb-8">
+      <p class="text-sm text-dark/60 mb-2">{{ t('portfolio.explore_collection') }}</p>
+      <h2 style="font-size: 32px;" class="font-medium font-geist text-dark mb-8">{{ t('portfolio.order_history') }}</h2>
+
+      <!-- Filter Headers -->
+      <div class="table-filters">
+        <div class="filter-btn">
+          <span>{{ t('portfolio.transaction_id') }}</span>
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        </div>
+        <div class="filter-btn">
+          <span>{{ t('portfolio.carbon_credits_num') }}</span>
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        </div>
+        <div class="filter-btn">
+          <span>{{ t('portfolio.order_total') }}</span>
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        </div>
+        <div class="filter-btn">
+          <span>{{ t('dashboard.methodology') }}</span>
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        </div>
+        <div class="filter-btn">
+          <span>{{ t('dashboard.status') }}</span>
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        </div>
+      </div>
+
+      <!-- Order Table -->
+      <div class="table-wrapper">
+      <table class="order-table">
+        <thead style="display: none;">
+          <tr>
+            <th>{{ t('portfolio.transaction_id') }}</th>
+            <th>{{ t('portfolio.carbon_credits_num') }}</th>
+            <th>{{ t('portfolio.order_total') }}</th>
+            <th>{{ t('dashboard.methodology') }}</th>
+            <th>{{ t('dashboard.status') }}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for order in portfolio.orders %}
+          <tr>
+            <td>
+              <a href="#order-details-{{ order.id }}" class="transaction-link">
+                {{ order.id }}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </td>
+            <td>{{ order.quantity }} x Carbon Credits</td>
+            <td>€{{ order.total | number_format(2) }}</td>
+            <td>{{ order.methodology }}</td>
+            <td>
+              {% set status_class = order.status | lower | replace(' ', '-') %}
+              {% if status_class == 'in-pending' %}
+                {% set status_class = 'pending' %}
+              {% endif %}
+              <span class="status-badge status-{{ status_class }}">{{ order.status }}</span>
+            </td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5" class="text-center py-8">{{ t('portfolio.no_orders') }}</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      </div>
+
+      <!-- Table Bottom Bar -->
+      <div class="table-bottom-bar"></div>
+
+      <!-- Pagination -->
+      <div class="pagination-container mt-8">
+        <div>1 {{ t('common.to') }} {{ portfolio.orders | length }} {{ t('common.of') }} {{ portfolio.orders | length }}</div>
+        <div class="flex items-center gap-8">
+          <div class="flex items-center gap-4">
+            <span>{{ t('dashboard.page_size') }}</span>
+            <select class="page-size-select">
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+            </select>
+          </div>
+          <div class="pagination-controls">
+            <button class="text-dark hover:text-brand-blue">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M5 1L1 6L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M11 1L7 6L11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="text-dark hover:text-brand-blue">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <div class="pagination-divider"></div>
+            <span>{{ t('common.page') }} 1 {{ t('common.of') }} 1</span>
+            <div class="pagination-divider"></div>
+            <button class="text-dark hover:text-brand-blue">
+              <svg width="8" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M2 1L7 6L2 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+            <button class="text-dark hover:text-brand-blue">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M7 1L11 6L7 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M1 1L5 6L1 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Order Details Section (Example for first order) -->
+    {% if portfolio.orders | length > 0 %}
+    {% set first_order = portfolio.orders[0] %}
+    <div class="order-details-section" id="order-details-{{ first_order.id }}">
+      <div class="order-details-header">
+        <div class="flex items-center gap-4">
+          <h2 style="font-size: 28px;" class="font-medium font-geist text-dark">
+            <span class="font-normal">ORDER ID:</span> <strong>{{ first_order.id }}</strong>
+          </h2>
+          {% set status_class = first_order.status | lower | replace(' ', '-') %}
+          {% if status_class == 'in-pending' %}
+            {% set status_class = 'pending' %}
+          {% endif %}
+          <span class="status-badge status-{{ status_class }}">{{ first_order.status }}</span>
+        </div>
+        <p class="text-base text-dark/60 mt-2">November 12, 2025</p>
+      </div>
+
+      <div class="order-details-content">
+        <!-- Left Side -->
+        <div class="order-details-left">
+          <h3 class="text-xl font-semibold mb-4">{{ t('portfolio.order_details') }}</h3>
+
+          {% if first_order.methodology == 'Forest Revitalization' %}
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="Forest" class="order-image">
+          {% else %}
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/elly-m-y7mLAsTztQs-unsplash 1.png') }}" alt="Agriculture" class="order-image">
+          {% endif %}
+
+          <div class="order-info-row">
+            <span class="order-info-label">{{ t('dashboard.methodology') }}</span>
+            <span class="order-info-value">
+              {% if first_order.methodology == 'Forest Revitalization' %}
+              <a href="{{ url_for('forest_revitalization') }}">
+              {% else %}
+              <a href="{{ url_for('regenerative_agriculture') }}">
+              {% endif %}
+                {{ first_order.methodology }}
+                <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 11L11 1M11 1H3M11 1V9" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </a>
+            </span>
+          </div>
+          <div class="order-info-row">
+            <span class="order-info-label">{{ t('portfolio.number_credits') }}</span>
+            <span class="order-info-value">{{ first_order.quantity }} {{ t('portfolio.credits') }}</span>
+          </div>
+          <div class="order-info-row">
+            <span class="order-info-label">{{ t('portfolio.credit_price') }}</span>
+            <span class="order-info-value">37€</span>
+          </div>
+          <div class="order-info-row">
+            <span class="order-info-label">{{ t('portfolio.estimated_offset') }}</span>
+            <span class="order-info-value">{{ first_order.quantity * 2 }} tCO<sub>2</sub>eq</span>
+          </div>
+
+          <!-- Co-Benefits -->
+          <div class="mt-8">
+            <h4 class="text-lg font-semibold mb-4">{{ t('portfolio.co_benefits') }}</h4>
+            <div class="co-benefits-icons">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_11 1.png') }}" alt="SDG 11">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_13.png') }}" alt="SDG 13">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_15.png') }}" alt="SDG 15">
+            </div>
+          </div>
+
+          <!-- Attachments -->
+          <div class="attachments-section">
+            <h4 class="text-lg font-semibold mb-4">{{ t('portfolio.attachments') }}</h4>
+            <div class="attachment-item">
+              <div class="attachment-info">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/diploma 2 1.svg') }}" alt="Certificate" class="attachment-icon">
+                <span class="attachment-name">Certificate_{{ first_order.id | replace('CRI-', '') }}.pdf</span>
+              </div>
+              <a href="#" class="download-link">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/download icon 1.svg') }}" alt="{{ t('portfolio.download') }}" class="download-icon">
+                {{ t('portfolio.download') }}
+              </a>
+            </div>
+            <div class="attachment-item">
+              <div class="attachment-info">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/invoice 1.svg') }}" alt="Invoice" class="attachment-icon">
+                <span class="attachment-name">Invoice_{{ first_order.id | replace('CRI-', '') }}.pdf</span>
+              </div>
+              <a href="#" class="download-link">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/download icon 1.svg') }}" alt="{{ t('portfolio.download') }}" class="download-icon">
+                {{ t('portfolio.download') }}
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side - Summary -->
+        <div class="order-details-right">
+          <h3 class="summary-title">{{ t('checkout.summary') }}</h3>
+
+          <div class="summary-row">
+            <div>
+              <div>{{ t('portfolio.one_time_contribution') }}</div>
+              <div class="text-sm text-dark/60">{{ first_order.quantity }} x {{ t('checkout.carbon_credits') }}</div>
+            </div>
+            <span>€{{ first_order.total | number_format(2) }}</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row">
+            <span>{{ t('checkout.discount') }}</span>
+            <span>€0.00</span>
+          </div>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row">
+            <span>{{ t('checkout.subtotal') }}</span>
+            <span>€{{ first_order.total | number_format(2) }}</span>
+          </div>
+          <div class="summary-row">
+            <span>{{ t('checkout.tax') }}</span>
+            <span>€0.00</span>
+          </div>
+
+          <div class="summary-row total">
+            <span>{{ t('checkout.order_total') }}</span>
+            <span>€{{ first_order.total | number_format(2) }}</span>
+          </div>
+
+          <!-- Payment Method -->
+          <div class="payment-method">
+            <h4 class="payment-method-title">{{ t('portfolio.payment_method') }}</h4>
+            <div class="payment-card">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/card.svg') }}" alt="Card" class="payment-card-icon">
+              <div class="payment-card-details">
+                <span class="payment-card-text">{{ t('portfolio.credit_debit_card') }}</span>
+                <div class="payment-card-logos">
+                  <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/logo-visa-mastercard 5.png') }}" alt="Visa Mastercard">
+                  <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2482.svg') }}" alt="Card">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+
+  </div>
+</main>
+{% endblock %}

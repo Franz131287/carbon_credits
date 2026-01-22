@@ -1,0 +1,58 @@
+<header class="w-full">
+  <!-- Top Bar -->
+  <div>
+    <div class="mx-[117px] py-5 flex justify-between items-center min-h-[52px]">
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='assets/94d0d6730246139872060a008f181662efeece0e.png') }}" alt="Logo" class="h-8 w-auto object-contain brightness-0">
+        </a>
+      </div>
+
+      <!-- Main Navigation -->
+      <nav class="hidden md:flex space-x-12 items-center">
+        <a href="{{ url_for('index') }}" class="text-sm font-geist font-semibold {% if request.endpoint == 'index' %}text-brand-blue{% else %}text-dark hover:text-brand-blue{% endif %} uppercase tracking-wide">{{ t('nav.overview') }}</a>
+        <a href="{{ url_for('dashboard') }}" class="text-sm font-geist font-semibold {% if request.endpoint in ['dashboard', 'portfolio', 'checkout', 'project_details', 'forest_revitalization', 'regenerative_agriculture'] %}text-brand-blue{% else %}text-dark hover:text-brand-blue{% endif %} uppercase tracking-wide">{{ t('nav.carbon_portfolio') }}</a>
+        <a href="{{ url_for('about_us') }}" class="text-sm font-geist font-semibold {% if request.endpoint == 'about_us' %}text-brand-blue{% else %}text-dark hover:text-brand-blue{% endif %} uppercase tracking-wide">{{ t('nav.about_us') }}</a>
+        <a href="{{ url_for('get_in_touch') }}" class="text-sm font-geist font-semibold {% if request.endpoint == 'get_in_touch' %}text-brand-blue{% else %}text-dark hover:text-brand-blue{% endif %} uppercase tracking-wide">{{ t('nav.get_in_touch') }}</a>
+      </nav>
+
+      <!-- User Actions -->
+      <div class="hidden md:flex items-center space-x-4">
+        {% if current_user.is_authenticated %}
+          <!-- Logged in: User menu -->
+          <div class="user-menu">
+            <img src="{{ url_for('static', filename='assets/dashboard/user.svg') }}" alt="User" class="cursor-pointer" id="user-toggle">
+            <div class="user-dropdown" id="user-dropdown">
+              <button class="logout-btn w-full" onclick="window.location.href='{{ url_for('logout') }}'">{{ t('nav.logout') }}</button>
+            </div>
+          </div>
+        {% else %}
+          <!-- Not logged in: Auth buttons -->
+          <a href="{{ url_for('login') }}" class="font-geist font-semibold text-dark border border-dark rounded-full px-6 py-3 hover:bg-dark hover:text-white transition uppercase text-sm">{{ t('nav.login') }}</a>
+          <a href="{{ url_for('login') }}#register" class="bg-brand-blue text-white font-geist font-semibold px-6 py-3 rounded-full hover:bg-blue-600 transition uppercase text-sm">{{ t('nav.create_account') }}</a>
+        {% endif %}
+
+        <div class="language-selector notranslate" translate="no">
+          <img src="{{ url_for('static', filename='assets/1431_880.svg') }}" alt="Language" class="w-8 h-8 cursor-pointer" id="language-toggle">
+          <div class="language-dropdown" id="language-dropdown">
+            <button class="language-option" data-lang="en">
+              <span>English</span>
+            </button>
+            <button class="language-option" data-lang="ro">
+              <span>Română</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Menu Button -->
+      <div class="mobile-menu-btn md:hidden">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </div>
+  </div>
+  <div class="line-div"></div>
+</header>

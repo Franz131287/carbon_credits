@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Carbon Credits{% endblock %} - Creștem România Împreună</title>
+
+  <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/common.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/responsive.css') }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+</head>
+<body class="bg-cream" data-lang="{{ lang }}">
+
+  {% include 'partials/header.html' %}
+  {% block secondary_nav %}{% endblock %}
+  {% include 'partials/mobile-menu.html' %}
+
+  {% block content %}{% endblock %}
+
+  {% include 'partials/footer.html' %}
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

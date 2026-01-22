@@ -1,0 +1,12 @@
+<svg width="1328" height="320" viewBox="0 0 1328 320" fill="none" xmlns="http://www.w3.org/2000/svg">
+<g filter="url(#filter0_f_3503_502)">
+<path fill-rule="evenodd" clip-rule="evenodd" d="M673.344 281.18C717.196 278.354 763.767 279.153 802.335 300.212C840.497 321.05 859.896 363.578 886.8 397.735C912.332 430.151 942.238 459.285 957.748 497.523C973.709 536.872 979.339 579.492 977.737 621.925C976.082 665.744 968.54 709.776 948.265 748.658C927.678 788.14 898.229 823.938 860.266 847.208C823.067 870.008 778.191 874.157 734.883 879.449C693.842 884.464 653.475 880.18 612.215 877.52C565.853 874.531 511.611 891.512 475.163 862.704C438.332 833.595 453.256 771.137 427.748 731.726C400.532 689.677 328.9 676.484 322.481 626.809C316.126 577.623 374.375 544.103 397.86 500.422C417.499 463.894 423.706 420.924 450.288 389.091C477.217 356.842 513.726 334.669 551.547 316.372C590.009 297.765 630.706 283.927 673.344 281.18Z" fill="#3FF1B9"/>
+</g>
+<defs>
+<filter id="filter0_f_3503_502" x="-28" y="-70" width="1356" height="1301.77" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feBlend mode="normal" in="SourceGraphic" in2="BackgroundImageFix" result="shape"/>
+<feGaussianBlur stdDeviation="175" result="effect1_foregroundBlur_3503_502"/>
+</filter>
+</defs>
+</svg>

@@ -1,0 +1,706 @@
+{% extends 'base.html' %}
+{% block title %}Overview{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     INDEX - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  .hero-banner-container {
+    position: relative;
+    overflow: hidden;
+    background: #47B3AA;
+  }
+
+  .hero-banner-container img {
+    display: none;
+  }
+
+  /* Single blob that moves and changes color */
+  .hero-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: blobMove 12s ease-in-out infinite, blobColor 12s ease-in-out infinite;
+  }
+
+  @keyframes blobMove {
+    0%, 100% {
+      left: 70%;
+      width: 480px;
+      height: 480px;
+    }
+    25% {
+      left: 40%;
+      width: 520px;
+      height: 520px;
+    }
+    50% {
+      left: 5%;
+      width: 450px;
+      height: 450px;
+    }
+    75% {
+      left: 40%;
+      width: 500px;
+      height: 500px;
+    }
+  }
+
+  @keyframes blobColor {
+    0%, 100% {
+      background: #3FF1B9;
+    }
+    25% {
+      background: #46B0AE;
+    }
+    50% {
+      background: #37BFCA;
+    }
+    75% {
+      background: #4AC599;
+    }
+  }
+
+  /* Feature columns hover effect */
+  .feature-column {
+    cursor: pointer;
+  }
+
+  .feature-column .progress-bar {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .feature-column .progress-bar::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    height: 100%;
+    width: 0%;
+    background-color: #4D9EFD;
+    transition: width 1.5s ease-out;
+  }
+
+  .feature-column .feature-title,
+  .feature-column .feature-text {
+    color: #8d9ac1;
+    transition: color 0.5s ease;
+  }
+
+  .feature-column.active .progress-bar::after {
+    width: 100%;
+  }
+
+  .feature-column.active .feature-title,
+  .feature-column.active .feature-text {
+    color: #28282A;
+  }
+
+  /* When hovering on any column */
+  .feature-column:hover .progress-bar::after {
+    width: 100%;
+  }
+
+  .feature-column:hover .feature-title,
+  .feature-column:hover .feature-text {
+    color: #28282A;
+  }
+
+  /* When hovering on sibling columns, reset active column */
+  .feature-columns-container:has(.feature-column:hover) .feature-column.active:not(:hover) .progress-bar::after {
+    width: 0%;
+  }
+
+  .feature-columns-container:has(.feature-column:hover) .feature-column.active:not(:hover) .feature-title,
+  .feature-columns-container:has(.feature-column:hover) .feature-column.active:not(:hover) .feature-text {
+    color: #8d9ac1;
+  }
+
+  /* Attribute columns hover effect */
+  .attribute-column {
+    cursor: pointer;
+    padding-right: 60px;
+  }
+
+  .attribute-column .attribute-progress-bar {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .attribute-column .attribute-progress-bar::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 0%;
+    background-color: #41b2ac;
+    transition: height 1.5s ease-out;
+  }
+
+  .attribute-column .attribute-number,
+  .attribute-column .attribute-title,
+  .attribute-column .attribute-text {
+    color: #8d9ac1;
+    transition: color 0.5s ease;
+  }
+
+  .attribute-column.active .attribute-progress-bar::after {
+    height: 100%;
+  }
+
+  .attribute-column.active .attribute-number {
+    color: #40baae;
+  }
+
+  .attribute-column.active .attribute-title,
+  .attribute-column.active .attribute-text {
+    color: #28282A;
+  }
+
+  /* When hovering on any attribute column */
+  .attribute-column:hover .attribute-progress-bar::after {
+    height: 100%;
+  }
+
+  .attribute-column:hover .attribute-number {
+    color: #40baae;
+  }
+
+  .attribute-column:hover .attribute-title,
+  .attribute-column:hover .attribute-text {
+    color: #28282A;
+  }
+
+  /* Custom colors for each column progress bar */
+  .attribute-column[data-color="#41b2ac"] .attribute-progress-bar::after {
+    background-color: #41b2ac;
+  }
+  .attribute-column[data-color="#db6e3c"] .attribute-progress-bar::after {
+    background-color: #db6e3c;
+  }
+  .attribute-column[data-color="#7a5af0"] .attribute-progress-bar::after {
+    background-color: #7a5af0;
+  }
+
+  .attribute-column[data-color="#db6e3c"]:hover .attribute-number,
+  .attribute-column[data-color="#db6e3c"].active .attribute-number {
+    color: #db6e3c;
+  }
+  .attribute-column[data-color="#7a5af0"]:hover .attribute-number,
+  .attribute-column[data-color="#7a5af0"].active .attribute-number {
+    color: #7a5af0;
+  }
+
+  /* When hovering on sibling attribute columns, reset active column */
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .attribute-progress-bar::after {
+    height: 0%;
+  }
+
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .attribute-number,
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .attribute-title,
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .attribute-text {
+    color: #8d9ac1;
+  }
+
+  /* Visual block size transitions */
+  .attribute-columns-container {
+    height: 800px;
+    align-items: flex-end;
+  }
+
+  .attribute-column {
+    height: 100%;
+    display: flex;
+    padding-right: 60px;
+  }
+
+  .attribute-column > div:last-child {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+  }
+
+  .visual-block-wrapper {
+    margin-top: auto;
+    padding-top: 40px;
+    display: flex;
+    justify-content: flex-start;
+    overflow: hidden;
+    max-height: 600px;
+  }
+
+  .attribute-column .attribute-text-content {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .attribute-column .visual-block {
+    width: 300px;
+    height: 300px;
+    transition: width 0.5s ease-out, height 0.5s ease-out;
+    flex-shrink: 0;
+  }
+
+  .attribute-column.active .visual-block {
+    width: 480px;
+    height: 480px;
+  }
+
+  .attribute-column:hover .visual-block {
+    width: 480px;
+    height: 480px;
+  }
+
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .visual-block {
+    width: 300px;
+    height: 300px;
+  }
+
+  /* FAQ Accordion styles */
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease-out;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+  }
+
+  .faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .faq-header:hover {
+    opacity: 0.7;
+  }
+
+  /* NOTE: Responsive styles are centralized in /static/css/responsive.css */
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+<!-- Secondary Navigation -->
+<div class="mx-[117px] py-5 flex gap-8 text-xl">
+  <a href="#features" class="font-semibold text-dark hover:text-brand-teal">{{ t('index.nav.how_helping') }}</a>
+  <a href="#benefits" class="text-dark hover:text-brand-teal">{{ t('index.nav.who_benefit') }}</a>
+  <a href="#certificate" class="text-dark hover:text-brand-teal">{{ t('index.nav.certificate_blockchain') }}</a>
+  <a href="#attributes" class="text-dark hover:text-brand-teal">{{ t('index.nav.platform_attributes') }}</a>
+  <a href="#faq" class="text-dark hover:text-brand-teal">{{ t('index.nav.faq') }}</a>
+</div>
+<div class="line-div"></div>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-cream pt-20 pb-16">
+  <!-- Text content -->
+  <div class="mx-[117px] mb-16">
+    <div class="flex justify-between items-start">
+      <!-- Left: Headline -->
+      <div class="max-w-xl">
+        <h1 class="text-[70px] font-medium text-dark mb-8 font-jost" style="line-height: 95.20px;">
+          {{ t('index.hero_title') | safe }}<br>
+          <span class="text-brand-teal">{{ t('index.hero_title_highlight') }}</span>
+        </h1>
+      </div>
+
+      <!-- Right: Description & CTA -->
+      <div class="max-w-xl pt-4">
+        <p class="text-dark text-[20px] font-normal mb-8 text-justify font-jost break-words">
+          {{ t('index.hero_description') }}
+        </p>
+        <a href="{{ url_for('checkout') }}" class="bg-brand-blue text-white text-sm font-geist font-semibold rounded-full flex items-center justify-center gap-3 hover:bg-blue-600 transition uppercase w-[186px] h-[52px]">
+          {{ t('index.buy_credits') }}
+          <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
+            <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Banner - wider container -->
+  <div class="mx-[57px]">
+    <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+      <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+      <!-- Single animated blob that moves and changes color -->
+      <div class="hero-blob"></div>
+    </div>
+    <!-- Horizontal bar -->
+    <div class="w-full h-[1px] bg-dark mt-8"></div>
+  </div>
+</section>
+
+<!-- What buyers are supporting -->
+<section id="features" class="bg-cream py-16">
+  <div class="mx-[117px]">
+    <div class="mb-12">
+      <span class="text-xl text-dark block mb-3">{{ t('index.how_helping_label') }}</span>
+      <h2 class="text-4xl font-medium text-dark font-geist">{{ t('index.what_buyers_supporting') }}</h2>
+    </div>
+
+    <div class="grid grid-cols-3 gap-8 feature-columns-container">
+    <!-- Column 1 - Active -->
+    <div class="feature-column active">
+      <div class="h-0.5 bg-text-gray/50 mb-8 progress-bar"></div>
+      <h3 class="text-2xl font-medium mb-4 feature-title">{{ t('index.climate_action') }}</h3>
+      <p class="text-xl leading-relaxed text-justify feature-text">
+        {{ t('index.climate_action_desc') }}
+      </p>
+    </div>
+
+    <!-- Column 2 -->
+    <div class="feature-column">
+      <div class="h-0.5 bg-text-gray/50 mb-8 progress-bar"></div>
+      <h3 class="text-2xl font-medium mb-4 feature-title">{{ t('index.community_empowerment') }}</h3>
+      <p class="text-xl leading-relaxed text-justify feature-text">
+        {{ t('index.community_empowerment_desc') }}
+      </p>
+    </div>
+
+    <!-- Column 3 -->
+    <div class="feature-column">
+      <div class="h-0.5 bg-text-gray/50 mb-8 progress-bar"></div>
+      <h3 class="text-2xl font-medium mb-4 feature-title">{{ t('index.biodiversity_restoration') }}</h3>
+      <p class="text-xl leading-relaxed text-justify feature-text">
+        {{ t('index.biodiversity_restoration_desc') }}
+      </p>
+    </div>
+    </div>
+  </div>
+</section>
+
+<!-- Who can benefit -->
+<section id="benefits" class="bg-cream py-16">
+  <div class="mx-[117px]">
+  <div class="mb-8">
+    <span class="text-xl text-dark block mb-3">{{ t('index.tailored_for_you') }}</span>
+    <h2 class="text-4xl font-medium text-dark font-geist max-w-md mb-6">{{ t('index.who_can_benefit') }}</h2>
+    <div class="max-w-lg">
+      <div class="border-t border-text-gray/50 pt-4">
+        <p class="text-xl text-dark leading-relaxed text-justify">
+          {{ t('index.who_can_benefit_desc') }}
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Titles and descriptions -->
+  <div class="flex justify-between mt-16">
+    <!-- Individuals -->
+    <div class="w-[410px]">
+      <h3 class="text-2xl font-medium text-dark mb-4">{{ t('index.individuals') }}</h3>
+      <p class="text-xl text-dark leading-relaxed text-justify">
+        {{ t('index.individuals_desc') }}
+      </p>
+    </div>
+
+    <!-- Businesses -->
+    <div class="w-[410px]">
+      <h3 class="text-2xl font-medium text-dark mb-4">{{ t('index.businesses') }}</h3>
+      <p class="text-xl text-dark leading-relaxed text-justify">
+        {{ t('index.businesses_desc') }}
+      </p>
+    </div>
+
+    <!-- Project partners -->
+    <div class="w-[410px]">
+      <h3 class="text-2xl font-medium text-dark mb-4">{{ t('index.project_partners') }}</h3>
+      <p class="text-xl text-dark leading-relaxed text-justify">
+        {{ t('index.project_partners_desc') }}
+      </p>
+    </div>
+  </div>
+
+  <!-- Horizontal line -->
+  <div class="w-[100%] h-[1px] bg-[#BFBFC8] mt-16 mb-8"></div>
+
+  <!-- Buttons row -->
+  <div class="flex justify-between">
+    <div class="w-[410px]">
+      <a href="{{ url_for('checkout') }}" class="bg-brand-blue text-white text-xs font-geist font-semibold px-5 py-4 rounded-full flex items-center justify-between w-fit gap-4 uppercase hover:bg-blue-600 transition">
+        {{ t('index.invest_nature') }}
+        <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
+          <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
+        </span>
+      </a>
+    </div>
+
+    <div class="w-[410px]">
+      <a href="{{ url_for('get_in_touch') }}" class="bg-brand-blue text-white text-xs font-geist font-semibold px-5 py-4 rounded-full flex items-center justify-between w-fit gap-4 uppercase hover:bg-blue-600 transition">
+        {{ t('index.help_brand') }}
+        <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
+          <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
+        </span>
+      </a>
+    </div>
+
+    <div class="w-[410px]">
+      <a href="{{ url_for('get_in_touch') }}" class="bg-brand-blue text-white text-xs font-geist font-semibold px-5 py-4 rounded-full flex items-center justify-between w-fit gap-4 uppercase hover:bg-blue-600 transition">
+        {{ t('index.introduce_project') }}
+        <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
+          <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
+        </span>
+      </a>
+    </div>
+  </div>
+  </div>
+</section>
+
+<!-- Certificate and Blockchain Cards -->
+<section id="certificate" class="bg-dark py-16">
+  <div class="flex justify-center gap-10">
+
+    <!-- Card 1: Certificate -->
+    <div class="w-[730px] h-[1421px] rounded-lg overflow-hidden flex flex-col">
+      <!-- Gradient Header -->
+      <div class="h-[280px] bg-gradient-to-br from-[#1ece76] to-[#40bdae] flex items-center justify-center">
+        <img src="{{ url_for('static', filename='assets/1431_1031.svg') }}" alt="Certificate Icon" class="w-24 h-24">
+      </div>
+
+      <!-- Content -->
+      <div class="bg-cream p-12 flex-1">
+        <span class="text-xl text-dark block mb-2">{{ t('index.your_certificate') }}</span>
+        <h3 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('index.certificate_title') }}</h3>
+        <div class="w-[250px] h-[1px] bg-[#8D9AC1] mb-6"></div>
+        <p class="text-xl text-dark leading-relaxed mb-10 text-regular pb-8">
+          {{ t('index.certificate_desc') }}
+        </p>
+
+        <!-- List -->
+        <div class="space-y-6">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-[#43daab] rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1050.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.create_collection') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.create_collection_desc') }}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-[#43daab] rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1055.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.gift_tree') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.gift_tree_desc') }}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-[#43daab] rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1062.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.track_impact') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.track_impact_desc') }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Card 2: Blockchain -->
+    <div class="w-[730px] h-[1421px] rounded-lg overflow-hidden flex flex-col">
+      <!-- Gradient Header -->
+      <div class="h-[280px] bg-gradient-to-br from-[#7a5af0] to-[#57b3ec] flex items-center justify-center">
+        <img src="{{ url_for('static', filename='assets/1431_1034.svg') }}" alt="Blockchain Icon" class="w-24 h-24">
+      </div>
+
+      <!-- Content -->
+      <div class="bg-cream p-12 flex-1">
+        <span class="text-xl text-dark block mb-2">{{ t('index.using_blockchain') }}</span>
+        <h3 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('index.blockchain_title') }}</h3>
+        <div class="w-[250px] h-[1px] bg-[#8D9AC1] mb-6"></div>
+        <p class="text-xl text-dark leading-relaxed mb-10 text-regular pb-8">
+          {{ t('index.blockchain_desc') }}
+        </p>
+
+        <!-- List -->
+        <div class="space-y-6">
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-brand-blue rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1065.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.total_traceability') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.total_traceability_desc') }}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-brand-blue rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1070.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.strengthened_trust') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.strengthened_trust_desc') }}</p>
+            </div>
+          </div>
+
+          <div class="flex gap-6">
+            <div class="flex-shrink-0 w-20 h-20 bg-brand-blue rounded-full flex items-center justify-center">
+              <img src="{{ url_for('static', filename='assets/1431_1071.svg') }}" class="w-12 h-12">
+            </div>
+            <div>
+              <h4 class="font-medium text-dark text-xl mb-2">{{ t('index.transparent_alignment') }}</h4>
+              <p class="text-xl text-dark leading-relaxed text-regular">{{ t('index.transparent_alignment_desc') }}</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- Platform Attributes Section -->
+<section id="attributes" class="bg-cream py-20">
+  <div class="mx-[117px]">
+    <div class="flex gap-16">
+    <!-- Left Content -->
+    <div style="width: 500px; flex-shrink: 0;">
+      <span class="text-xl text-dark block mb-3">{{ t('index.platform_attributes') }}</span>
+      <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('index.confidence_title') }}</h2>
+      <div class="border-t border-text-gray/50 pt-4">
+        <p class="text-xl text-dark leading-relaxed" style="text-align: justify; text-justify: inter-word;">
+          {{ t('index.confidence_desc') }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right Content -->
+    <div class="flex-1 flex gap-0 attribute-columns-container">
+      <!-- Column 1 - Active -->
+      <div class="attribute-column active flex" data-color="#41b2ac">
+        <div class="w-[2px] bg-text-gray/50 attribute-progress-bar mr-6"></div>
+        <div class="flex-1 flex flex-col">
+          <span class="text-2xl font-medium attribute-number mb-2 block">01</span>
+          <h3 class="text-2xl attribute-title mb-4">{{ t('index.scientific_rigour') }}</h3>
+          <p class="text-xl leading-relaxed attribute-text mb-8 max-w-[350px]">
+            {{ t('index.scientific_rigour_desc') }}
+          </p>
+          <!-- Visual block -->
+          <div class="visual-block-wrapper">
+            <div class="visual-block bg-gradient-to-br from-[#41b2ac] to-[#3ae2b6] rounded-3xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 2 -->
+      <div class="attribute-column flex" data-color="#db6e3c">
+        <div class="w-[2px] bg-text-gray/50 attribute-progress-bar mr-6"></div>
+        <div class="flex-1 flex flex-col">
+          <span class="text-2xl font-medium attribute-number mb-2 block">02</span>
+          <h3 class="text-2xl attribute-title mb-4">{{ t('index.field_engineering') }}</h3>
+          <!-- Visual block -->
+          <div class="visual-block-wrapper">
+            <div class="visual-block bg-gradient-to-br from-[#db6e3c] to-[#eadb3a] rounded-3xl"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Column 3 -->
+      <div class="attribute-column flex" data-color="#7a5af0">
+        <div class="w-[2px] bg-text-gray/50 attribute-progress-bar mr-6"></div>
+        <div class="flex-1 flex flex-col">
+          <span class="text-2xl font-medium attribute-number mb-2 block">03</span>
+          <h3 class="text-2xl attribute-title mb-4">{{ t('index.verification_transparency') }}</h3>
+          <!-- Visual block -->
+          <div class="visual-block-wrapper">
+            <div class="visual-block bg-gradient-to-br from-[#7a5af0] to-[#57b3ec] rounded-3xl"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+  <div class="flex justify-center mt-16">
+    <div class="line-div" style="width: calc(100% - 234px);"></div>
+  </div>
+</section>
+
+<!-- FAQ Section -->
+<section id="faq" class="bg-cream py-20">
+  <div class="mx-[117px]">
+    <div class="flex gap-16">
+    <!-- Left -->
+    <div class="w-1/3">
+      <span class="text-xl text-dark block mb-3">{{ t('index.faq_label') }}</span>
+      <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('index.faq_title') }}</h2>
+      <div class="border-t border-text-gray/50 pt-4">
+        <p class="text-xl text-dark leading-relaxed text-justify">
+          {{ t('index.faq_desc') }}
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Accordion -->
+    <div class="w-2/3 pt-16">
+      <div class="faq-item border-t border-dark">
+        <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+          <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('index.faq_q1') }}</span>
+          <img src="{{ url_for('static', filename='assets/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+        </div>
+        <div class="faq-answer">
+          <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('index.faq_a1') }}</p>
+        </div>
+      </div>
+      <div class="faq-item border-t border-dark">
+        <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+          <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('index.faq_q2') }}</span>
+          <img src="{{ url_for('static', filename='assets/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+        </div>
+        <div class="faq-answer">
+          <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('index.faq_a2') }}</p>
+        </div>
+      </div>
+      <div class="faq-item border-t border-dark border-b">
+        <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+          <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('index.faq_q3') }}</span>
+          <img src="{{ url_for('static', filename='assets/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+        </div>
+        <div class="faq-answer">
+          <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('index.faq_a3') }}</p>
+        </div>
+      </div>
+    </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // FAQ Accordion functionality
+  document.querySelectorAll('.faq-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const faqItem = header.parentElement;
+      const isActive = faqItem.classList.contains('active');
+
+      // Close all other FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      // Toggle current item
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    });
+  });
+</script>
+{% endblock %}

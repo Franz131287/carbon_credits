@@ -1,0 +1,602 @@
+/* ============================================
+   CARBON CREDITS - COMMON STYLES
+   ============================================ */
+
+/* Base Styles */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Jost', sans-serif;
+  background-color: #fffdf4;
+}
+
+.font-geist {
+  font-family: 'Geist', sans-serif;
+}
+
+/* Colors - CSS Variables */
+:root {
+  --color-dark: #28282A;
+  --color-cream: #FFFDF4;
+  --color-blue: #4D9EFD;
+  --color-blue-hover: #3d8ee6;
+  --color-green: #31F995;
+  --color-yellow: #FFD24B;
+  --color-red: #FF5B5E;
+  --color-muted: #8d9ac1;
+}
+
+/* ============================================
+   LINE DIVIDER
+   ============================================ */
+.line-div {
+  width: 100%;
+  height: 1px;
+  position: relative;
+  border-top: 1px solid #28282A;
+  box-sizing: border-box;
+}
+
+/* ============================================
+   USER DROPDOWN MENU
+   ============================================ */
+.user-menu {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.user-toggle {
+  display: flex;
+  align-items: center;
+  cursor: pointer;
+}
+
+.user-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: #FFFDF4;
+  border: 1px solid #28282A;
+  border-radius: 10px;
+  padding: 16px;
+  display: none;
+  z-index: 100;
+  min-width: 160px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.user-dropdown.active {
+  display: block;
+}
+
+.logout-btn {
+  border: 1px solid #28282A;
+  border-radius: 100px;
+  padding: 14px 28px;
+  font-family: 'Geist', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background-color: #28282A;
+  color: #FFFDF4;
+}
+
+/* ============================================
+   LANGUAGE SELECTOR
+   ============================================ */
+.language-selector {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.language-dropdown {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background-color: #FFFDF4;
+  border: 1px solid #28282A;
+  border-radius: 10px;
+  padding: 8px 0;
+  display: none;
+  z-index: 100;
+  min-width: 140px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.language-dropdown.active {
+  display: block;
+}
+
+.language-option {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 10px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  color: #28282A;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.language-option:hover {
+  background-color: rgba(77, 158, 253, 0.1);
+}
+
+.language-option.active {
+  color: #4D9EFD;
+  background-color: rgba(77, 158, 253, 0.05);
+}
+
+/* ============================================
+   STATUS BADGES
+   ============================================ */
+.status-badge {
+  display: inline-block;
+  padding: 10px 24px;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 500;
+  font-family: 'Geist', sans-serif;
+  text-transform: uppercase;
+}
+
+.status-credited {
+  background-color: #31F995;
+  color: #28282A;
+}
+
+.status-cancelled {
+  background-color: #FF5B5E;
+  color: #28282A;
+}
+
+.status-pending {
+  background-color: #FFD24B;
+  color: #28282A;
+}
+
+.status-validated {
+  background-color: #31F995;
+  color: #28282A;
+}
+
+/* ============================================
+   TABLE FILTERS
+   ============================================ */
+.table-filters {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 0;
+}
+
+.filter-btn {
+  background-color: #4D9EFD;
+  color: white;
+  padding: 0 24px;
+  border-radius: 10px 10px 0 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  position: relative;
+  transition: background-color 0.2s;
+  flex: 1;
+  height: 70px;
+}
+
+.filter-btn:hover {
+  background-color: #3d8ee6;
+}
+
+.filter-btn.filter-btn-search {
+  flex: 2.5;
+  justify-content: flex-start;
+}
+
+/* Filter icon */
+.filter-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Filter Dropdown */
+.filter-dropdown {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 0;
+  background-color: #FFFDF4;
+  border: 1px solid #28282A;
+  border-radius: 10px;
+  padding: 16px;
+  display: none;
+  z-index: 100;
+  min-width: 180px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+
+.filter-dropdown.active {
+  display: block;
+}
+
+.filter-dropdown-search {
+  min-width: 400px;
+}
+
+/* Search Input */
+.search-input-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 1px solid #28282A;
+  border-radius: 100px;
+  margin-bottom: 16px;
+}
+
+.search-input {
+  border: none;
+  background: transparent;
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  outline: none;
+  width: 100%;
+}
+
+.search-input::placeholder {
+  color: #8d9ac1;
+}
+
+/* Filter Options */
+.filter-options-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.filter-option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  font-family: 'Jost', sans-serif;
+  font-size: 18px;
+  color: #28282A;
+  padding: 8px 0;
+}
+
+.filter-option input[type="checkbox"] {
+  display: none;
+}
+
+.filter-option .checkmark {
+  width: 20px;
+  height: 20px;
+  border: 2px solid #28282A;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.filter-option input[type="checkbox"]:checked + .checkmark {
+  background-color: #4D9EFD;
+  border-color: #4D9EFD;
+}
+
+.filter-option input[type="checkbox"]:checked + .checkmark::after {
+  content: '';
+  width: 6px;
+  height: 10px;
+  border: solid white;
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+  margin-bottom: 2px;
+}
+
+/* ============================================
+   TABLE STYLES
+   ============================================ */
+.table-wrapper {
+  border: 1px solid rgba(40, 40, 42, 0.5);
+  border-top: none;
+}
+
+.table-bottom-bar {
+  height: 14px;
+  background-color: #28282A;
+  border-radius: 0 0 10px 10px;
+  width: 100%;
+}
+
+/* ============================================
+   PAGINATION
+   ============================================ */
+.pagination-container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 0;
+  font-family: 'Jost', sans-serif;
+  font-weight: 500;
+  font-size: 20px;
+}
+
+.page-size-select {
+  border: 1px solid #28282A;
+  border-radius: 10px;
+  padding: 8px 16px;
+  font-family: 'Jost', sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  background: transparent;
+  cursor: pointer;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-controls span {
+  padding: 0 12px;
+}
+
+.pagination-divider {
+  width: 2px;
+  height: 14px;
+  background-color: #28282A;
+}
+
+.pagination-controls button {
+  border: none;
+  background: none;
+  cursor: pointer;
+  color: #28282A;
+  padding: 4px;
+}
+
+.pagination-controls button:hover {
+  color: #4D9EFD;
+}
+
+/* ============================================
+   STAT ITEMS
+   ============================================ */
+.stat-item .stat-label {
+  font-size: 24px;
+  font-weight: 500;
+  font-family: 'Jost', sans-serif;
+  margin-bottom: 8px;
+}
+
+.stat-item .stat-value {
+  font-size: 50px;
+  font-weight: 500;
+  font-family: 'Geist', sans-serif;
+}
+
+.stat-item .stat-unit {
+  font-size: 24px;
+  font-family: 'Geist', sans-serif;
+  margin-left: 8px;
+}
+
+/* ============================================
+   CATEGORY CARDS
+   ============================================ */
+.category-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+.category-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.category-card:hover img {
+  transform: scale(1.05);
+}
+
+.category-card-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 146px;
+  background: linear-gradient(0deg, #28282a, rgba(40, 40, 42, 0));
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding-bottom: 30px;
+}
+
+.category-card-overlay h2 {
+  font-size: 40px;
+  font-weight: 500;
+  font-family: 'Geist', sans-serif;
+  color: white;
+  text-align: left;
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* ============================================
+   CTA BUTTONS
+   ============================================ */
+.cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #4D9EFD;
+  color: white;
+  padding: 14px 24px;
+  border-radius: 100px;
+  font-size: 14px;
+  font-weight: 600;
+  font-family: 'Geist', sans-serif;
+  text-transform: uppercase;
+  text-decoration: none;
+  transition: all 0.2s;
+  width: fit-content;
+  border: none;
+  cursor: pointer;
+}
+
+.cta-btn:hover {
+  background-color: #3d8ee6;
+}
+
+.cta-btn-outline {
+  background-color: transparent;
+  border: 2px solid #4D9EFD;
+  color: #4D9EFD;
+}
+
+.cta-btn-outline:hover {
+  background-color: #4D9EFD;
+  color: white;
+}
+
+/* ============================================
+   HERO IMAGE
+   ============================================ */
+.hero-image {
+  border-radius: 10px;
+  width: 100%;
+  height: 502px;
+  object-fit: cover;
+}
+
+/* ============================================
+   EXTERNAL LINK ICON
+   ============================================ */
+.external-link-icon {
+  width: 14px;
+  height: 14px;
+}
+
+/* ============================================
+   FOOTER STYLES
+   ============================================ */
+footer {
+  background-color: #28282A;
+  border-radius: 24px 24px 0 0;
+  color: white;
+}
+
+footer a {
+  color: white;
+  text-decoration: none;
+}
+
+footer a:hover {
+  text-decoration: underline;
+}
+
+/* ============================================
+   MOBILE MENU
+   ============================================ */
+.mobile-menu-btn {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.mobile-menu-btn span {
+  width: 24px;
+  height: 2px;
+  background-color: #28282A;
+  transition: all 0.3s ease;
+}
+
+.mobile-menu {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #FFFDF4;
+  z-index: 1000;
+  padding: 20px;
+  flex-direction: column;
+}
+
+.mobile-menu.active {
+  display: flex;
+}
+
+.mobile-menu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.mobile-menu-close {
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+.mobile-menu-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.mobile-menu-nav a {
+  font-size: 24px;
+  font-weight: 500;
+  color: #28282A;
+  text-decoration: none;
+}
+
+.mobile-menu-nav a:hover,
+.mobile-menu-nav a.active {
+  color: #4D9EFD;
+}
+
+.mobile-menu-actions {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-top: 40px;
+  border-top: 1px solid #28282A;
+}
+
+/* ============================================
+   NOTE: All responsive styles are now centralized
+   in /static/css/responsive.css
+   ============================================ */

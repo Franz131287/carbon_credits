@@ -1,0 +1,1377 @@
+{% extends 'base.html' %}
+{% block title %}Checkout{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     CHECKOUT - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  /* User menu positioning (specific override) */
+  .user-menu {
+    justify-content: center;
+  }
+
+  .user-menu img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .user-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    border-radius: 5px;
+    padding: 9px;
+    width: 173px;
+  }
+
+  .user-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 61px;
+    height: 1px;
+    background-color: #FFFDF4;
+  }
+
+  /* Section 1: Checkout options + Sidebar (2 columns) */
+  .checkout-section-1 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    min-height: auto;
+  }
+
+  .checkout-left-col {
+    padding: 48px 60px 48px 117px;
+  }
+
+  .checkout-right-col {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 48px 117px 48px 60px;
+  }
+
+  /* Section divider */
+  .section-divider {
+    margin: 0 117px;
+    border: none;
+    border-top: 1px solid #28282A;
+  }
+
+  /* Last divider before footer needs bottom margin */
+  .section-divider:last-child {
+    margin-bottom: 60px;
+  }
+
+  /* Section 2: Payment form + Summary (2 columns) */
+  .checkout-section-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    padding: 48px 117px;
+    gap: 60px;
+  }
+
+  .checkout-steps {
+    max-width: 100%;
+  }
+
+  /* Step styling */
+  .step-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: #28282A;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .step-number {
+    font-size: 20px;
+    font-weight: 500;
+    color: #28282A;
+    min-width: 24px;
+  }
+
+  .step-text {
+    flex: 1;
+  }
+
+  .step-description {
+    font-size: 16px;
+    color: #666;
+    margin-bottom: 24px;
+    margin-left: 36px;
+  }
+
+  .step-content {
+    margin-left: 36px;
+  }
+
+  /* Footprint inputs */
+  .footprint-inputs {
+    display: flex;
+    gap: 40px;
+    margin-bottom: 40px;
+  }
+
+  .footprint-field {
+    flex: 1;
+    max-width: 250px;
+  }
+
+  .footprint-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .footprint-input {
+    width: 100%;
+    padding: 16px 0;
+    border: none;
+    border-bottom: 1px solid #28282A;
+    font-size: 24px;
+    font-family: 'Jost', sans-serif;
+    background: transparent;
+    outline: none;
+  }
+
+  /* Frequency buttons */
+  .frequency-buttons {
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .frequency-btn {
+    width: 288px;
+    height: 47px;
+    position: relative;
+    border-radius: 10px;
+    border: 1px solid #E5E5E5;
+    box-sizing: border-box;
+    font-size: 16px;
+    font-family: 'Jost', sans-serif;
+    background: transparent;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .frequency-btn:hover {
+    border-color: #28282A;
+  }
+
+  .frequency-btn.active {
+    background-color: #4D9EFD;
+    border-color: #4D9EFD;
+    color: white;
+  }
+
+  /* Action cards */
+  .action-cards {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+
+  .action-card {
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    padding: 24px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: visible;
+  }
+
+  .action-card:hover {
+    border-color: #28282A;
+  }
+
+  .action-card.active {
+    border-color: #28282A;
+    border-width: 1px;
+  }
+
+  .action-card.collapsed {
+    padding: 16px;
+  }
+
+  .action-card.collapsed .action-card-image {
+    width: 150px;
+    height: 100px;
+  }
+
+  .action-card-header {
+    display: flex;
+    gap: 20px;
+  }
+
+  .action-card-image {
+    width: 200px;
+    height: 130px;
+    border-radius: 8px;
+    object-fit: cover;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .action-card-info {
+    flex: 1;
+  }
+
+  .action-card-title {
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #28282A;
+    margin-bottom: 8px;
+  }
+
+  .action-card-price {
+    font-size: 14px;
+    color: #28282A;
+  }
+
+  .action-card-price span {
+    color: #4D9EFD;
+    font-weight: 600;
+  }
+
+  .action-card-arrow {
+    position: absolute;
+    bottom: -20px;
+    right: -20px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .action-card-arrow img {
+    width: 40px;
+    height: 40px;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .action-card-arrow.open img {
+    filter: none;
+  }
+
+  /* Expanded card wrapper with SDG sidebar */
+  .action-card-expanded-wrapper {
+    display: flex;
+    gap: 0;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  .action-card-main {
+    flex: 1;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    padding: 24px;
+    position: relative;
+    cursor: pointer;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: visible;
+  }
+
+  .action-card-expanded-wrapper.active .action-card-main {
+    border-radius: 10px 0 0 10px;
+    border-color: #28282A;
+  }
+
+  .action-card-expanded-wrapper:hover .action-card-main {
+    border-color: #28282A;
+  }
+
+  .action-card-expanded-wrapper:not(.active) .action-card-main {
+    padding: 16px;
+  }
+
+  .action-card-expanded-wrapper:not(.active) .action-card-image {
+    width: 150px;
+    height: 100px;
+  }
+
+  .action-card-expanded-wrapper:not(.active) .action-card-details {
+    max-height: 0;
+    opacity: 0;
+    overflow: hidden;
+    margin-top: 0;
+    padding-top: 0;
+    border-top: none;
+  }
+
+  /* SDG sidebar */
+  .action-card-sdg-sidebar {
+    width: 0;
+    max-width: 0;
+    background-color: #F5F5F5;
+    border: 1px solid #E5E5E5;
+    border-left: none;
+    border-radius: 0 10px 10px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 12px 0;
+    gap: 8px;
+    align-self: flex-start;
+    height: fit-content;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+    opacity: 0;
+  }
+
+  .action-card-expanded-wrapper.active .action-card-sdg-sidebar {
+    width: 80px;
+    max-width: 80px;
+    padding: 12px 8px;
+    border-color: #28282A;
+    opacity: 1;
+  }
+
+  .action-card-expanded-wrapper:hover .action-card-sdg-sidebar {
+    border-color: #28282A;
+  }
+
+  .action-card-sdg-sidebar img {
+    width: 50px;
+    height: 50px;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+  }
+
+  /* Expanded card content */
+  .action-card-details {
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #E5E5E5;
+    max-height: 500px;
+    opacity: 1;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+  }
+
+  .action-card.expanded .action-card-details {
+    display: block;
+  }
+
+  .action-card-details ul {
+    list-style: disc;
+    padding-left: 20px;
+    font-size: 14px;
+    color: #666;
+  }
+
+  .action-card-details li {
+    margin-bottom: 12px;
+  }
+
+  /* Sidebar wrapper */
+  .checkout-sidebar-wrapper {
+    width: 400px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Green sidebar */
+  .checkout-sidebar {
+    background-color: #31F995;
+    border-radius: 0 0 10px 10px;
+    padding: 40px;
+    padding-top: 60px;
+    position: relative;
+    overflow: visible;
+    height: 840px;
+    box-sizing: border-box;
+  }
+
+  /* Zigzag top edge */
+  .checkout-sidebar::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 24px;
+    background:
+      linear-gradient(135deg, #FFFDF4 50%, transparent 50%) 0 0 / 24px 24px,
+      linear-gradient(-135deg, #FFFDF4 50%, transparent 50%) 0 0 / 24px 24px;
+    background-position: 0 0;
+  }
+
+  .offset-title {
+    font-size: 40px;
+    font-weight: 500;
+    color: #28282A;
+    line-height: 1.2;
+    margin-bottom: 40px;
+  }
+
+  .credit-info {
+    margin-bottom: 0;
+  }
+
+  .credit-label {
+    font-size: 18px;
+    color: #28282A;
+    margin-bottom: 8px;
+  }
+
+  .credit-price {
+    font-size: 48px;
+    font-weight: 500;
+    color: #28282A;
+  }
+
+  .credit-price span {
+    font-size: 20px;
+    font-weight: 400;
+  }
+
+  /* Certificate note */
+  .sidebar-note {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 20px;
+    background-color: #FFFDF4;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    font-size: 14px;
+    color: #28282A;
+  }
+
+  .sidebar-note img {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    filter: brightness(0);
+  }
+
+  /* Account & Payment section */
+  .checkout-form-section {
+    display: block;
+  }
+
+  .account-section {
+    max-width: 600px;
+  }
+
+  .form-section-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #28282A;
+    margin-bottom: 24px;
+  }
+
+  /* Account fields */
+  .account-field {
+    margin-bottom: 24px;
+  }
+
+  .account-value {
+    font-size: 16px;
+    color: #28282A;
+    padding: 12px 0;
+    border-bottom: 1px solid #E5E5E5;
+  }
+
+  /* Payment methods */
+  .payment-options {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+
+  .payment-option {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 16px;
+    border: 1px solid #E5E5E5;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .payment-option:hover {
+    border-color: #28282A;
+  }
+
+  .payment-option.active {
+    border-color: #4D9EFD;
+    border-width: 2px;
+  }
+
+  .payment-option-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .payment-option-icon img {
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  .payment-option-details {
+    flex: 1;
+  }
+
+  .payment-option-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #28282A;
+  }
+
+  .payment-option-logos {
+    display: flex;
+    gap: 8px;
+    margin-top: 4px;
+  }
+
+  .payment-option-logos img {
+    height: 16px;
+  }
+
+  .payment-checkbox {
+    width: 24px;
+    height: 24px;
+    border: 2px solid #E5E5E5;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .payment-option.active .payment-checkbox {
+    background-color: #4D9EFD;
+    border-color: #4D9EFD;
+  }
+
+  .payment-option.active .payment-checkbox::after {
+    content: '';
+    width: 8px;
+    height: 12px;
+    border: solid white;
+    border-width: 0 2px 2px 0;
+    transform: rotate(45deg);
+    margin-bottom: 4px;
+  }
+
+  /* Card form fields */
+  .card-field {
+    margin-bottom: 20px;
+  }
+
+  .card-field-label {
+    font-size: 14px;
+    color: #666;
+    margin-bottom: 8px;
+    display: block;
+  }
+
+  .card-field-input {
+    width: 100%;
+    padding: 12px 0;
+    border: none;
+    border-bottom: 1px solid #E5E5E5;
+    font-size: 16px;
+    font-family: 'Jost', sans-serif;
+    background: transparent;
+    outline: none;
+  }
+
+  .card-field-row {
+    display: flex;
+    gap: 24px;
+  }
+
+  .card-field-row .card-field {
+    flex: 1;
+  }
+
+  /* Confirm button */
+  .confirm-btn {
+    width: 100%;
+    padding: 18px;
+    background-color: #4D9EFD;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: 'Jost', sans-serif;
+    color: white;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 20px;
+  }
+
+  .confirm-btn:hover {
+    background-color: #3d8ee6;
+  }
+
+  /* Summary section */
+  .summary-section {
+    background-color: #FFFDF4;
+  }
+
+  .summary-title {
+    font-size: 20px;
+    font-weight: 600;
+    color: #28282A;
+    margin-bottom: 24px;
+  }
+
+  .summary-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 0;
+    font-size: 16px;
+    color: #28282A;
+  }
+
+  .summary-row.total {
+    font-weight: 600;
+    border-top: 1px solid #E5E5E5;
+    margin-top: 16px;
+    padding-top: 16px;
+  }
+
+  .summary-row-label {
+    color: #666;
+  }
+
+  .summary-row-sub {
+    font-size: 14px;
+    color: #666;
+  }
+
+  /* Discount code */
+  .discount-input-wrapper {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+    margin-bottom: 16px;
+  }
+
+  .discount-input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 1px solid #E5E5E5;
+    border-radius: 8px;
+    font-size: 16px;
+    font-family: 'Jost', sans-serif;
+    outline: none;
+  }
+
+  .discount-btn {
+    width: 201px;
+    height: 47px;
+    background-color: #4D9EFD;
+    color: white;
+    border: none;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .discount-btn:hover {
+    background-color: #3d8ee6;
+  }
+
+  .discount-success {
+    display: none;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    background-color: #31F995;
+    border-radius: 8px;
+    font-size: 14px;
+    color: #28282A;
+  }
+
+  .discount-success.active {
+    display: flex;
+  }
+
+  .discount-success img {
+    width: 24px;
+    height: 24px;
+  }
+
+  /* ============================================
+     CHECKOUT - RESPONSIVE STYLES
+     ============================================ */
+
+  /* Small Laptop (MacBook Air 13", 1280px-1440px) */
+  @media (max-width: 1440px) {
+    .checkout-left-col {
+      padding: 50px;
+    }
+
+    .checkout-right-col {
+      padding: 50px;
+    }
+
+    .checkout-section-2 {
+      padding: 50px;
+    }
+
+    .section-divider {
+      margin: 0 50px;
+    }
+
+    .checkout-sidebar {
+      padding: 40px 30px;
+      padding-top: 60px;
+    }
+
+    .offset-title {
+      font-size: 36px;
+    }
+
+    .credit-price {
+      font-size: 42px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    .checkout-section-1 {
+      grid-template-columns: 1fr;
+    }
+
+    .checkout-left-col {
+      padding: 40px;
+    }
+
+    .checkout-right-col {
+      padding: 40px;
+      order: -1;
+    }
+
+    .checkout-sidebar-wrapper {
+      width: 100%;
+      max-width: 500px;
+    }
+
+    .checkout-sidebar {
+      height: auto;
+      min-height: 300px;
+    }
+
+    .checkout-section-2 {
+      grid-template-columns: 1fr;
+      padding: 40px;
+      gap: 40px;
+    }
+
+    .section-divider {
+      margin: 0 40px;
+    }
+
+    .account-section {
+      max-width: 100%;
+    }
+
+    .footprint-inputs {
+      gap: 24px;
+    }
+
+    .frequency-buttons {
+      flex-wrap: wrap;
+    }
+
+    .frequency-btn {
+      width: calc(50% - 8px);
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    .checkout-left-col {
+      padding: 20px;
+    }
+
+    .checkout-right-col {
+      padding: 20px;
+    }
+
+    .checkout-section-2 {
+      padding: 20px;
+    }
+
+    .section-divider {
+      margin: 0 20px;
+    }
+
+    .offset-title {
+      font-size: 28px;
+    }
+
+    .credit-price {
+      font-size: 36px;
+    }
+
+    .footprint-inputs {
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .footprint-field {
+      max-width: 100%;
+    }
+
+    .frequency-buttons {
+      flex-direction: column;
+    }
+
+    .frequency-btn {
+      width: 100%;
+    }
+
+    .action-card-header {
+      flex-direction: column;
+    }
+
+    .action-card-image {
+      width: 100%;
+      height: 150px;
+    }
+
+    .action-card-expanded-wrapper:not(.active) .action-card-image {
+      width: 100%;
+      height: 100px;
+    }
+
+    .action-card-sdg-sidebar {
+      display: none;
+    }
+
+    .action-card-expanded-wrapper.active .action-card-main {
+      border-radius: 10px;
+    }
+
+    .card-field-row {
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .discount-input-wrapper {
+      flex-direction: column;
+    }
+
+    .discount-btn {
+      width: 100%;
+    }
+
+    .step-content {
+      margin-left: 0;
+    }
+
+    .step-description {
+      margin-left: 0;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 479px) {
+    .checkout-left-col,
+    .checkout-right-col,
+    .checkout-section-2 {
+      padding: 16px;
+    }
+
+    .section-divider {
+      margin: 0 16px;
+    }
+
+    .checkout-sidebar {
+      padding: 30px 20px;
+      padding-top: 50px;
+    }
+
+    .offset-title {
+      font-size: 24px;
+    }
+
+    .credit-price {
+      font-size: 28px;
+    }
+
+    h1 {
+      font-size: 28px !important;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+{% include 'partials/secondary-nav-dashboard.html' %}
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main>
+
+  <!-- SECTION 1: Checkout Options + Green Sidebar -->
+  <div class="checkout-section-1">
+
+    <!-- Left Column: Title + Checkout Steps -->
+    <div class="checkout-left-col">
+      <p class="text-sm text-dark/60 mb-2">{{ t('checkout.support_climate') }}</p>
+      <h1 style="font-size: 40px; font-family: 'Geist', sans-serif; font-weight: 500;" class="text-dark mb-12">{{ t('checkout.title') }}</h1>
+
+      <!-- Step 1: Fill your annual footprint -->
+      <div class="checkout-step mb-12">
+        <div class="step-title">
+          <span class="step-number">1.</span>
+          <span class="step-text">{{ t('checkout.step1') }}</span>
+        </div>
+        <p class="step-description">{{ t('checkout.step1_desc') }}</p>
+
+        <div class="step-content">
+          <div class="footprint-inputs">
+            <div class="footprint-field">
+              <span class="footprint-label">{{ t('checkout.annual_footprint') }}</span>
+              <input type="number" class="footprint-input" value="2" id="footprint-input">
+            </div>
+            <div class="footprint-field">
+              <span class="footprint-label">{{ t('checkout.total_contribution') }}</span>
+              <input type="text" class="footprint-input" value="82" id="contribution-input" readonly>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 2: Frequency -->
+      <div class="checkout-step mb-12">
+        <div class="step-title">
+          <span class="step-number">2.</span>
+          <span class="step-text">{{ t('checkout.step2') }}</span>
+        </div>
+
+        <div class="step-content">
+          <div class="frequency-buttons">
+            <button class="frequency-btn" data-frequency="monthly">{{ t('checkout.monthly') }}</button>
+            <button class="frequency-btn active" data-frequency="one-time">{{ t('checkout.one_time_payment') }}</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Action Selection -->
+      <div class="checkout-step">
+        <div class="step-title">
+          <span class="step-number">3.</span>
+          <span class="step-text">{{ t('checkout.step3') }}</span>
+        </div>
+
+        <div class="step-content">
+          <div class="action-cards">
+            <!-- Forest Revitalization Card -->
+            <div class="action-card-expanded-wrapper" data-action="forest">
+              <div class="action-card-main">
+                <div class="action-card-header">
+                  <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('dashboard.forest_revitalization') }}" class="action-card-image">
+                  <div class="action-card-info">
+                    <h3 class="action-card-title">{{ t('dashboard.forest_revitalization') }}</h3>
+                    <p class="action-card-price">{{ t('checkout.cost_per_tonne') }}: <span>37EUR</span></p>
+                  </div>
+                </div>
+                <div class="action-card-details">
+                  <ul>
+                    <li>{{ t('checkout.forest_desc_1') }}</li>
+                    <li>{{ t('checkout.forest_desc_2') }}</li>
+                    <li>{{ t('checkout.forest_desc_3') }}</li>
+                  </ul>
+                </div>
+                <div class="action-card-arrow closed">
+                  <img src="{{ url_for('static', filename='assets/dashboard/Group 2477.svg') }}" alt="Expand">
+                </div>
+              </div>
+              <div class="action-card-sdg-sidebar">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_11 1.png') }}" alt="SDG 11">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_13.png') }}" alt="SDG 13">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_15.png') }}" alt="SDG 15">
+              </div>
+            </div>
+
+            <!-- Regenerative Agriculture Card (expanded with SDG sidebar) -->
+            <div class="action-card-expanded-wrapper active" data-action="agriculture">
+              <div class="action-card-main">
+                <div class="action-card-header">
+                  <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/elly-m-y7mLAsTztQs-unsplash 1.png') }}" alt="{{ t('dashboard.regenerative_agriculture') }}" class="action-card-image">
+                  <div class="action-card-info">
+                    <h3 class="action-card-title">{{ t('dashboard.regenerative_agriculture') }}</h3>
+                    <p class="action-card-price">{{ t('checkout.cost_per_tonne') }}: <span>41EUR</span></p>
+                  </div>
+                </div>
+                <div class="action-card-details" style="display: block;">
+                  <ul>
+                    <li>{{ t('checkout.agriculture_desc_1') }}</li>
+                    <li>{{ t('checkout.agriculture_desc_2') }}</li>
+                    <li>{{ t('checkout.agriculture_desc_3') }}</li>
+                  </ul>
+                </div>
+                <div class="action-card-arrow open">
+                  <img src="{{ url_for('static', filename='assets/dashboard/Group 2478.svg') }}" alt="Collapse">
+                </div>
+              </div>
+              <div class="action-card-sdg-sidebar">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_03.png') }}" alt="SDG 3">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_13.png') }}" alt="SDG 13">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_15.png') }}" alt="SDG 15">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right Column: Green Sidebar + Certificate -->
+    <div class="checkout-right-col">
+      <div class="checkout-sidebar-wrapper">
+        <!-- Green Sidebar -->
+        <div class="checkout-sidebar">
+          <h2 class="offset-title">Offset<br>2 tonnes of carbon for 82EUR</h2>
+
+          <div class="credit-info">
+            <p class="credit-label">Forest Revitalization credits from</p>
+            <div class="credit-price">41EUR <span>/ tCO2eq</span></div>
+          </div>
+        </div>
+
+        <!-- Certificate Note -->
+        <div class="sidebar-note">
+          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/diploma 2 1.svg') }}" alt="Certificate">
+          <p>{{ t('checkout.certificate_note') }}</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section Divider -->
+  <hr class="section-divider">
+
+  <!-- SECTION 2: Account Data + Payment -->
+  <div class="checkout-section-2">
+
+    <!-- Left Column: Account Data + Payment -->
+    <div class="account-section">
+      <h3 class="form-section-title">{{ t('checkout.account_data') }}</h3>
+      <div class="account-field">
+        <div class="account-value">{{ current_user.name }}</div>
+      </div>
+      <div class="account-field">
+        <div class="account-value">{{ current_user.email }}</div>
+      </div>
+
+      <!-- Payment Method -->
+      <h3 class="form-section-title" style="margin-top: 32px;">{{ t('checkout.payment_method') }}</h3>
+      <div class="payment-options">
+        <div class="payment-option active" data-payment="card">
+          <div class="payment-option-icon">
+            <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/card.svg') }}" alt="Card">
+          </div>
+          <div class="payment-option-details">
+            <div class="payment-option-title">{{ t('checkout.credit_debit_card') }}</div>
+            <div class="payment-option-logos">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/logo-visa-mastercard 5.png') }}" alt="Visa Mastercard">
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2482.svg') }}" alt="Card">
+            </div>
+          </div>
+          <div class="payment-checkbox"></div>
+        </div>
+        <div class="payment-option" data-payment="paypal">
+          <div class="payment-option-icon">
+            <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Paypal_2014_logo 4.png') }}" alt="PayPal">
+          </div>
+          <div class="payment-option-details">
+            <div class="payment-option-title">PayPal</div>
+          </div>
+          <div class="payment-checkbox"></div>
+        </div>
+      </div>
+
+      <!-- Card Details -->
+      <div class="card-details" id="card-details">
+        <div class="card-field">
+          <label class="card-field-label">{{ t('checkout.name_on_card') }}</label>
+          <input type="text" class="card-field-input" placeholder="">
+        </div>
+        <div class="card-field">
+          <label class="card-field-label">{{ t('checkout.card_number') }}</label>
+          <input type="text" class="card-field-input" placeholder="">
+        </div>
+        <div class="card-field-row">
+          <div class="card-field">
+            <label class="card-field-label">{{ t('checkout.expiration_date') }}</label>
+            <input type="text" class="card-field-input" placeholder="">
+          </div>
+          <div class="card-field">
+            <label class="card-field-label">{{ t('checkout.cvv') }}</label>
+            <input type="text" class="card-field-input" placeholder="">
+          </div>
+        </div>
+      </div>
+
+      <button class="confirm-btn">{{ t('checkout.confirm_payment') }} EUR72</button>
+    </div>
+
+    <!-- Right Column: Summary -->
+    <div class="summary-section">
+      <h3 class="summary-title">{{ t('checkout.summary') }}</h3>
+
+      <div class="summary-row">
+        <div>
+          <div>{{ t('checkout.one_time_contribution') }}</div>
+          <div class="summary-row-sub">2 x {{ t('checkout.carbon_credits') }}</div>
+        </div>
+        <span>EUR82.00</span>
+      </div>
+
+      <div class="summary-row discount-row" style="display: none;">
+        <span class="summary-row-label">{{ t('checkout.discount') }}</span>
+        <span>-EUR10.00</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="summary-row-label">{{ t('checkout.subtotal') }}</span>
+        <span>EUR72.00</span>
+      </div>
+
+      <div class="summary-row">
+        <span class="summary-row-label">{{ t('checkout.tax') }}</span>
+        <span>EUR0.00</span>
+      </div>
+
+      <div class="summary-row total">
+        <span>{{ t('checkout.order_total') }}</span>
+        <span>EUR72.00</span>
+      </div>
+
+      <!-- Discount Code -->
+      <div class="discount-input-wrapper">
+        <input type="text" class="discount-input" placeholder="{{ t('checkout.discount_code') }}">
+        <button class="discount-btn">{{ t('checkout.apply') }}</button>
+      </div>
+
+      <div class="discount-success">
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/promo 1.svg') }}" alt="Success">
+        {{ t('checkout.discount_success') }}
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Section Divider after payment section -->
+  <hr class="section-divider">
+
+</main>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Price per tonne for each methodology
+  const prices = {
+    forest: 37,
+    agriculture: 41
+  };
+
+  // Get current selected methodology
+  function getSelectedMethodology() {
+    const activeCard = document.querySelector('.action-card-expanded-wrapper.active');
+    return activeCard ? activeCard.dataset.action : 'agriculture';
+  }
+
+  // Update all price displays
+  function updatePrices() {
+    const footprintInput = document.getElementById('footprint-input');
+    const contributionInput = document.getElementById('contribution-input');
+    const offsetTitle = document.querySelector('.offset-title');
+    const creditPrice = document.querySelector('.credit-price');
+    const creditLabel = document.querySelector('.credit-label');
+    const confirmBtn = document.querySelector('.confirm-btn');
+
+    // Summary section elements
+    const summarySection = document.querySelector('.summary-section');
+    const summaryRows = summarySection ? summarySection.querySelectorAll('.summary-row') : [];
+
+    const methodology = getSelectedMethodology();
+    const pricePerTonne = prices[methodology];
+    const footprint = parseInt(footprintInput.value) || 0;
+    const total = footprint * pricePerTonne;
+
+    // Update contribution input
+    contributionInput.value = total;
+
+    // Update sidebar
+    if (offsetTitle) {
+      offsetTitle.innerHTML = `Offset<br>${footprint} tonne${footprint !== 1 ? 's' : ''} of carbon for ${total}EUR`;
+    }
+    if (creditPrice) {
+      creditPrice.innerHTML = `${pricePerTonne}EUR <span>/ tCO2eq</span>`;
+    }
+    if (creditLabel) {
+      const methodologyName = methodology === 'forest' ? 'Forest Revitalization' : 'Regenerative Agriculture';
+      creditLabel.textContent = `${methodologyName} credits from`;
+    }
+
+    // Update summary section
+    const discountRow = document.querySelector('.discount-row');
+    const isDiscountApplied = discountRow && discountRow.style.display !== 'none';
+    const discount = isDiscountApplied ? 10 : 0;
+    const finalTotal = Math.max(0, total - discount);
+
+    // Get non-discount summary rows
+    const nonDiscountRows = Array.from(summaryRows).filter(row => !row.classList.contains('discount-row'));
+
+    if (nonDiscountRows.length >= 4) {
+      // First row: One-time Climate Contribution amount and credits count
+      const firstRowAmount = nonDiscountRows[0].querySelector('span:last-child');
+      const creditsText = nonDiscountRows[0].querySelector('.summary-row-sub');
+      if (firstRowAmount) firstRowAmount.textContent = `EUR${total.toFixed(2)}`;
+      if (creditsText) creditsText.textContent = `${footprint} x Carbon Credits`;
+
+      // Discount row (update if visible)
+      if (isDiscountApplied) {
+        const discountAmount = discountRow.querySelector('span:last-child');
+        if (discountAmount) discountAmount.textContent = `-EUR${discount.toFixed(2)}`;
+      }
+
+      // Subtotal row
+      const subtotalAmount = nonDiscountRows[1].querySelector('span:last-child');
+      if (subtotalAmount) subtotalAmount.textContent = `EUR${finalTotal.toFixed(2)}`;
+
+      // Tax row - stays at EUR0.00
+
+      // Order total row
+      const orderTotalAmount = nonDiscountRows[3].querySelector('span:last-child');
+      if (orderTotalAmount) orderTotalAmount.textContent = `EUR${finalTotal.toFixed(2)}`;
+    }
+
+    // Update confirm button
+    if (confirmBtn) {
+      confirmBtn.textContent = `Confirm payment EUR${finalTotal}`;
+    }
+  }
+
+  // Footprint input change handler
+  const footprintInput = document.getElementById('footprint-input');
+  if (footprintInput) {
+    footprintInput.addEventListener('input', updatePrices);
+    footprintInput.addEventListener('change', updatePrices);
+  }
+
+  // Frequency buttons
+  document.querySelectorAll('.frequency-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.frequency-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+
+  // Action cards toggle (for expanded wrapper cards)
+  document.querySelectorAll('.action-card-expanded-wrapper').forEach(wrapper => {
+    const mainCard = wrapper.querySelector('.action-card-main');
+    if (mainCard) {
+      mainCard.addEventListener('click', () => {
+        // Close all cards
+        document.querySelectorAll('.action-card-expanded-wrapper').forEach(w => {
+          w.classList.remove('active');
+          const arrow = w.querySelector('.action-card-arrow');
+          const details = w.querySelector('.action-card-details');
+          if (arrow) {
+            arrow.classList.remove('open');
+            arrow.classList.add('closed');
+            const img = arrow.querySelector('img');
+            if (img) img.src = "{{ url_for('static', filename='assets/dashboard/Group 2477.svg') }}";
+          }
+          if (details) details.style.display = 'none';
+        });
+
+        // Open clicked card
+        wrapper.classList.add('active');
+        const arrow = wrapper.querySelector('.action-card-arrow');
+        const details = wrapper.querySelector('.action-card-details');
+        if (arrow) {
+          arrow.classList.remove('closed');
+          arrow.classList.add('open');
+          const img = arrow.querySelector('img');
+          if (img) img.src = "{{ url_for('static', filename='assets/dashboard/Group 2478.svg') }}";
+        }
+        if (details) details.style.display = 'block';
+
+        // Update prices when methodology changes
+        updatePrices();
+      });
+    }
+  });
+
+  // Payment options
+  document.querySelectorAll('.payment-option').forEach(option => {
+    option.addEventListener('click', () => {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+      option.classList.add('active');
+
+      const cardDetails = document.getElementById('card-details');
+      if (option.dataset.payment === 'card') {
+        cardDetails.style.display = 'block';
+      } else {
+        cardDetails.style.display = 'none';
+      }
+    });
+  });
+
+  // Discount code apply
+  const discountBtn = document.querySelector('.discount-btn');
+  const discountInput = document.querySelector('.discount-input');
+  const discountSuccess = document.querySelector('.discount-success');
+  const discountRow = document.querySelector('.discount-row');
+
+  if (discountBtn && discountInput && discountSuccess && discountRow) {
+    discountBtn.addEventListener('click', () => {
+      const code = discountInput.value.trim();
+      if (code.length > 0) {
+        // Show discount row and success message
+        discountRow.style.display = 'flex';
+        discountSuccess.classList.add('active');
+        // Recalculate prices with discount
+        updatePrices();
+      } else {
+        // Hide discount row and success message
+        discountRow.style.display = 'none';
+        discountSuccess.classList.remove('active');
+        // Recalculate prices without discount
+        updatePrices();
+      }
+    });
+  }
+
+  // Initial price calculation (without discount)
+  updatePrices();
+</script>
+{% endblock %}

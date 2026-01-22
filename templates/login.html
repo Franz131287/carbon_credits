@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login - Carbon Credits</title>
+  <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/responsive.css') }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Jost', sans-serif;
+      background-color: #fffdf4;
+      min-height: 100vh;
+    }
+    .font-geist { font-family: 'Geist', sans-serif; }
+
+    /* Main container - 12 column grid: 8 for gradient, 4 for form */
+    .auth-container {
+      display: grid;
+      grid-template-columns: 8fr 4fr;
+      min-height: 100vh;
+      padding: 70px;
+      gap: 0;
+    }
+
+    /* Left gradient panel - 8/12 of container */
+    .gradient-panel {
+      min-height: 832px;
+      border-radius: 20px;
+      background: linear-gradient(169.15deg, #7a5af0, #57b3ec);
+    }
+
+    /* Right form panel - 4/12 of container */
+    .form-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding-left: 80px;
+      padding-right: 40px;
+    }
+
+    /* View management */
+    .auth-view {
+      display: none;
+    }
+    .auth-view.active {
+      display: block;
+    }
+
+    /* Form elements */
+    .auth-title {
+      font-size: 40px;
+      font-weight: 500;
+      color: #28282a;
+      margin-bottom: 16px;
+    }
+
+    .auth-subtitle {
+      font-size: 18px;
+      font-weight: 300;
+      color: #28282a;
+      margin-bottom: 48px;
+    }
+
+    .auth-link {
+      font-weight: 600;
+      color: #4d9efd;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .auth-link:hover {
+      text-decoration: underline;
+    }
+
+    /* Input fields */
+    .auth-input-group {
+      margin-bottom: 40px;
+    }
+
+    .auth-input-label {
+      font-size: 18px;
+      font-weight: 500;
+      color: #28282a;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .auth-input {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #28282a;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 18px;
+      font-family: 'Jost', sans-serif;
+      color: #28282a;
+      outline: none;
+    }
+
+    .auth-input::placeholder {
+      color: #8d9ac1;
+    }
+
+    .auth-input:focus {
+      border-bottom-color: #4d9efd;
+    }
+
+    .auth-input.error {
+      border-bottom-color: #ff4444;
+    }
+
+    /* Password input with toggle */
+    .password-input-wrapper {
+      position: relative;
+    }
+
+    .password-input-wrapper .auth-input {
+      padding-right: 40px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%);
+      cursor: pointer;
+      opacity: 0.5;
+    }
+
+    .password-toggle:hover {
+      opacity: 1;
+    }
+
+    /* Error and success messages */
+    .error-message {
+      color: #ff4444;
+      font-size: 14px;
+      margin-top: 8px;
+    }
+
+    .flash-message {
+      padding: 12px 16px;
+      border-radius: 8px;
+      margin-bottom: 24px;
+      font-size: 14px;
+    }
+
+    .flash-message.error {
+      background-color: #fee2e2;
+      color: #dc2626;
+      border: 1px solid #fecaca;
+    }
+
+    .flash-message.success {
+      background-color: #dcfce7;
+      color: #16a34a;
+      border: 1px solid #bbf7d0;
+    }
+
+    .flash-message.warning {
+      background-color: #fef3c7;
+      color: #d97706;
+      border: 1px solid #fde68a;
+    }
+
+    .flash-message.info {
+      background-color: #dbeafe;
+      color: #2563eb;
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Helper text */
+    .helper-text {
+      font-size: 16px;
+      font-weight: 300;
+      color: #28282a;
+      margin-top: 12px;
+    }
+
+    /* Submit button */
+    .auth-btn {
+      width: 100%;
+      max-width: 380px;
+      height: 47px;
+      border-radius: 10px;
+      background-color: #4d9efd;
+      color: white;
+      font-size: 18px;
+      font-weight: 600;
+      font-family: 'Jost', sans-serif;
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      margin-top: 24px;
+    }
+
+    .auth-btn:hover {
+      background-color: #3d8ae6;
+    }
+
+    .auth-btn:disabled {
+      background-color: #9ca3af;
+      cursor: not-allowed;
+    }
+
+    .auth-btn-outline {
+      background-color: transparent;
+      border: 2px solid #4d9efd;
+      color: #4d9efd;
+    }
+
+    .auth-btn-outline:hover {
+      background-color: #4d9efd;
+      color: white;
+    }
+
+    /* Divider with text */
+    .divider {
+      display: flex;
+      align-items: center;
+      margin: 48px 0;
+      max-width: 380px;
+    }
+
+    .divider-line {
+      flex: 1;
+      height: 1px;
+      background-color: #28282a;
+    }
+
+    .divider-text {
+      padding: 0 20px;
+      font-size: 18px;
+      color: #28282a;
+    }
+
+    /* Social login buttons */
+    .social-login {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      max-width: 380px;
+    }
+
+    .social-btn {
+      width: 67px;
+      height: 67px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.2s ease;
+      box-shadow: 0px 7px 7px rgba(0, 0, 0, 0.25);
+    }
+
+    .social-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .social-btn.facebook {
+      background-color: #1877f2;
+    }
+
+    .social-btn.google {
+      background-color: #fff;
+    }
+
+    .social-btn.apple {
+      background-color: #28282a;
+    }
+
+    .social-btn img {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Back button using images */
+    .back-btn {
+      width: 40px;
+      height: 40px;
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .back-btn .ellipse-bg {
+      width: 40px;
+      height: 40px;
+    }
+
+    .back-btn .arrow-icon {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 12px;
+      height: 12px;
+    }
+
+    /* Password requirements */
+    .password-requirements {
+      margin-top: 16px;
+    }
+
+    .requirement {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      color: #28282a;
+      margin-bottom: 8px;
+    }
+
+    .requirement-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .requirement-icon.valid {
+      background-color: #4d9efd;
+    }
+
+    .requirement-icon.invalid {
+      background-color: #ccc;
+    }
+
+    /* Phone input with country selector */
+    .phone-input-wrapper {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 2px solid #28282a;
+    }
+
+    .country-selector {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      padding: 8px 0;
+    }
+
+    .country-flag {
+      width: 32px;
+      height: 20px;
+      border-radius: 2px;
+    }
+
+    .phone-input-wrapper .auth-input {
+      border-bottom: none;
+      flex: 1;
+    }
+
+    /* Select dropdown */
+    .auth-select {
+      width: 100%;
+      border: none;
+      border-bottom: 2px solid #28282a;
+      background: transparent;
+      padding: 8px 0;
+      font-size: 18px;
+      font-family: 'Jost', sans-serif;
+      color: #8d9ac1;
+      outline: none;
+      cursor: pointer;
+      appearance: none;
+      background-image: url("data:image/svg+xml,%3Csvg width='12' height='8' viewBox='0 0 12 8' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1.5L6 6.5L11 1.5' stroke='%2328282a' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right center;
+    }
+
+    .auth-select:focus {
+      border-bottom-color: #4d9efd;
+    }
+
+    .auth-select option {
+      color: #28282a;
+    }
+
+    /* Terms text */
+    .terms-text {
+      font-size: 14px;
+      font-weight: 300;
+      color: #28282a;
+      margin-top: 24px;
+      line-height: 1.5;
+      max-width: 380px;
+    }
+
+    .terms-text a {
+      color: #4d9efd;
+      text-decoration: none;
+    }
+
+    .terms-text a:hover {
+      text-decoration: underline;
+    }
+
+    /* Button group */
+    .btn-group {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      max-width: 380px;
+    }
+
+    /* Title with back button - vertically centered */
+    .title-with-back {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .title-with-back .auth-title {
+      margin-bottom: 0;
+    }
+
+    /* Centered content wrapper for login bottom section */
+    .auth-bottom-centered {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .auth-bottom-centered .auth-btn {
+      margin-left: 0;
+      margin-right: 0;
+    }
+
+    .auth-bottom-centered .divider {
+      width: 100%;
+    }
+
+    .auth-bottom-centered .social-login {
+      width: 100%;
+    }
+
+    /* Responsive Styles */
+
+    /* Small Laptop (MacBook Air 13", 1280px-1440px) */
+    @media (max-width: 1440px) {
+      .auth-container {
+        padding: 50px;
+      }
+
+      .form-panel {
+        padding-left: 50px;
+        padding-right: 30px;
+      }
+
+      .gradient-panel {
+        min-height: 650px;
+      }
+
+      .auth-title {
+        font-size: 36px;
+      }
+    }
+
+    @media (max-width: 1024px) {
+      .auth-container {
+        grid-template-columns: 1fr 1fr;
+        padding: 40px;
+      }
+
+      .form-panel {
+        padding-left: 40px;
+        padding-right: 20px;
+      }
+
+      .gradient-panel {
+        min-height: 600px;
+      }
+
+      .auth-title {
+        font-size: 32px;
+      }
+
+      .auth-subtitle {
+        font-size: 16px;
+        margin-bottom: 32px;
+      }
+
+      .auth-input-group {
+        margin-bottom: 24px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .auth-container {
+        grid-template-columns: 1fr;
+        padding: 20px;
+        gap: 24px;
+      }
+
+      .gradient-panel {
+        min-height: 120px;
+        order: -1;
+      }
+
+      .form-panel {
+        padding: 0;
+      }
+
+      .auth-title {
+        font-size: 28px;
+        margin-bottom: 12px;
+      }
+
+      .auth-subtitle {
+        font-size: 14px;
+        margin-bottom: 24px;
+      }
+
+      .auth-input-group {
+        margin-bottom: 20px;
+      }
+
+      .auth-input-label {
+        font-size: 16px;
+      }
+
+      .auth-input {
+        font-size: 16px;
+      }
+
+      .auth-btn {
+        padding: 14px;
+        font-size: 14px;
+      }
+
+      .social-login {
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .social-btn {
+        width: 100%;
+        justify-content: center;
+      }
+
+      .auth-back-link {
+        position: static;
+        margin-bottom: 24px;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .auth-container {
+        padding: 16px;
+        gap: 20px;
+      }
+
+      .gradient-panel {
+        min-height: 100px;
+        border-radius: 12px;
+      }
+
+      .auth-title {
+        font-size: 24px;
+      }
+
+      .auth-subtitle {
+        font-size: 13px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <!-- Left Gradient Panel -->
+    <div class="gradient-panel"></div>
+
+    <!-- Right Form Panel -->
+    <div class="form-panel">
+
+      <!-- Flash Messages -->
+      {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+          {% for category, message in messages %}
+            <div class="flash-message {{ category }}">{{ message }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+
+      <!-- VIEW: Login -->
+      <div class="auth-view active" id="view-login">
+        <h1 class="auth-title">Welcome!</h1>
+        <p class="auth-subtitle">Don't have an account yet? <a class="auth-link" onclick="showView('view-registration-type')">Create one for free</a></p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+          <div class="auth-input-group">
+            <label class="auth-input-label">Email address</label>
+            <input type="email" name="email" class="auth-input" id="login-email" placeholder="john.doe@example.com" required>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" name="password" class="auth-input" id="login-password" placeholder="Enter your password" required>
+              <span class="password-toggle" onclick="togglePassword('login-password')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p class="helper-text">Forgot your password? <a class="auth-link" onclick="showView('view-reset-password')">Reset password</a></p>
+          </div>
+
+          <div class="auth-bottom-centered">
+            <button type="submit" class="auth-btn">Login</button>
+
+            <div class="divider">
+              <div class="divider-line"></div>
+              <span class="divider-text">or connect with</span>
+              <div class="divider-line"></div>
+            </div>
+
+            <div class="social-login">
+              <div class="social-btn facebook">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M18 2H15C13.6739 2 12.4021 2.52678 11.4645 3.46447C10.5268 4.40215 10 5.67392 10 7V10H7V14H10V22H14V14H17L18 10H14V7C14 6.73478 14.1054 6.48043 14.2929 6.29289C14.4804 6.10536 14.7348 6 15 6H18V2Z" fill="white"/>
+                </svg>
+              </div>
+              <div class="social-btn google">
+                <img src="{{ url_for('static', filename='assets/sign_in/Google Logo.svg') }}" alt="Google">
+              </div>
+              <div class="social-btn apple">
+                <img src="{{ url_for('static', filename='assets/sign_in/Apple Logo.svg') }}" alt="Apple">
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+
+      <!-- VIEW: Registration Type Selection -->
+      <div class="auth-view" id="view-registration-type">
+        <h1 class="auth-title">Registration type</h1>
+        <p class="auth-subtitle">Already have an account? <a class="auth-link" onclick="showView('view-login')">Log in</a></p>
+
+        <div class="btn-group">
+          <button class="auth-btn" onclick="showView('view-register-individual-1')">Individual</button>
+          <button class="auth-btn" onclick="showView('view-register-company-1')">Company</button>
+        </div>
+      </div>
+
+      <!-- VIEW: Register Individual - Step 1 -->
+      <div class="auth-view" id="view-register-individual-1">
+        <div class="title-with-back">
+          <div class="back-btn" onclick="showView('view-registration-type')">
+            <img src="{{ url_for('static', filename='assets/sign_in/Ellipse_back.png') }}" alt="" class="ellipse-bg">
+            <img src="{{ url_for('static', filename='assets/sign_in/arrow_back.png') }}" alt="" class="arrow-icon">
+          </div>
+          <h1 class="auth-title">Create an account</h1>
+        </div>
+        <p class="auth-subtitle">Already have an account? <a class="auth-link" onclick="showView('view-login')">Log in</a></p>
+
+        <form id="register-individual-form-1">
+          <div class="auth-input-group">
+            <label class="auth-input-label">First name</label>
+            <input type="text" name="first_name" class="auth-input" placeholder="John" required>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Last name</label>
+            <input type="text" name="last_name" class="auth-input" placeholder="Doe" required>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Email address</label>
+            <input type="email" name="email" class="auth-input" placeholder="john.doe@example.com" required>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Phone number</label>
+            <div class="phone-input-wrapper">
+              <div class="country-selector">
+                <img src="{{ url_for('static', filename='assets/sign_in/romania (4) 1.png') }}" alt="Romania" class="country-flag">
+                <svg width="12" height="8" viewBox="0 0 12 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M1 1.5L6 6.5L11 1.5" stroke="#28282a" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <input type="tel" name="phone" class="auth-input" placeholder="+40">
+            </div>
+          </div>
+
+          <button type="button" class="auth-btn" onclick="showView('view-register-individual-2')">Continue</button>
+        </form>
+      </div>
+
+      <!-- VIEW: Register Individual - Step 2 (Password) -->
+      <div class="auth-view" id="view-register-individual-2">
+        <div class="title-with-back">
+          <div class="back-btn" onclick="showView('view-register-individual-1')">
+            <img src="{{ url_for('static', filename='assets/sign_in/Ellipse_back.png') }}" alt="" class="ellipse-bg">
+            <img src="{{ url_for('static', filename='assets/sign_in/arrow_back.png') }}" alt="" class="arrow-icon">
+          </div>
+          <h1 class="auth-title">Create an account</h1>
+        </div>
+        <p class="auth-subtitle">Already have an account? <a class="auth-link" onclick="showView('view-login')">Log in</a></p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+          <input type="hidden" name="user_type" value="individual">
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Select country of residence</label>
+            <select name="country" class="auth-select" required>
+              <option value="" disabled selected>Select country of residence</option>
+              <option value="ro">Romania</option>
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="de">Germany</option>
+              <option value="fr">France</option>
+            </select>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" name="password" class="auth-input" id="register-password" placeholder="Create a password" required>
+              <span class="password-toggle" onclick="togglePassword('register-password')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Confirm password</label>
+            <div class="password-input-wrapper">
+              <input type="password" name="password_confirm" class="auth-input" id="register-confirm-password" placeholder="Confirm your password" required>
+              <span class="password-toggle" onclick="togglePassword('register-confirm-password')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="password-requirements">
+              <div class="requirement">
+                <span class="requirement-icon invalid" id="req-length">
+                  <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 5L4 8L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>Must be at least 8 characters</span>
+              </div>
+              <div class="requirement">
+                <span class="requirement-icon invalid" id="req-special">
+                  <svg width="12" height="10" viewBox="0 0 12 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M1 5L4 8L11 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>Must contain one special character</span>
+              </div>
+            </div>
+          </div>
+
+          <p class="terms-text">By creating an account, you agree to all our <a href="#">Terms and Conditions</a> and our <a href="#">Privacy Policy</a></p>
+
+          <button type="submit" class="auth-btn">Register</button>
+        </form>
+      </div>
+
+      <!-- VIEW: Register Company - Step 1 -->
+      <div class="auth-view" id="view-register-company-1">
+        <div class="title-with-back">
+          <div class="back-btn" onclick="showView('view-registration-type')">
+            <img src="{{ url_for('static', filename='assets/sign_in/Ellipse_back.png') }}" alt="" class="ellipse-bg">
+            <img src="{{ url_for('static', filename='assets/sign_in/arrow_back.png') }}" alt="" class="arrow-icon">
+          </div>
+          <h1 class="auth-title">Create an account</h1>
+        </div>
+        <p class="auth-subtitle">Already have an account? <a class="auth-link" onclick="showView('view-login')">Log in</a></p>
+
+        <form id="register-company-form-1">
+          <div class="auth-input-group">
+            <label class="auth-input-label">Company name</label>
+            <input type="text" name="company_name" class="auth-input" placeholder="Your company name" required>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Select industry</label>
+            <select name="industry" class="auth-select" required>
+              <option value="" disabled selected>Select industry</option>
+              <option value="tech">Technology</option>
+              <option value="finance">Finance</option>
+              <option value="healthcare">Healthcare</option>
+              <option value="manufacturing">Manufacturing</option>
+              <option value="retail">Retail</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Select company size</label>
+            <select name="company_size" class="auth-select" required>
+              <option value="" disabled selected>Select company size</option>
+              <option value="1-10">1-10 employees</option>
+              <option value="11-50">11-50 employees</option>
+              <option value="51-200">51-200 employees</option>
+              <option value="201-500">201-500 employees</option>
+              <option value="500+">500+ employees</option>
+            </select>
+          </div>
+
+          <button type="button" class="auth-btn" onclick="showView('view-register-company-2')">Continue</button>
+        </form>
+      </div>
+
+      <!-- VIEW: Register Company - Step 2 -->
+      <div class="auth-view" id="view-register-company-2">
+        <div class="title-with-back">
+          <div class="back-btn" onclick="showView('view-register-company-1')">
+            <img src="{{ url_for('static', filename='assets/sign_in/Ellipse_back.png') }}" alt="" class="ellipse-bg">
+            <img src="{{ url_for('static', filename='assets/sign_in/arrow_back.png') }}" alt="" class="arrow-icon">
+          </div>
+          <h1 class="auth-title">Create an account</h1>
+        </div>
+        <p class="auth-subtitle">Already have an account? <a class="auth-link" onclick="showView('view-login')">Log in</a></p>
+
+        <form method="POST" action="{{ url_for('register') }}">
+          <input type="hidden" name="user_type" value="company">
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Select country of incorporation</label>
+            <select name="country" class="auth-select" required>
+              <option value="" disabled selected>Select country of incorporation</option>
+              <option value="ro">Romania</option>
+              <option value="us">United States</option>
+              <option value="uk">United Kingdom</option>
+              <option value="de">Germany</option>
+              <option value="fr">France</option>
+            </select>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Password</label>
+            <div class="password-input-wrapper">
+              <input type="password" name="password" class="auth-input" id="company-password" placeholder="Create a password" required>
+              <span class="password-toggle" onclick="togglePassword('company-password')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <div class="auth-input-group">
+            <label class="auth-input-label">Confirm password</label>
+            <div class="password-input-wrapper">
+              <input type="password" name="password_confirm" class="auth-input" id="company-confirm-password" placeholder="Confirm your password" required>
+              <span class="password-toggle" onclick="togglePassword('company-confirm-password')">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                  <path d="M12 5C5.63636 5 2 12 2 12C2 12 5.63636 19 12 19C18.3636 19 22 12 22 12C22 12 18.3636 5 12 5Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                  <path d="M12 15C13.6569 15 15 13.6569 15 12C15 10.3431 13.6569 9 12 9C10.3431 9 9 10.3431 9 12C9 13.6569 10.3431 15 12 15Z" stroke="#4d9efd" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+          </div>
+
+          <p class="terms-text">By creating an account, you agree to all our <a href="#">Terms and Conditions</a> and our <a href="#">Privacy Policy</a></p>
+
+          <button type="submit" class="auth-btn">Register</button>
+        </form>
+      </div>
+
+      <!-- VIEW: Reset Password -->
+      <div class="auth-view" id="view-reset-password">
+        <div class="title-with-back">
+          <div class="back-btn" onclick="showView('view-login')">
+            <img src="{{ url_for('static', filename='assets/sign_in/Ellipse_back.png') }}" alt="" class="ellipse-bg">
+            <img src="{{ url_for('static', filename='assets/sign_in/arrow_back.png') }}" alt="" class="arrow-icon">
+          </div>
+          <h1 class="auth-title">Reset your password</h1>
+        </div>
+        <p class="auth-subtitle" style="margin-bottom: 32px;">Please enter your email address. We will send you an email to reset your password.</p>
+
+        <form method="POST" action="{{ url_for('forgot_password') }}">
+          <div class="auth-input-group">
+            <label class="auth-input-label">Email address</label>
+            <input type="email" name="email" class="auth-input" id="reset-email" placeholder="john.doe@example.com" required>
+          </div>
+
+          <button type="submit" class="auth-btn">Send email</button>
+        </form>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // View switching
+    function showView(viewId) {
+      document.querySelectorAll('.auth-view').forEach(view => {
+        view.classList.remove('active');
+      });
+      document.getElementById(viewId).classList.add('active');
+    }
+
+    // Password toggle
+    function togglePassword(inputId) {
+      const input = document.getElementById(inputId);
+      if (input.type === 'password') {
+        input.type = 'text';
+      } else {
+        input.type = 'password';
+      }
+    }
+
+    // Check for hash on page load
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash;
+      if (hash === '#register') {
+        showView('view-registration-type');
+      }
+    });
+
+    // Password validation
+    const passwordInput = document.getElementById('register-password');
+    if (passwordInput) {
+      passwordInput.addEventListener('input', function() {
+        const password = this.value;
+        const reqLength = document.getElementById('req-length');
+        const reqSpecial = document.getElementById('req-special');
+
+        if (password.length >= 8) {
+          reqLength.classList.remove('invalid');
+          reqLength.classList.add('valid');
+        } else {
+          reqLength.classList.remove('valid');
+          reqLength.classList.add('invalid');
+        }
+
+        if (/[!@#$%^&*(),.?":{}|<>]/.test(password)) {
+          reqSpecial.classList.remove('invalid');
+          reqSpecial.classList.add('valid');
+        } else {
+          reqSpecial.classList.remove('valid');
+          reqSpecial.classList.add('invalid');
+        }
+      });
+    }
+  </script>
+</body>
+</html>

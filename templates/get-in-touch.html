@@ -1,0 +1,826 @@
+{% extends 'base.html' %}
+{% block title %}Get in Touch{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     GET IN TOUCH - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  .hero-banner-container {
+    position: relative;
+    overflow: hidden;
+    background: #47B3AA;
+  }
+
+  .hero-banner-container img {
+    display: none;
+  }
+
+  .hero-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: blobMove 12s ease-in-out infinite, blobColor 12s ease-in-out infinite;
+  }
+
+  @keyframes blobMove {
+    0%, 100% { left: 70%; width: 480px; height: 480px; }
+    25% { left: 40%; width: 520px; height: 520px; }
+    50% { left: 5%; width: 450px; height: 450px; }
+    75% { left: 40%; width: 500px; height: 500px; }
+  }
+
+  @keyframes blobColor {
+    0%, 100% { background: #3FF1B9; }
+    25% { background: #46B0AE; }
+    50% { background: #37BFCA; }
+    75% { background: #4AC599; }
+  }
+
+  /* Tab buttons */
+  .tab-btn {
+    padding: 14px 24px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border: 1px solid #28282A;
+    background: transparent;
+    color: #28282A;
+  }
+
+  .tab-btn.active {
+    background: #4D9EFD;
+    border-color: #4D9EFD;
+    color: white;
+  }
+
+  .tab-btn:not(.active):hover {
+    background: #28282A;
+    color: white;
+  }
+
+  /* Form styles */
+  .form-section {
+    display: none;
+  }
+
+  .form-section.active {
+    display: block;
+  }
+
+  .form-input {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #28282A;
+    padding: 12px 0;
+    font-size: 16px;
+    color: #28282A;
+    outline: none;
+    font-family: 'Jost', sans-serif;
+  }
+
+  .form-input::placeholder {
+    color: #28282A;
+  }
+
+  .form-input:focus {
+    border-bottom-color: #4D9EFD;
+  }
+
+  .form-textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    border-bottom: 1px solid #28282A;
+    padding: 12px 0;
+    font-size: 16px;
+    color: #28282A;
+    outline: none;
+    font-family: 'Jost', sans-serif;
+    resize: none;
+    min-height: 80px;
+  }
+
+  .form-textarea::placeholder {
+    color: #28282A;
+  }
+
+  .form-textarea:focus {
+    border-bottom-color: #4D9EFD;
+  }
+
+  /* Custom checkbox */
+  .custom-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #28282A;
+  }
+
+  .custom-checkbox input {
+    display: none;
+  }
+
+  .checkbox-box {
+    width: 24px;
+    height: 24px;
+    border: 1px solid #28282A;
+    border-radius: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s ease;
+    flex-shrink: 0;
+  }
+
+  .custom-checkbox input:checked + .checkbox-box {
+    background: #4D9EFD;
+    border-color: #4D9EFD;
+  }
+
+  .checkbox-box svg {
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  .custom-checkbox input:checked + .checkbox-box svg {
+    opacity: 1;
+  }
+
+  /* Radio button styles */
+  .radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Submit button */
+  .submit-btn {
+    background: #4D9EFD;
+    color: white;
+    width: 147px;
+    height: 52px;
+    border-radius: 9999px;
+    font-family: 'Geist', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    text-transform: uppercase;
+    cursor: pointer;
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: all 0.3s ease;
+  }
+
+  .submit-btn:hover {
+    background: #3d8ae6;
+  }
+
+  .submit-btn .arrow-circle {
+    width: 24px;
+    height: 24px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ============================================
+     GET IN TOUCH - RESPONSIVE STYLES
+     ============================================ */
+
+  /* Small Laptop (MacBook Air 13", 1280px-1440px) */
+  @media (max-width: 1440px) {
+    .mx-\[117px\] {
+      margin-left: 60px !important;
+      margin-right: 60px !important;
+    }
+
+    .mx-\[57px\] {
+      margin-left: 40px !important;
+      margin-right: 40px !important;
+    }
+
+    /* Hero title */
+    .text-\[70px\] {
+      font-size: 56px !important;
+    }
+
+    /* Form grid - reduce middle column space */
+    .grid.grid-cols-3 > div:nth-child(2) {
+      display: none;
+    }
+
+    .grid.grid-cols-3 {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 60px;
+    }
+  }
+
+  /* Tablet */
+  @media (max-width: 1024px) {
+    /* Hero title */
+    .text-\[70px\] {
+      font-size: 48px !important;
+    }
+
+    /* Tab buttons - wrap */
+    .flex.gap-8.mb-8 {
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .tab-btn {
+      padding: 12px 20px;
+      font-size: 12px;
+    }
+
+    /* Form grid - 2 columns */
+    .grid.grid-cols-3 {
+      grid-template-columns: 1fr 1fr !important;
+      gap: 40px;
+    }
+
+    .grid.grid-cols-3 > div:nth-child(2) {
+      display: none;
+    }
+
+    /* Form title */
+    .text-\[40px\] {
+      font-size: 32px !important;
+    }
+  }
+
+  /* Mobile */
+  @media (max-width: 767px) {
+    /* Hero title */
+    .text-\[70px\] {
+      font-size: 32px !important;
+      line-height: 1.3 !important;
+    }
+
+    /* Hero description - single line */
+    section.bg-cream.pt-16 p br {
+      display: none;
+    }
+
+    /* Tab buttons - stack vertically */
+    .flex.gap-8.mb-8 {
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .tab-btn {
+      width: 100%;
+      text-align: center;
+      padding: 14px 20px;
+      font-size: 13px;
+    }
+
+    /* Hero banner */
+    .hero-banner-container,
+    section.bg-cream.pt-16 .mx-\[57px\] > div {
+      height: 200px !important;
+    }
+
+    /* Form grid - single column with reordered items */
+    .grid.grid-cols-3 {
+      display: flex !important;
+      flex-direction: column !important;
+      gap: 32px;
+    }
+
+    /* Reorder: checkboxes first (3rd child), then inputs (1st child) */
+    .grid.grid-cols-3 > div:nth-child(1) {
+      order: 2;
+    }
+
+    .grid.grid-cols-3 > div:nth-child(2) {
+      display: none;
+    }
+
+    .grid.grid-cols-3 > div:nth-child(3) {
+      order: 1;
+    }
+
+    /* Form inner grid */
+    .grid.grid-cols-2 {
+      grid-template-columns: 1fr !important;
+    }
+
+    .grid.grid-cols-2 .col-span-2 {
+      grid-column: span 1 !important;
+    }
+
+    /* Form title */
+    .text-\[40px\] {
+      font-size: 28px !important;
+    }
+
+    /* Checkbox text */
+    .custom-checkbox span:last-child {
+      font-size: 14px;
+    }
+
+    /* Submit button */
+    .submit-btn {
+      width: 100%;
+      margin-top: 32px !important;
+    }
+  }
+
+  /* Small Mobile */
+  @media (max-width: 479px) {
+    .text-\[70px\] {
+      font-size: 26px !important;
+    }
+
+    .text-\[40px\] {
+      font-size: 24px !important;
+    }
+
+    .tab-btn {
+      font-size: 12px;
+      padding: 12px 16px;
+    }
+
+    section.bg-cream.pt-16 .mx-\[57px\] > div {
+      height: 150px !important;
+    }
+  }
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+<!-- No secondary nav for this page -->
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-cream pt-16 pb-8">
+  <div class="mx-[117px]">
+    <h1 class="text-[70px] font-medium text-dark mb-4 font-jost">{{ t('contact.title') }}</h1>
+    <p class="text-lg text-dark mb-8">
+      {{ t('contact.description') }}
+    </p>
+
+    <p class="text-dark mb-4">{{ t('contact.how_help') }}</p>
+
+    <!-- Tab Buttons -->
+    <div class="flex gap-8 mb-8">
+      <button class="tab-btn active" data-tab="invest">{{ t('contact.tab_invest') }}</button>
+      <button class="tab-btn" data-tab="brand">{{ t('contact.tab_brand') }}</button>
+      <button class="tab-btn" data-tab="project">{{ t('contact.tab_project') }}</button>
+    </div>
+  </div>
+
+  <!-- Hero Banner with gradient -->
+  <div class="mx-[57px]">
+    <div class="w-full h-[320px] rounded-[10px]" style="background: linear-gradient(136.58deg, #db6e3c, #eadb3a);"></div>
+  </div>
+</section>
+
+<!-- Forms Section -->
+<section class="bg-cream py-16">
+  <div class="mx-[117px]">
+
+    <!-- Form 1: Invest in nature -->
+    <form class="form-section active" id="form-invest" method="POST" action="{{ url_for('get_in_touch') }}">
+      <input type="hidden" name="form_type" value="invest">
+      <h2 class="text-[40px] font-medium text-dark mb-2">{{ t('contact.invest_title') }}</h2>
+      <p class="text-dark mb-10">{{ t('contact.invest_subtitle') }}</p>
+
+      <div class="grid grid-cols-3">
+        <!-- Left: Input fields (1/3) -->
+        <div>
+          <div class="grid grid-cols-2 gap-x-8 gap-y-6">
+            <input type="text" name="first_name" class="form-input" placeholder="{{ t('contact.form_first_name') }}" required>
+            <input type="text" name="last_name" class="form-input" placeholder="{{ t('contact.form_last_name') }}" required>
+            <input type="email" name="email" class="form-input col-span-2" placeholder="{{ t('contact.form_email') }}" required>
+            <input type="tel" name="phone" class="form-input col-span-2" placeholder="{{ t('contact.form_phone') }}">
+            <input type="text" name="subject" class="form-input col-span-2" placeholder="{{ t('contact.form_subject') }}" required>
+            <textarea name="message" class="form-textarea col-span-2" rows="4" placeholder="{{ t('contact.form_message') }}" required></textarea>
+          </div>
+
+          <div class="mt-8 space-y-6">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_communications" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_communications') }}</span>
+            </label>
+
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_data" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_data') }}</span>
+            </label>
+
+            <p class="text-dark">{{ t('contact.privacy_notice') }} <a href="#" class="underline">{{ t('contact.privacy_policy') }}</a></p>
+          </div>
+
+          <button type="submit" class="submit-btn mt-16">
+            {{ t('contact.submit') }}
+            <span class="arrow-circle">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M1 9L9 1M9 1H2M9 1V8" stroke="#4D9EFD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <!-- Middle: Empty space (1/3) -->
+        <div></div>
+
+        <!-- Right: Checkbox options (1/3) -->
+        <div>
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.goal_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="personal_offset">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.goal_personal') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="nature_biodiversity">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.goal_nature') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="sustainable_lifestyle">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.goal_sustainable') }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.projects_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="projects[]" value="forest">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.projects_forest') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="projects[]" value="agriculture">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.projects_agriculture') }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div>
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.matters_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="matters[]" value="verified_impact">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.matters_verified') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="matters[]" value="transparency">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.matters_transparency') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="matters[]" value="local_community">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.matters_community') }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Form 2: Help your brand reduce emissions -->
+    <form class="form-section" id="form-brand" method="POST" action="{{ url_for('get_in_touch') }}">
+      <input type="hidden" name="form_type" value="brand">
+      <h2 class="text-[40px] font-medium text-dark mb-2">{{ t('contact.brand_title') }}</h2>
+      <p class="text-dark mb-10">{{ t('contact.brand_subtitle') }}</p>
+
+      <div class="grid grid-cols-3">
+        <div>
+          <div class="grid grid-cols-2 gap-x-8 gap-y-6">
+            <input type="text" name="first_name" class="form-input" placeholder="{{ t('contact.form_first_name') }}" required>
+            <input type="text" name="last_name" class="form-input" placeholder="{{ t('contact.form_last_name') }}" required>
+            <input type="email" name="email" class="form-input col-span-2" placeholder="{{ t('contact.form_work_email') }}" required>
+            <input type="text" name="company" class="form-input col-span-2" placeholder="{{ t('contact.form_company') }}" required>
+            <input type="text" name="subject" class="form-input col-span-2" placeholder="{{ t('contact.form_subject') }}" required>
+            <textarea name="message" class="form-textarea col-span-2" rows="4" placeholder="{{ t('contact.form_message') }}" required></textarea>
+          </div>
+
+          <div class="mt-8 space-y-6">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_communications" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_communications') }}</span>
+            </label>
+
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_data" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_data') }}</span>
+            </label>
+
+            <p class="text-dark">{{ t('contact.privacy_notice') }} <a href="#" class="underline">{{ t('contact.privacy_policy') }}</a></p>
+          </div>
+
+          <button type="submit" class="submit-btn mt-16">
+            {{ t('contact.submit') }}
+            <span class="arrow-circle">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M1 9L9 1M9 1H2M9 1V8" stroke="#4D9EFD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div></div>
+
+        <div>
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.company_goal_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="carbon_neutrality">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.company_goal_neutrality') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="green_projects">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.company_goal_green') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="goal[]" value="customer_engagement">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.company_goal_engage') }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.timeline_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="timeline[]" value="3_months">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.timeline_3months') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="timeline[]" value="this_year">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.timeline_this_year') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="timeline[]" value="exploring">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.timeline_exploring') }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <!-- Form 3: Introduce your carbon project -->
+    <form class="form-section" id="form-project" method="POST" action="{{ url_for('get_in_touch') }}">
+      <input type="hidden" name="form_type" value="project">
+      <h2 class="text-[40px] font-medium text-dark mb-2">{{ t('contact.project_title') }}</h2>
+      <p class="text-dark mb-10">{{ t('contact.project_subtitle') }}</p>
+
+      <div class="grid grid-cols-3">
+        <div>
+          <div class="grid grid-cols-2 gap-x-8 gap-y-6">
+            <input type="text" name="first_name" class="form-input" placeholder="{{ t('contact.form_first_name') }}" required>
+            <input type="text" name="last_name" class="form-input" placeholder="{{ t('contact.form_last_name') }}" required>
+            <input type="email" name="email" class="form-input col-span-2" placeholder="{{ t('contact.form_email') }}" required>
+            <input type="text" name="county" class="form-input col-span-2" placeholder="{{ t('contact.form_county') }}" required>
+            <input type="text" name="subject" class="form-input col-span-2" placeholder="{{ t('contact.form_subject') }}" required>
+            <textarea name="message" class="form-textarea col-span-2" rows="4" placeholder="{{ t('contact.form_message') }}" required></textarea>
+          </div>
+
+          <div class="mt-8 space-y-6">
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_communications" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_communications') }}</span>
+            </label>
+
+            <label class="custom-checkbox">
+              <input type="checkbox" name="consent_data" required>
+              <span class="checkbox-box">
+                <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                  <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+              <span>{{ t('contact.consent_data') }}</span>
+            </label>
+
+            <p class="text-dark">{{ t('contact.privacy_notice') }} <a href="#" class="underline">{{ t('contact.privacy_policy') }}</a></p>
+          </div>
+
+          <button type="submit" class="submit-btn mt-16">
+            {{ t('contact.submit') }}
+            <span class="arrow-circle">
+              <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
+                <path d="M1 9L9 1M9 1H2M9 1V8" stroke="#4D9EFD" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </span>
+          </button>
+        </div>
+
+        <div></div>
+
+        <div>
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.stage_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="stage[]" value="concept">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.stage_concept') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="stage[]" value="development">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.stage_development') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="stage[]" value="ready">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.stage_ready') }}</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="mb-10">
+            <h3 class="font-medium text-dark mb-4">{{ t('contact.type_question') }}</h3>
+            <div class="radio-group">
+              <label class="custom-checkbox">
+                <input type="checkbox" name="type[]" value="reforestation">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.type_reforestation') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="type[]" value="agriculture">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.type_agriculture') }}</span>
+              </label>
+              <label class="custom-checkbox">
+                <input type="checkbox" name="type[]" value="other">
+                <span class="checkbox-box">
+                  <svg width="14" height="10" viewBox="0 0 14 10" fill="none">
+                    <path d="M1 5L5 9L13 1" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  </svg>
+                </span>
+                <span>{{ t('contact.type_other') }}</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+    </form>
+
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // Tab switching functionality
+  const tabButtons = document.querySelectorAll('.tab-btn');
+  const formSections = document.querySelectorAll('.form-section');
+
+  tabButtons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      const tabName = btn.getAttribute('data-tab');
+
+      // Update button states
+      tabButtons.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+
+      // Update form visibility
+      formSections.forEach(section => {
+        section.classList.remove('active');
+        if (section.id === `form-${tabName}`) {
+          section.classList.add('active');
+        }
+      });
+    });
+  });
+</script>
+{% endblock %}

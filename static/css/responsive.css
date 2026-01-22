@@ -1,0 +1,1514 @@
+/* ============================================
+   CARBON CREDITS - CENTRALIZED RESPONSIVE STYLES
+   ============================================
+
+   Breakpoints:
+   - 1536px: Small Laptop (MacBook Air 13", 14" laptops)
+   - 1024px: Tablet
+   - 767px: Mobile
+   - 479px: Small Mobile
+
+   ============================================ */
+
+/* ============================================
+   SMALL LAPTOP (1280px - 1536px)
+   MacBook Air 13", 14" laptops, smaller screens
+   ============================================ */
+@media (max-width: 1536px) {
+  /* === GLOBAL MARGINS === */
+  .mx-\[117px\] {
+    margin-left: 60px !important;
+    margin-right: 60px !important;
+  }
+
+  .mx-\[57px\] {
+    margin-left: 40px !important;
+    margin-right: 40px !important;
+  }
+
+  /* === TYPOGRAPHY === */
+  .text-\[70px\] {
+    font-size: 56px !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-\[40px\] {
+    font-size: 34px !important;
+  }
+
+  /* === FOOTER === */
+  footer {
+    margin-left: 40px !important;
+    margin-right: 40px !important;
+  }
+
+  /* === STAT ITEMS === */
+  .stat-item .stat-value {
+    font-size: 42px;
+  }
+
+  /* === HERO IMAGE === */
+  .hero-image {
+    height: 400px;
+  }
+
+  /* === INDEX PAGE - Certificate Cards === */
+  #certificate > .flex > div {
+    width: 580px !important;
+    height: auto !important;
+  }
+
+  #certificate > .flex > div > .h-\[280px\] {
+    height: 220px !important;
+  }
+
+  /* === INDEX PAGE - Platform Attributes === */
+  #attributes .flex.gap-16 {
+    gap: 40px !important;
+  }
+
+  #attributes .flex.gap-16 > div[style*="width: 500px"] {
+    width: 380px !important;
+    flex-shrink: 0 !important;
+  }
+
+  .attribute-columns-container {
+    height: 600px !important;
+    gap: 0 !important;
+  }
+
+  .attribute-column {
+    padding-right: 24px !important;
+  }
+
+  .attribute-column .visual-block {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .attribute-column.active .visual-block,
+  .attribute-column:hover .visual-block {
+    width: 280px !important;
+    height: 280px !important;
+  }
+
+  .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .visual-block {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .visual-block-wrapper {
+    max-height: 400px !important;
+    padding-top: 24px !important;
+  }
+
+  .attribute-number {
+    font-size: 20px !important;
+  }
+
+  .attribute-title {
+    font-size: 20px !important;
+  }
+
+  .attribute-text {
+    font-size: 16px !important;
+    max-width: 280px !important;
+  }
+
+  /* === INDEX PAGE - Who Can Benefit === */
+  #benefits .flex.justify-between > div[class*="w-[410px]"],
+  #benefits .w-\[410px\] {
+    width: 300px !important;
+  }
+
+  /* === INDEX PAGE - FAQ === */
+  #faq .w-1\/3 {
+    width: 35% !important;
+  }
+
+  #faq .w-2\/3 {
+    width: 65% !important;
+  }
+
+  /* === DASHBOARD - Category Cards === */
+  .category-card-left,
+  .category-card-right {
+    width: 550px !important;
+    height: 320px !important;
+  }
+
+  .category-cards-staggered {
+    gap: 30px !important;
+  }
+
+  /* === DASHBOARD - Stats === */
+  .stats-card {
+    gap: 40px !important;
+  }
+
+  .stat-item h3 {
+    font-size: 20px !important;
+  }
+
+  /* === PORTFOLIO - Green Sidebar === */
+  .green-background,
+  .stats-sidebar {
+    width: 350px !important;
+    right: 60px !important;
+  }
+
+  .stats-grid {
+    right: 60px !important;
+  }
+
+  .hero-gradient-wrapper {
+    margin-right: 60px !important;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-left-col,
+  .checkout-right-col {
+    padding: 50px !important;
+  }
+
+  .checkout-section-2 {
+    padding: 50px !important;
+  }
+
+  .section-divider {
+    margin: 0 50px !important;
+  }
+
+  .checkout-sidebar {
+    padding: 40px 30px !important;
+    padding-top: 60px !important;
+  }
+
+  .offset-title {
+    font-size: 36px !important;
+  }
+
+  .credit-price {
+    font-size: 42px !important;
+  }
+
+  /* === ABOUT US - Stats Cards === */
+  #impact > div > div[style*="display: flex"] > div {
+    height: 300px !important;
+  }
+
+  #impact > div > div[style*="display: flex"] > div span[style*="font-size: 64px"] {
+    font-size: 52px !important;
+  }
+
+  /* === ABOUT US - Core Values === */
+  .core-values-container {
+    transform: scale(0.85) !important;
+    transform-origin: top center !important;
+  }
+
+  /* === ABOUT US - FAQ === */
+  #faq .w-\[474px\] {
+    width: 380px !important;
+  }
+
+  /* === GET IN TOUCH - Form Grid === */
+  .grid.grid-cols-3 > div:nth-child(2) {
+    display: none !important;
+  }
+
+  .grid.grid-cols-3 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 60px !important;
+  }
+
+  /* === METHODOLOGY & PROJECT PAGES === */
+  .about-section {
+    margin-left: 60px !important;
+    max-width: 550px !important;
+  }
+
+  .details-section {
+    margin-left: 60px !important;
+    max-width: 550px !important;
+  }
+
+  .content-divider {
+    margin-left: 60px !important;
+    margin-right: 60px !important;
+  }
+
+  /* === SDG Section === */
+  .sdg-left {
+    width: 45% !important;
+  }
+
+  .sdg-icon-large {
+    width: 100px !important;
+    height: 100px !important;
+  }
+
+  .sdg-icons-row {
+    gap: 30px !important;
+  }
+
+  /* === PROJECT DETAILS === */
+  .general-info-section {
+    width: 650px !important;
+    margin-right: 60px !important;
+  }
+
+  .timeline-section {
+    margin-left: 60px !important;
+    margin-right: 60px !important;
+  }
+
+  /* === LOGIN === */
+  .auth-container {
+    padding: 50px !important;
+  }
+
+  .form-panel {
+    padding-left: 50px !important;
+    padding-right: 30px !important;
+  }
+
+  .gradient-panel {
+    min-height: 650px !important;
+  }
+
+  .auth-title {
+    font-size: 36px !important;
+  }
+}
+
+/* ============================================
+   TABLET (768px - 1024px)
+   ============================================ */
+@media (max-width: 1024px) {
+  /* === GLOBAL MARGINS === */
+  .mx-\[117px\] {
+    margin-left: 40px !important;
+    margin-right: 40px !important;
+  }
+
+  .mx-\[57px\] {
+    margin-left: 30px !important;
+    margin-right: 30px !important;
+  }
+
+  /* === TYPOGRAPHY === */
+  .text-\[70px\] {
+    font-size: 48px !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-\[40px\] {
+    font-size: 32px !important;
+  }
+
+  /* === FOOTER === */
+  footer {
+    margin-left: 30px !important;
+    margin-right: 30px !important;
+  }
+
+  footer .grid-cols-3 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  footer .grid-cols-3 > div:last-child {
+    grid-column: span 2 !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.3) !important;
+    margin-top: 0 !important;
+    border-right: none !important;
+  }
+
+  /* === STAT ITEMS === */
+  .stat-item .stat-value {
+    font-size: 36px !important;
+  }
+
+  .stat-item .stat-label,
+  .stat-item .stat-unit {
+    font-size: 18px !important;
+  }
+
+  /* === HERO IMAGE === */
+  .hero-image {
+    height: 350px !important;
+  }
+
+  /* === INDEX - Hero Blob === */
+  .hero-blob {
+    width: 350px !important;
+    height: 350px !important;
+  }
+
+  /* === INDEX - Feature Columns === */
+  .feature-columns-container {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  .feature-column {
+    width: 100% !important;
+  }
+
+  /* === INDEX - Attribute Columns === */
+  .attribute-columns-container {
+    flex-direction: column !important;
+    height: auto !important;
+    gap: 32px !important;
+  }
+
+  .attribute-column {
+    width: 100% !important;
+    height: auto !important;
+    padding-right: 0 !important;
+  }
+
+  .visual-block-wrapper {
+    max-height: 300px !important;
+  }
+
+  .attribute-column .visual-block {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .attribute-column.active .visual-block,
+  .attribute-column:hover .visual-block {
+    width: 280px !important;
+    height: 280px !important;
+  }
+
+  /* === INDEX - Certificate Cards === */
+  #certificate > .flex {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 24px !important;
+  }
+
+  #certificate > .flex > div {
+    width: 100% !important;
+    max-width: 600px !important;
+    height: auto !important;
+  }
+
+  #certificate > .flex > div > .bg-cream {
+    padding: 32px !important;
+  }
+
+  /* === INDEX - Platform Attributes Section === */
+  #attributes .flex.gap-16 {
+    flex-direction: column !important;
+  }
+
+  #attributes .flex.gap-16 > div[style*="width: 500px"] {
+    width: 100% !important;
+  }
+
+  /* === INDEX - FAQ Section === */
+  #faq .flex.gap-16 {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  #faq .w-1\/3,
+  #faq .w-2\/3 {
+    width: 100% !important;
+  }
+
+  /* === INDEX - Who Can Benefit === */
+  #benefits .flex.justify-between {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  #benefits .flex.justify-between > div,
+  #benefits .w-\[410px\] {
+    width: 100% !important;
+  }
+
+  /* === DASHBOARD - Stats === */
+  .stats-card {
+    width: 100% !important;
+    padding: 24px 32px !important;
+    gap: 40px !important;
+  }
+
+  /* === DASHBOARD - Category Cards === */
+  .category-cards-staggered {
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 24px !important;
+  }
+
+  .category-card-left,
+  .category-card-right {
+    width: 100% !important;
+    max-width: 500px !important;
+    height: 280px !important;
+    margin-top: 0 !important;
+  }
+
+  /* === PORTFOLIO === */
+  .green-background,
+  .stats-sidebar {
+    width: 280px !important;
+    right: 40px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr 1fr 280px !important;
+    right: 40px !important;
+  }
+
+  .hero-gradient-wrapper {
+    margin-right: 40px !important;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-section-1 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .checkout-left-col {
+    padding: 40px !important;
+  }
+
+  .checkout-right-col {
+    padding: 40px !important;
+    order: -1 !important;
+  }
+
+  .checkout-sidebar-wrapper {
+    width: 100% !important;
+    max-width: 500px !important;
+  }
+
+  .checkout-sidebar {
+    height: auto !important;
+    min-height: 300px !important;
+  }
+
+  .checkout-section-2 {
+    grid-template-columns: 1fr !important;
+    padding: 40px !important;
+    gap: 40px !important;
+  }
+
+  .section-divider {
+    margin: 0 40px !important;
+  }
+
+  /* === ABOUT US - Stats Cards === */
+  #impact > div > div[style*="display: flex"] {
+    flex-wrap: wrap !important;
+  }
+
+  #impact > div > div[style*="display: flex"] > div {
+    flex: 1 1 calc(50% - 10px) !important;
+    min-width: 280px !important;
+    height: 280px !important;
+  }
+
+  /* === ABOUT US - Tab Items === */
+  .tab-items-container.grid-cols-3 {
+    grid-template-columns: 1fr 1fr !important;
+  }
+
+  /* === ABOUT US - Core Values === */
+  .core-values-container {
+    height: 400px !important;
+    transform: scale(0.7) !important;
+    transform-origin: top center !important;
+  }
+
+  /* === GET IN TOUCH === */
+  .flex.gap-8.mb-8 {
+    flex-wrap: wrap !important;
+    gap: 12px !important;
+  }
+
+  .tab-btn {
+    padding: 12px 20px !important;
+    font-size: 12px !important;
+  }
+
+  .grid.grid-cols-3 {
+    grid-template-columns: 1fr 1fr !important;
+    gap: 40px !important;
+  }
+
+  .grid.grid-cols-3 > div:nth-child(2) {
+    display: none !important;
+  }
+
+  /* === METHODOLOGY & PROJECT PAGES === */
+  .green-background,
+  .stats-sidebar {
+    width: 300px !important;
+    right: 40px !important;
+  }
+
+  .stats-grid {
+    right: 40px !important;
+    grid-template-columns: auto 300px !important;
+    gap: 32px 40px !important;
+  }
+
+  .hero-image-wrapper {
+    margin-right: 40px !important;
+  }
+
+  .about-section,
+  .details-section {
+    margin-left: 40px !important;
+    max-width: 100% !important;
+  }
+
+  .content-divider {
+    margin-left: 40px !important;
+    margin-right: 40px !important;
+  }
+
+  .general-info-section {
+    width: 100% !important;
+    margin-right: 40px !important;
+  }
+
+  .general-info-divider {
+    width: 100% !important;
+  }
+
+  /* === SDG Section === */
+  .sdg-left {
+    width: 50% !important;
+    padding: 30px !important;
+  }
+
+  .sdg-right {
+    padding: 40px !important;
+  }
+
+  .sdg-icons-row {
+    gap: 40px !important;
+  }
+
+  .sdg-icon-large {
+    width: 90px !important;
+    height: 90px !important;
+  }
+
+  /* === TIMELINE === */
+  .timeline-section {
+    margin-left: 40px !important;
+    margin-right: 40px !important;
+  }
+
+  /* === LOGIN === */
+  .auth-container {
+    grid-template-columns: 1fr 1fr !important;
+    padding: 40px !important;
+  }
+
+  .form-panel {
+    padding-left: 40px !important;
+    padding-right: 20px !important;
+  }
+
+  .gradient-panel {
+    min-height: 600px !important;
+  }
+
+  .auth-title {
+    font-size: 32px !important;
+  }
+
+  .auth-subtitle {
+    font-size: 16px !important;
+    margin-bottom: 32px !important;
+  }
+
+  .auth-input-group {
+    margin-bottom: 24px !important;
+  }
+
+  /* === TABLE FILTERS === */
+  .table-filters {
+    flex-wrap: wrap !important;
+  }
+
+  .filter-btn {
+    flex: 1 1 calc(50% - 5px) !important;
+    min-width: calc(50% - 5px) !important;
+    font-size: 16px !important;
+    height: 60px !important;
+    padding: 0 16px !important;
+  }
+
+  .filter-btn.filter-btn-search {
+    flex: 1 1 100% !important;
+  }
+
+  /* === PAGINATION === */
+  .pagination-container {
+    flex-direction: column !important;
+    gap: 16px !important;
+    align-items: flex-start !important;
+  }
+
+  .pagination-container > div:last-child {
+    width: 100% !important;
+    justify-content: space-between !important;
+  }
+
+  /* === SECONDARY NAVIGATION === */
+  .py-5.flex.gap-8 {
+    gap: 24px !important;
+    font-size: 16px !important;
+    overflow-x: auto !important;
+    white-space: nowrap !important;
+    -webkit-overflow-scrolling: touch !important;
+    scrollbar-width: none !important;
+  }
+
+  .py-5.flex.gap-8::-webkit-scrollbar {
+    display: none !important;
+  }
+}
+
+/* ============================================
+   MOBILE (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+  /* === GLOBAL MARGINS === */
+  .mx-\[117px\] {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  .mx-\[57px\] {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  /* === TYPOGRAPHY === */
+  .text-\[70px\] {
+    font-size: 36px !important;
+    line-height: 1.2 !important;
+  }
+
+  .text-\[40px\] {
+    font-size: 24px !important;
+  }
+
+  .text-\[24px\] {
+    font-size: 18px !important;
+  }
+
+  /* === FOOTER === */
+  footer {
+    padding: 40px 20px !important;
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  footer .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  footer .grid-cols-3 > div {
+    border-right: none !important;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 24px 0 !important;
+  }
+
+  footer .grid-cols-3 > div:last-child {
+    grid-column: span 1 !important;
+    border-bottom: none !important;
+  }
+
+  footer h3 {
+    font-size: 32px !important;
+  }
+
+  footer .text-xl {
+    font-size: 16px !important;
+  }
+
+  footer .text-2xl {
+    font-size: 18px !important;
+  }
+
+  footer .text-5xl {
+    font-size: 28px !important;
+  }
+
+  footer .flex.justify-between.items-center.text-xl {
+    flex-direction: column !important;
+    gap: 16px !important;
+    text-align: center !important;
+  }
+
+  footer .flex.space-x-16 {
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+
+  /* === SHOW MOBILE MENU === */
+  .mobile-menu-btn {
+    display: flex !important;
+  }
+
+  header nav.hidden.md\:flex {
+    display: none !important;
+  }
+
+  header .hidden.md\:flex.items-center.space-x-4 {
+    display: none !important;
+  }
+
+  /* === STAT ITEMS === */
+  .stat-item .stat-value {
+    font-size: 28px !important;
+  }
+
+  .stat-item .stat-label,
+  .stat-item .stat-unit {
+    font-size: 14px !important;
+  }
+
+  /* === HERO === */
+  .hero-banner-container {
+    height: 200px !important;
+  }
+
+  .hero-image {
+    height: 250px !important;
+  }
+
+  .hero-blob {
+    width: 250px !important;
+    height: 250px !important;
+    filter: blur(60px) !important;
+  }
+
+  /* === FLEX DIRECTION CHANGES === */
+  .flex.justify-between {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  /* === MAX WIDTHS === */
+  .max-w-xl {
+    max-width: 100% !important;
+  }
+
+  /* === GRIDS === */
+  .grid-cols-2,
+  .grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* === INDEX - Attribute Columns === */
+  .attribute-column .visual-block {
+    width: 150px !important;
+    height: 150px !important;
+  }
+
+  .attribute-column.active .visual-block,
+  .attribute-column:hover .visual-block {
+    width: 200px !important;
+    height: 200px !important;
+  }
+
+  .visual-block-wrapper {
+    max-height: 220px !important;
+  }
+
+  /* === INDEX - Certificate Cards === */
+  #certificate > .flex > div > .h-\[280px\] {
+    height: 180px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream {
+    padding: 24px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream h3 {
+    font-size: 28px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream .space-y-6 > div {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  #certificate > .flex > div > .bg-cream .space-y-6 > div > div:first-child {
+    width: 60px !important;
+    height: 60px !important;
+    margin: 0 auto 12px !important;
+  }
+
+  /* === INDEX - CTA Buttons === */
+  #benefits > div > .flex.justify-between:last-of-type {
+    flex-direction: column !important;
+    gap: 12px !important;
+    align-items: stretch !important;
+  }
+
+  #benefits > div > .flex.justify-between:last-of-type > div {
+    width: 100% !important;
+  }
+
+  #benefits > div > .flex.justify-between:last-of-type a.bg-brand-blue {
+    width: 100% !important;
+    padding: 12px 20px !important;
+    font-size: 10px !important;
+    gap: 10px !important;
+    flex-direction: row !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+  }
+
+  /* === DASHBOARD === */
+  main .flex.justify-between {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  h1[style*="width: 452px"],
+  p[style*="width: 521px"] {
+    width: 100% !important;
+  }
+
+  .flex.flex-col > div[style*="height: 200px"] {
+    display: none !important;
+  }
+
+  .stats-card {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    padding: 20px !important;
+  }
+
+  .category-card-left,
+  .category-card-right {
+    width: 100% !important;
+    height: 200px !important;
+    margin-top: 0 !important;
+  }
+
+  .table-filters {
+    display: none !important;
+  }
+
+  .projects-table thead,
+  .order-table thead {
+    display: table-header-group !important;
+  }
+
+  .projects-table thead tr,
+  .order-table thead tr {
+    background-color: #4D9EFD !important;
+  }
+
+  .projects-table thead th,
+  .order-table thead th {
+    color: white !important;
+    font-weight: 600 !important;
+    padding: 16px 12px !important;
+    font-size: 14px !important;
+    text-align: left !important;
+  }
+
+  .table-wrapper {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+  }
+
+  .projects-table,
+  .order-table {
+    min-width: 650px !important;
+    width: 100% !important;
+  }
+
+  .projects-table th,
+  .projects-table td,
+  .order-table th,
+  .order-table td {
+    padding: 12px !important;
+    font-size: 13px !important;
+  }
+
+  .project-id-link {
+    font-size: 12px !important;
+  }
+
+  .status-badge {
+    font-size: 11px !important;
+    padding: 6px 10px !important;
+  }
+
+  /* === PORTFOLIO === */
+  .hero-gradient {
+    height: 200px !important;
+  }
+
+  .hero-gradient-wrapper {
+    margin-right: 0 !important;
+  }
+
+  .green-background,
+  .stats-sidebar {
+    display: none !important;
+  }
+
+  .stats-grid {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
+    width: 100% !important;
+    padding: 20px !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 24px !important;
+    margin-top: 32px !important;
+  }
+
+  .stats-card {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  .stats-card img {
+    width: 100% !important;
+    height: 150px !important;
+  }
+
+  .total-offset {
+    background-color: #31F995 !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-left-col,
+  .checkout-right-col {
+    padding: 20px !important;
+  }
+
+  .checkout-section-2 {
+    padding: 20px !important;
+  }
+
+  .section-divider {
+    margin: 0 20px !important;
+  }
+
+  .offset-title {
+    font-size: 28px !important;
+  }
+
+  .credit-price {
+    font-size: 36px !important;
+  }
+
+  .footprint-inputs {
+    flex-direction: column !important;
+    gap: 20px !important;
+  }
+
+  .footprint-field {
+    max-width: 100% !important;
+  }
+
+  .frequency-buttons {
+    flex-direction: column !important;
+  }
+
+  .frequency-btn {
+    width: 100% !important;
+  }
+
+  .action-card-header {
+    flex-direction: column !important;
+  }
+
+  .action-card-image {
+    width: 100% !important;
+    height: 150px !important;
+  }
+
+  .action-card-sdg-sidebar {
+    display: none !important;
+  }
+
+  .discount-input-wrapper {
+    flex-direction: column !important;
+  }
+
+  .discount-btn {
+    width: 100% !important;
+  }
+
+  /* === ABOUT US === */
+  #impact > div > div[style*="display: flex"] {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  #impact > div > div[style*="display: flex"] > div {
+    flex: none !important;
+    width: 100% !important;
+    height: 250px !important;
+  }
+
+  .tab-items-container.grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .core-values-container {
+    height: 300px !important;
+    transform: scale(0.5) !important;
+    transform-origin: top center !important;
+  }
+
+  #faq .w-\[474px\] {
+    width: 100% !important;
+  }
+
+  /* === GET IN TOUCH === */
+  .grid.grid-cols-3 {
+    grid-template-columns: 1fr !important;
+  }
+
+  .tab-btn {
+    font-size: 11px !important;
+    padding: 10px 16px !important;
+  }
+
+  /* === METHODOLOGY & PROJECT PAGES === */
+  .content-section {
+    flex-direction: column !important;
+    min-height: auto !important;
+  }
+
+  .about-section,
+  .details-section {
+    margin-left: 0 !important;
+    max-width: 100% !important;
+    padding: 0 20px !important;
+  }
+
+  .content-divider {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  .stat-item-inline {
+    padding-left: 0 !important;
+  }
+
+  .stat-on-green {
+    background-color: #31F995 !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+  }
+
+  .stat-value {
+    font-size: 36px !important;
+  }
+
+  .stat-label {
+    font-size: 18px !important;
+  }
+
+  .flex.gap-4.mb-8 {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+
+  .tag-pill {
+    font-size: 14px !important;
+    padding: 6px 12px !important;
+  }
+
+  .tag-pill img {
+    width: 20px !important;
+    height: 20px !important;
+  }
+
+  .tag-pill .sdg-icon {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  /* === SDG Section === */
+  .sdg-section {
+    flex-direction: column !important;
+  }
+
+  .sdg-left {
+    width: 100% !important;
+    padding: 20px !important;
+  }
+
+  .sdg-right {
+    padding: 30px 20px !important;
+  }
+
+  .sdg-icons-row {
+    gap: 20px !important;
+    margin-top: 30px !important;
+  }
+
+  .sdg-icon-large {
+    width: 70px !important;
+    height: 70px !important;
+  }
+
+  .sdg-header {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .sdg-title {
+    font-size: 18px !important;
+  }
+
+  .sdg-title br {
+    display: none !important;
+  }
+
+  .sdg-description {
+    font-size: 16px !important;
+  }
+
+  /* === TIMELINE === */
+  .timeline-section {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+  }
+
+  .timeline-header {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .timeline {
+    overflow-x: auto !important;
+    padding-bottom: 20px !important;
+  }
+
+  /* === LOGIN === */
+  .auth-container {
+    grid-template-columns: 1fr !important;
+    padding: 20px !important;
+    gap: 24px !important;
+  }
+
+  .gradient-panel {
+    min-height: 120px !important;
+    order: -1 !important;
+  }
+
+  .form-panel {
+    padding: 20px !important;
+  }
+
+  .auth-title {
+    font-size: 28px !important;
+  }
+
+  .auth-subtitle {
+    font-size: 14px !important;
+    margin-bottom: 24px !important;
+  }
+
+  /* === SECONDARY NAVIGATION === */
+  .py-5.flex.gap-8.text-xl {
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch !important;
+    padding-bottom: 12px !important;
+  }
+
+  .py-5.flex.gap-8.text-xl a {
+    white-space: nowrap !important;
+    font-size: 14px !important;
+  }
+
+  /* === CTA BUTTONS === */
+  .cta-btn {
+    padding: 12px 20px !important;
+    font-size: 12px !important;
+  }
+
+  /* === CATEGORY CARDS === */
+  .category-card-overlay h2 {
+    font-size: 20px !important;
+  }
+
+  /* === PAGINATION === */
+  .pagination-container {
+    font-size: 14px !important;
+  }
+
+  .page-size-select {
+    font-size: 14px !important;
+    padding: 6px 12px !important;
+  }
+
+  /* === USER DROPDOWN === */
+  .user-dropdown {
+    min-width: 140px !important;
+    padding: 12px !important;
+  }
+
+  .logout-btn {
+    padding: 10px 20px !important;
+    font-size: 14px !important;
+  }
+}
+
+/* ============================================
+   SMALL MOBILE (< 480px)
+   ============================================ */
+@media (max-width: 479px) {
+  /* === GLOBAL MARGINS === */
+  .mx-\[117px\] {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  .mx-\[57px\] {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+  }
+
+  /* === TYPOGRAPHY === */
+  .text-\[70px\] {
+    font-size: 28px !important;
+  }
+
+  .text-\[40px\] {
+    font-size: 20px !important;
+  }
+
+  .text-4xl {
+    font-size: 1.75rem !important;
+  }
+
+  .text-2xl {
+    font-size: 1.25rem !important;
+  }
+
+  .text-xl {
+    font-size: 1rem !important;
+  }
+
+  /* === FOOTER === */
+  footer {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    padding: 32px 16px !important;
+  }
+
+  /* === STAT ITEMS === */
+  .stat-item .stat-value {
+    font-size: 24px !important;
+  }
+
+  /* === HERO IMAGE === */
+  .hero-image {
+    height: 180px !important;
+  }
+
+  .hero-blob {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  /* === INDEX - Attribute Columns === */
+  .attribute-column .visual-block {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .attribute-column.active .visual-block,
+  .attribute-column:hover .visual-block {
+    width: 160px !important;
+    height: 160px !important;
+  }
+
+  .visual-block-wrapper {
+    max-height: 180px !important;
+    padding-top: 24px !important;
+  }
+
+  .attribute-number {
+    font-size: 18px !important;
+  }
+
+  .attribute-title {
+    font-size: 18px !important;
+  }
+
+  .attribute-text {
+    font-size: 16px !important;
+  }
+
+  /* === INDEX - Certificate Cards === */
+  #certificate > .flex > div > .h-\[280px\] {
+    height: 150px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream {
+    padding: 16px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream h3 {
+    font-size: 22px !important;
+  }
+
+  #certificate > .flex > div > .bg-cream p,
+  #certificate > .flex > div > .bg-cream .space-y-6 p {
+    font-size: 16px !important;
+  }
+
+  /* === DASHBOARD === */
+  .stats-card {
+    padding: 16px !important;
+  }
+
+  .stat-item h3 {
+    font-size: 16px !important;
+  }
+
+  .category-card-left,
+  .category-card-right {
+    height: 160px !important;
+  }
+
+  .category-card-overlay h2 {
+    font-size: 16px !important;
+  }
+
+  /* === PORTFOLIO === */
+  .hero-gradient {
+    height: 150px !important;
+  }
+
+  .stats-card img {
+    height: 120px !important;
+  }
+
+  .stats-card-value {
+    font-size: 28px !important;
+  }
+
+  .stats-card-label {
+    font-size: 18px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* === CHECKOUT === */
+  .checkout-left-col,
+  .checkout-right-col,
+  .checkout-section-2 {
+    padding: 16px !important;
+  }
+
+  .section-divider {
+    margin: 0 16px !important;
+  }
+
+  .checkout-sidebar {
+    padding: 30px 20px !important;
+    padding-top: 50px !important;
+  }
+
+  .offset-title {
+    font-size: 24px !important;
+  }
+
+  .credit-price {
+    font-size: 28px !important;
+  }
+
+  h1 {
+    font-size: 28px !important;
+  }
+
+  /* === ABOUT US === */
+  #impact > div > div[style*="display: flex"] > div {
+    height: 200px !important;
+  }
+
+  #impact > div > div[style*="display: flex"] > div span[style*="font-size: 64px"] {
+    font-size: 40px !important;
+  }
+
+  .core-values-container {
+    height: 250px !important;
+    transform: scale(0.4) !important;
+  }
+
+  /* === GET IN TOUCH === */
+  .tab-btn {
+    font-size: 10px !important;
+    padding: 8px 12px !important;
+  }
+
+  /* === METHODOLOGY & PROJECT PAGES === */
+  .stat-value {
+    font-size: 28px !important;
+  }
+
+  .sdg-icons-row {
+    gap: 16px !important;
+  }
+
+  .sdg-icon-large {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  h1[style*="font-size: 40px"] {
+    font-size: 28px !important;
+  }
+
+  /* === LOGIN === */
+  .auth-container {
+    padding: 16px !important;
+    gap: 20px !important;
+  }
+
+  .gradient-panel {
+    min-height: 100px !important;
+    border-radius: 12px !important;
+  }
+
+  .form-panel {
+    padding: 16px !important;
+  }
+
+  .auth-title {
+    font-size: 24px !important;
+  }
+
+  /* === MAX WIDTHS === */
+  .max-w-xl,
+  .max-w-lg,
+  .max-w-md {
+    max-width: 100% !important;
+  }
+}

@@ -1,0 +1,7 @@
+<!-- Secondary Navigation (Dashboard tabs) -->
+<div class="mx-[117px] py-5 flex gap-8 text-xl">
+  <a href="{{ url_for('dashboard') }}" class="{% if request.endpoint == 'dashboard' %}font-semibold text-dark{% else %}text-dark/50 hover:text-brand-teal{% endif %}">{{ t('nav.projects_development') }}</a>
+  <a href="{{ url_for('portfolio') }}" class="{% if request.endpoint == 'portfolio' %}font-semibold text-dark{% else %}text-dark/50 hover:text-brand-teal{% endif %}">{{ t('nav.portfolio') }}</a>
+  <a href="{{ url_for('checkout') }}" class="{% if request.endpoint == 'checkout' %}font-semibold text-dark{% else %}text-dark/50 hover:text-brand-teal{% endif %}">{{ t('nav.checkout') }}</a>
+</div>
+<div class="line-div"></div>

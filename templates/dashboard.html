@@ -1,0 +1,436 @@
+{% extends 'base.html' %}
+{% block title %}Dashboard{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     DASHBOARD - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  /* Projects Table */
+  .projects-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+  }
+
+  .projects-table th {
+    background-color: #4D9EFD;
+    color: white;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    padding: 20px 24px;
+    text-align: left;
+    font-size: 20px;
+  }
+
+  .projects-table td {
+    padding: 20px 24px;
+    padding-right: 34px;
+    border-bottom: 1px solid rgba(40, 40, 42, 0.5);
+    font-size: 20px;
+    text-align: center;
+  }
+
+  .projects-table td:last-child {
+    padding-right: 24px;
+  }
+
+  .projects-table colgroup col:first-child {
+    width: 18%;
+  }
+
+  .projects-table colgroup col:nth-child(2) {
+    width: 46%;
+  }
+
+  .projects-table colgroup col:nth-child(3) {
+    width: 18%;
+  }
+
+  .projects-table colgroup col:last-child {
+    width: 18%;
+  }
+
+  .projects-table td:nth-child(2) {
+    text-align: left;
+  }
+
+  .projects-table tbody tr:last-child td {
+    border-bottom: none;
+  }
+
+  .projects-table tbody tr:hover {
+    background-color: rgba(77, 158, 253, 0.05);
+  }
+
+  /* Status - Retired (specific to dashboard) */
+  .status-retired {
+    background-color: #FF893F;
+    color: #28282A;
+  }
+
+  /* Project ID link */
+  .project-id-link {
+    color: #4D9EFD;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .project-id-link:hover {
+    text-decoration: underline;
+  }
+
+  .project-id-link svg {
+    width: 14px;
+    height: 14px;
+  }
+
+  /* Stats card (specific to dashboard) */
+  .stats-card {
+    background-color: #31F995;
+    border-radius: 10px;
+    padding: 30px 56px;
+    display: flex;
+    gap: 80px;
+    width: auto;
+    align-self: flex-end;
+  }
+
+  /* Category Cards Layout */
+  .category-cards-staggered {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+  }
+
+  .category-card-left,
+  .category-card-right {
+    width: 1000px;
+    height: 575px;
+  }
+
+  .stat-item h3 {
+    font-size: 24px;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    margin-bottom: 8px;
+  }
+
+  /* User menu positioning (specific override) */
+  .user-menu {
+    justify-content: center;
+  }
+
+  .user-menu img {
+    width: 34px;
+    height: 34px;
+  }
+
+  .user-dropdown {
+    left: 50%;
+    transform: translateX(-50%);
+    margin-top: 10px;
+    border-radius: 5px;
+    padding: 9px;
+    width: 173px;
+  }
+
+  .user-dropdown::before {
+    content: '';
+    position: absolute;
+    top: -1px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 61px;
+    height: 1px;
+    background-color: #FFFDF4;
+  }
+
+  /* NOTE: Responsive styles are centralized in /static/css/responsive.css */
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+{% include 'partials/secondary-nav-dashboard.html' %}
+{% endblock %}
+
+{% block content %}
+<!-- Main Content -->
+<main class="mx-[117px] py-16">
+
+  <!-- Stats Section -->
+  <section class="mb-16">
+    <div class="flex justify-between items-start">
+      <!-- Left: Text Content -->
+      <div style="width: 521px;">
+        <span class="text-xl text-dark block mb-3">{{ t('dashboard.help_numbers') }}</span>
+        <h1 class="text-[40px] font-medium text-dark font-geist mb-6 whitespace-nowrap">{{ t('dashboard.certified_impact') }}</h1>
+        <div class="w-[250px] h-[1px] bg-text-gray/50 mb-4"></div>
+        <p class="text-xl text-dark leading-relaxed text-justify">
+          {{ t('dashboard.impact_description') }}
+        </p>
+      </div>
+
+      <!-- Right: Stats Card - same height as text content -->
+      <div class="stats-card">
+        <div class="stat-item">
+          <h3>{{ t('dashboard.projects_led') }}</h3>
+          <div>
+            <span class="stat-value">{{ stats.projects_count }}</span>
+            <span class="stat-unit">{{ t('dashboard.projects') }}</span>
+          </div>
+        </div>
+        <div class="stat-item">
+          <h3>{{ t('dashboard.measured_outcomes') }}</h3>
+          <div>
+            <span class="stat-value">{{ stats.co2_measured | number_format }}</span>
+            <span class="stat-unit">/ tCO<sub>2</sub>eq</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Category Cards Section -->
+  <section class="mb-16">
+    <div class="category-cards-staggered">
+      <!-- Forest Revitalization Card - Left, Top aligned -->
+      <a href="{{ url_for('forest_revitalization') }}" class="category-card category-card-left">
+        <img src="{{ url_for('static', filename='assets/dashboard/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('dashboard.forest_revitalization') }}">
+        <div class="category-card-overlay">
+          <h2>{{ t('dashboard.forest_revitalization') }}</h2>
+        </div>
+      </a>
+
+      <!-- Regenerative Agriculture Card - Right, Bottom aligned -->
+      <a href="{{ url_for('regenerative_agriculture') }}" class="category-card category-card-right">
+        <img src="{{ url_for('static', filename='assets/dashboard/elly-m-y7mLAsTztQs-unsplash 1.png') }}" alt="{{ t('dashboard.regenerative_agriculture') }}">
+        <div class="category-card-overlay">
+          <h2>{{ t('dashboard.regenerative_agriculture') }}</h2>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Horizontal Divider -->
+  <div class="line-div mb-16"></div>
+
+  <!-- Projects Table Section -->
+  <section>
+    <!-- Filter Headers -->
+    <div class="table-filters">
+      <!-- Project ID Filter -->
+      <div class="filter-btn" data-filter="project-id">
+        <span>{{ t('dashboard.project_id') }}</span>
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        <div class="filter-dropdown" id="filter-project-id">
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('dashboard.latest') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox">
+            <span class="checkmark"></span>
+            {{ t('dashboard.earliest') }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Project Name Filter (with search) -->
+      <div class="filter-btn filter-btn-search" data-filter="project-name">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="10" cy="10" r="7" stroke="white" stroke-width="2"/>
+          <line x1="15" y1="15" x2="21" y2="21" stroke="white" stroke-width="2" stroke-linecap="round"/>
+        </svg>
+        <span>{{ t('dashboard.project_name') }}</span>
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        <div class="filter-dropdown filter-dropdown-search" id="filter-project-name">
+          <div class="search-input-wrapper">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="10" cy="10" r="7" stroke="#28282A" stroke-width="2"/>
+              <line x1="15" y1="15" x2="21" y2="21" stroke="#28282A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+            <input type="text" placeholder="{{ t('dashboard.search') }}" class="search-input">
+          </div>
+          <div class="filter-options-list">
+            <label class="filter-option">
+              <input type="checkbox" checked>
+              <span class="checkmark"></span>
+              {{ t('dashboard.latest') }}
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              {{ t('dashboard.earliest') }}
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              {{ t('dashboard.alphabetical_az') }}
+            </label>
+            <label class="filter-option">
+              <input type="checkbox">
+              <span class="checkmark"></span>
+              {{ t('dashboard.alphabetical_za') }}
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <!-- Methodology Filter -->
+      <div class="filter-btn" data-filter="methodology">
+        <span>{{ t('dashboard.methodology') }}</span>
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        <div class="filter-dropdown" id="filter-methodology">
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('dashboard.forest_revitalization') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('dashboard.regenerative_agriculture') }}
+          </label>
+        </div>
+      </div>
+
+      <!-- Status Filter -->
+      <div class="filter-btn" data-filter="status">
+        <span>{{ t('dashboard.status') }}</span>
+        <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+        <div class="filter-dropdown" id="filter-status">
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('status.credited') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('status.validated') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('status.retired') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('dashboard.in_pending') }}
+          </label>
+          <label class="filter-option">
+            <input type="checkbox" checked>
+            <span class="checkmark"></span>
+            {{ t('status.cancelled') }}
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="table-wrapper">
+    <table class="projects-table">
+      <colgroup>
+        <col style="width: 18%;">
+        <col style="width: 46%;">
+        <col style="width: 18%;">
+        <col style="width: 18%;">
+      </colgroup>
+      <thead style="display: none;">
+        <tr>
+          <th>{{ t('dashboard.project_id') }}</th>
+          <th>{{ t('dashboard.project_name') }}</th>
+          <th>{{ t('dashboard.methodology') }}</th>
+          <th>{{ t('dashboard.status') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for project in projects %}
+        <tr>
+          <td>
+            <a href="{{ url_for('project_details', project_id=project.id) }}" class="project-id-link">
+              {{ project.id }}
+              <svg viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </td>
+          <td>{{ project.name }}</td>
+          <td>{{ project.methodology }}</td>
+          <td>
+            {% set status_class = project.status | lower | replace(' ', '-') %}
+            {% if status_class == 'in-pending' %}
+              {% set status_class = 'pending' %}
+            {% endif %}
+            <span class="status-badge status-{{ status_class }}">{{ project.status }}</span>
+          </td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="4" class="text-center py-8">{{ t('dashboard.no_projects') }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+    </div>
+
+    <!-- Table Bottom Bar -->
+    <div class="table-bottom-bar"></div>
+
+    <!-- Pagination -->
+    {% if pagination %}
+    <div class="pagination-container mt-8">
+      <div>{{ ((pagination.page - 1) * pagination.per_page) + 1 }} to {{ [pagination.page * pagination.per_page, pagination.total] | min }} of {{ pagination.total }}</div>
+      <div class="flex items-center gap-8">
+        <div class="flex items-center gap-4">
+          <span>{{ t('dashboard.page_size') }}</span>
+          <select class="page-size-select" onchange="window.location.href='{{ url_for('dashboard') }}?page=1&per_page=' + this.value">
+            <option value="10" {% if pagination.per_page == 10 %}selected{% endif %}>10</option>
+            <option value="25" {% if pagination.per_page == 25 %}selected{% endif %}>25</option>
+            <option value="50" {% if pagination.per_page == 50 %}selected{% endif %}>50</option>
+            <option value="100" {% if pagination.per_page == 100 %}selected{% endif %}>100</option>
+          </select>
+        </div>
+        <div class="pagination-controls">
+          <a href="{{ url_for('dashboard', page=1, per_page=pagination.per_page) }}" class="text-dark hover:text-brand-blue {% if pagination.page == 1 %}opacity-50 pointer-events-none{% endif %}">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M5 1L1 6L5 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M11 1L7 6L11 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="{{ url_for('dashboard', page=[1, pagination.page - 1] | max, per_page=pagination.per_page) }}" class="text-dark hover:text-brand-blue {% if pagination.page == 1 %}opacity-50 pointer-events-none{% endif %}">
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M6 1L1 6L6 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <div class="pagination-divider"></div>
+          <span>{{ t('common.page') }} {{ pagination.page }} {{ t('common.of') }} {{ pagination.pages }}</span>
+          <div class="pagination-divider"></div>
+          <a href="{{ url_for('dashboard', page=[pagination.pages, pagination.page + 1] | min, per_page=pagination.per_page) }}" class="text-dark hover:text-brand-blue {% if pagination.page == pagination.pages %}opacity-50 pointer-events-none{% endif %}">
+            <svg width="8" height="12" viewBox="0 0 8 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M2 1L7 6L2 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+          <a href="{{ url_for('dashboard', page=pagination.pages, per_page=pagination.per_page) }}" class="text-dark hover:text-brand-blue {% if pagination.page == pagination.pages %}opacity-50 pointer-events-none{% endif %}">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M7 1L11 6L7 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="M1 1L5 6L1 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </section>
+
+  <!-- Bottom Divider -->
+  <div class="line-div mt-8"></div>
+</main>
+{% endblock %}

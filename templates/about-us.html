@@ -1,0 +1,686 @@
+{% extends 'base.html' %}
+{% block title %}About Us{% endblock %}
+
+{% block extra_css %}
+<style>
+  /* ============================================
+     ABOUT US - PAGE SPECIFIC STYLES
+     ============================================ */
+
+  .hero-banner-container {
+    position: relative;
+    overflow: hidden;
+    background: #47B3AA;
+  }
+
+  .hero-banner-container img {
+    display: none;
+  }
+
+  /* Single blob that moves and changes color */
+  .hero-blob {
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border-radius: 50%;
+    filter: blur(80px);
+    pointer-events: none;
+    top: 50%;
+    transform: translateY(-50%);
+    animation: blobMove 12s ease-in-out infinite, blobColor 12s ease-in-out infinite;
+  }
+
+  @keyframes blobMove {
+    0%, 100% {
+      left: 70%;
+      width: 480px;
+      height: 480px;
+    }
+    25% {
+      left: 40%;
+      width: 520px;
+      height: 520px;
+    }
+    50% {
+      left: 5%;
+      width: 450px;
+      height: 450px;
+    }
+    75% {
+      left: 40%;
+      width: 500px;
+      height: 500px;
+    }
+  }
+
+  @keyframes blobColor {
+    0%, 100% {
+      background: #3FF1B9;
+    }
+    25% {
+      background: #46B0AE;
+    }
+    50% {
+      background: #37BFCA;
+    }
+    75% {
+      background: #4AC599;
+    }
+  }
+
+  /* FAQ Accordion styles */
+  .faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease, padding 0.4s ease;
+  }
+
+  .faq-item.active .faq-answer {
+    max-height: 300px;
+    padding-bottom: 30px;
+  }
+
+  .faq-item.active .faq-toggle {
+    transform: rotate(45deg);
+  }
+
+  .faq-header:hover {
+    opacity: 0.7;
+  }
+
+  .line-div-light {
+    width: 100%;
+    height: 1px;
+    position: relative;
+    border-top: 1px solid #8D9AC1;
+    box-sizing: border-box;
+  }
+
+  /* Core Values Circles */
+  .core-values-container {
+    position: relative;
+    height: 500px;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 50px;
+    overflow: hidden;
+  }
+
+  .values-circle {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid #28282A;
+  }
+
+  .values-circle-outer {
+    width: 600px;
+    height: 600px;
+    top: 50px;
+  }
+
+  .values-circle-middle {
+    width: 450px;
+    height: 450px;
+    top: 125px;
+  }
+
+  .values-circle-inner {
+    width: 280px;
+    height: 280px;
+    top: 210px;
+  }
+
+  .values-core {
+    width: 124px;
+    height: 124px;
+    background-color: #28282A;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    text-align: center;
+    font-size: 16px;
+    z-index: 10;
+    position: absolute;
+    top: 288px;
+  }
+
+  .value-dot {
+    width: 17px;
+    height: 17px;
+    background-color: #28282A;
+    border-radius: 50%;
+    position: absolute;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Orbiting dot containers */
+  .orbit {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+  }
+
+  .orbit-outer {
+    width: 600px;
+    height: 600px;
+    animation: orbit-clockwise 20s linear infinite;
+  }
+
+  .orbit-middle {
+    width: 450px;
+    height: 450px;
+    animation: orbit-counter 15s linear infinite;
+  }
+
+  .orbit-inner {
+    width: 280px;
+    height: 280px;
+    animation: orbit-clockwise 12s linear infinite;
+  }
+
+  .orbit .value-dot {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+  }
+
+  /* Counter-rotate dots to keep them upright */
+  .orbit-outer .value-dot {
+    animation: counter-rotate 20s linear infinite;
+  }
+
+  .orbit-middle .value-dot {
+    animation: counter-rotate-reverse 15s linear infinite;
+  }
+
+  .orbit-inner .value-dot {
+    animation: counter-rotate 12s linear infinite;
+  }
+
+  @keyframes orbit-clockwise {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  @keyframes orbit-counter {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(-360deg);
+    }
+  }
+
+  @keyframes counter-rotate {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(-360deg);
+    }
+  }
+
+  @keyframes counter-rotate-reverse {
+    from {
+      transform: translate(-50%, -50%) rotate(0deg);
+    }
+    to {
+      transform: translate(-50%, -50%) rotate(360deg);
+    }
+  }
+
+  .value-label {
+    position: absolute;
+    font-size: 20px;
+    text-align: center;
+  }
+
+  /* Gradient fade at bottom of values section */
+  .values-fade {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 220px;
+    background: linear-gradient(0deg, #FFFDF4 0%, #FFFDF4 50%, rgba(255, 253, 244, 0) 100%);
+    pointer-events: none;
+    z-index: 5;
+  }
+
+  /* Tab navigation for Who we are section */
+  .tab-item {
+    cursor: pointer;
+  }
+
+  .tab-item .tab-progress {
+    height: 2px;
+    background-color: rgba(141, 154, 193, 0.5);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .tab-item .tab-progress::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 0%;
+    background-color: #4D9EFD;
+    transition: width 1.5s ease-out;
+  }
+
+  .tab-item .tab-title,
+  .tab-item .tab-content {
+    color: #8D9AC1;
+    transition: color 0.5s ease;
+  }
+
+  .tab-item.active .tab-progress::after {
+    width: 100%;
+  }
+
+  .tab-item.active .tab-title,
+  .tab-item.active .tab-content {
+    color: #28282A;
+  }
+
+  .tab-item:hover .tab-progress::after {
+    width: 100%;
+  }
+
+  .tab-item:hover .tab-title,
+  .tab-item:hover .tab-content {
+    color: #28282A;
+  }
+
+  .tab-items-container:has(.tab-item:hover) .tab-item.active:not(:hover) .tab-progress::after {
+    width: 0%;
+  }
+
+  .tab-items-container:has(.tab-item:hover) .tab-item.active:not(:hover) .tab-title,
+  .tab-items-container:has(.tab-item:hover) .tab-item.active:not(:hover) .tab-content {
+    color: #8D9AC1;
+  }
+
+  /* Logo Ticker Animation */
+  .logo-ticker-wrapper {
+    position: absolute;
+    right: 117px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: calc(50% - 117px);
+    overflow: hidden;
+    mask-image: linear-gradient(to right, transparent, black 5%, black 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent, black 5%, black 100%);
+  }
+
+  .logo-ticker-container {
+    overflow: hidden;
+    width: 100%;
+  }
+
+  .logo-ticker {
+    display: flex;
+    align-items: center;
+    gap: 80px;
+    animation: ticker 15s linear infinite;
+    width: max-content;
+  }
+
+  .logo-ticker-item {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .logo-ticker:hover {
+    animation-play-state: paused;
+  }
+
+  @keyframes ticker {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  /* NOTE: Responsive styles are centralized in /static/css/responsive.css */
+</style>
+{% endblock %}
+
+{% block secondary_nav %}
+<!-- Secondary Navigation -->
+<div class="mx-[117px] py-5 flex gap-8 text-xl">
+  <a href="#partners" class="font-semibold text-dark hover:text-brand-teal">{{ t('about.nav.our_partners') }}</a>
+  <a href="#impact" class="text-dark hover:text-brand-teal">{{ t('about.nav.impact') }}</a>
+  <a href="#mission" class="text-dark hover:text-brand-teal">{{ t('about.nav.mission') }}</a>
+  <a href="#faq" class="text-dark hover:text-brand-teal">{{ t('about.nav.faq') }}</a>
+</div>
+<div class="line-div"></div>
+{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-cream pt-20 pb-16">
+  <!-- Text content -->
+  <div class="mx-[117px] mb-16">
+    <div class="flex justify-between items-start">
+      <!-- Left: Headline -->
+      <div class="max-w-[735px]">
+        <h1 class="text-[70px] font-medium text-dark mb-8 font-jost" style="line-height: 136%;">
+          {{ t('about.hero_title_1') }}<br>
+          {{ t('about.hero_title_2') }}<br>
+          <span style="color: #0A8992;">{{ t('about.hero_title_highlight') }}</span>
+        </h1>
+      </div>
+
+      <!-- Right: Description & CTA -->
+      <div class="max-w-xl pt-4">
+        <p class="text-dark text-[20px] font-normal mb-8 text-justify font-jost break-words">
+          {{ t('about.hero_description') }}
+        </p>
+        <a href="{{ url_for('checkout') }}" class="bg-brand-blue text-white text-sm font-geist font-semibold rounded-full flex items-center justify-center gap-3 hover:bg-blue-600 transition uppercase w-[186px] h-[52px]">
+          {{ t('about.get_started') }}
+          <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
+            <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
+          </span>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="mx-[57px]">
+    <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+      <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+      <!-- Single animated blob that moves and changes color -->
+      <div class="hero-blob"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Recognized By Section -->
+<section id="partners" class="bg-cream py-10">
+  <div class="mx-[117px] relative">
+    <div class="flex items-center">
+      <h2 class="font-geist flex-shrink-0" style="font-size: 40px; font-weight: 500; color: #28282A; text-align: left; white-space: nowrap;">{{ t('about.recognized_by') }}</h2>
+    </div>
+
+    <!-- Logo Ticker Wrapper - positioned in right half -->
+    <div class="logo-ticker-wrapper">
+      <div class="logo-ticker-container">
+        <div class="logo-ticker">
+          <!-- First set of logos -->
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/Logo_Grupo_BIMBO.svg 2.png') }}" alt="Bimbo" class="h-[60px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/Mars_Incorporated_2019_logo 3.png') }}" alt="Mars" class="h-[43px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/pramar-logo 2.png') }}" alt="Pramar" class="h-[53px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/romsilva-logo-png_seeklogo-230861 (1) 2.png') }}" alt="Romsilva" class="h-[105px] object-contain">
+          </div>
+          <!-- Duplicate set for seamless loop -->
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/Logo_Grupo_BIMBO.svg 2.png') }}" alt="Bimbo" class="h-[60px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/Mars_Incorporated_2019_logo 3.png') }}" alt="Mars" class="h-[43px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/pramar-logo 2.png') }}" alt="Pramar" class="h-[53px] object-contain">
+          </div>
+          <div class="logo-ticker-item">
+            <img src="{{ url_for('static', filename='assets/about_us/romsilva-logo-png_seeklogo-230861 (1) 2.png') }}" alt="Romsilva" class="h-[105px] object-contain">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="mx-[57px] mt-16">
+    <div class="line-div"></div>
+  </div>
+</section>
+
+<!-- Our Impact Section -->
+<section id="impact" class="bg-cream py-16">
+  <div class="mx-[117px]">
+    <span class="text-xl text-dark block mb-3">{{ t('about.our_impact_label') }}</span>
+    <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('about.our_impact_title_1') }}<br>{{ t('about.our_impact_title_2') }}</h2>
+    <div class="line-div-light mb-4" style="width: 250px;"></div>
+    <div class="mb-8" style="width: 500px;">
+      <p class="text-xl text-dark leading-relaxed" style="text-align: justify; text-justify: inter-word;">
+        {{ t('about.our_impact_description') }}
+      </p>
+    </div>
+    <div class="mb-16"></div>
+
+    <!-- Stats Cards -->
+    <div style="display: flex; gap: 20px; width: 100%;">
+      <!-- Card 1: CO2 Offset -->
+      <div style="flex: 1; height: 340px; border-radius: 10px; position: relative; overflow: hidden; background: linear-gradient(135deg, #8B7BE8 0%, #6DB3E8 100%);">
+        <div style="position: absolute; top: 0; left: 40px; width: 100px; height: 80px; background: #fffdf4; border-radius: 0 0 10px 10px; display: flex; align-items: center; justify-content: center;">
+          <img src="{{ url_for('static', filename='assets/about_us/photosynthesis (2) 6.svg') }}" alt="CO2" style="width: 50px; height: 50px;">
+        </div>
+        <div style="position: absolute; bottom: 80px; left: 0; right: 0; text-align: center;">
+          <span style="font-size: 64px; font-weight: 500; color: white; display: block; line-height: 1;">{{ t('about.stat_co2_value') }}</span>
+          <span style="font-size: 18px; color: white; margin-top: 8px; display: block;">{{ t('about.stat_co2_label_1') }}<sub>2</sub><br>{{ t('about.stat_co2_label_2') }}</span>
+        </div>
+        <div style="position: absolute; bottom: 20px; left: 0; right: 0; height: 5px; background: #fffdf4;"></div>
+      </div>
+
+      <!-- Card 2: Verified Projects -->
+      <div style="flex: 1; height: 340px; border-radius: 10px; position: relative; overflow: hidden; background: linear-gradient(135deg, #E07A4A 0%, #F0C93A 100%);">
+        <div style="position: absolute; top: 0; left: 40px; width: 100px; height: 80px; background: #fffdf4; border-radius: 0 0 10px 10px; display: flex; align-items: center; justify-content: center;">
+          <img src="{{ url_for('static', filename='assets/about_us/plan 2.svg') }}" alt="Plan" style="width: 50px; height: 50px;">
+        </div>
+        <div style="position: absolute; bottom: 80px; left: 0; right: 0; text-align: center;">
+          <span style="font-size: 64px; font-weight: 500; color: white; display: block; line-height: 1;">{{ t('about.stat_projects_value') }}</span>
+          <span style="font-size: 18px; color: white; margin-top: 8px; display: block;">{{ t('about.stat_projects_label') }}</span>
+        </div>
+        <div style="position: absolute; bottom: 20px; left: 0; right: 0; height: 5px; background: #fffdf4;"></div>
+      </div>
+
+      <!-- Card 3: Trees Planted -->
+      <div style="flex: 1; height: 340px; border-radius: 10px; position: relative; overflow: hidden; background: linear-gradient(135deg, #3DD68E 0%, #4DC5A8 100%);">
+        <div style="position: absolute; top: 0; left: 40px; width: 100px; height: 80px; background: #fffdf4; border-radius: 0 0 10px 10px; display: flex; align-items: center; justify-content: center;">
+          <img src="{{ url_for('static', filename='assets/about_us/soil 2.svg') }}" alt="Soil" style="width: 50px; height: 50px;">
+        </div>
+        <div style="position: absolute; bottom: 80px; left: 0; right: 0; text-align: center;">
+          <span style="font-size: 64px; font-weight: 500; color: white; display: block; line-height: 1;">{{ t('about.stat_trees_value') }}</span>
+          <span style="font-size: 18px; color: white; margin-top: 8px; display: block;">{{ t('about.stat_trees_label_1') }}<br>{{ t('about.stat_trees_label_2') }}</span>
+        </div>
+        <div style="position: absolute; bottom: 20px; left: 0; right: 0; height: 5px; background: #fffdf4;"></div>
+      </div>
+    </div>
+  </div>
+  <div class="mx-[57px] mt-8">
+    <div style="height: 5px;"></div>
+  </div>
+</section>
+
+<!-- Our Mission Section -->
+<section id="mission" class="bg-cream py-8">
+  <div class="mx-[117px]">
+    <span class="text-xl text-dark block mb-3">{{ t('about.our_mission_label') }}</span>
+    <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('about.our_mission_title_1') }}<br>{{ t('about.our_mission_title_2') }}</h2>
+    <div class="line-div-light mb-4" style="width: 250px;"></div>
+    <div class="mb-8" style="width: 500px;">
+      <p class="text-xl text-dark leading-relaxed" style="text-align: justify; text-justify: inter-word;">
+        {{ t('about.our_mission_description') }}
+      </p>
+    </div>
+    <div class="mb-16"></div>
+
+    <!-- Who we are / What we do / What we stand for -->
+    <div class="grid grid-cols-3 gap-16 tab-items-container">
+      <!-- Tab 1: Who we are -->
+      <div class="tab-item active" data-tab="who">
+        <div class="tab-progress mb-4"></div>
+        <h3 class="text-2xl font-medium tab-title mb-4">{{ t('about.who_we_are') }}</h3>
+        <p class="text-xl text-dark leading-relaxed text-justify tab-content">
+          {{ t('about.who_we_are_desc') }}
+        </p>
+      </div>
+
+      <!-- Tab 2: What We Do -->
+      <div class="tab-item" data-tab="what">
+        <div class="tab-progress mb-4"></div>
+        <h3 class="text-2xl font-medium tab-title mb-4">{{ t('about.what_we_do') }}</h3>
+        <p class="text-xl text-dark leading-relaxed text-justify tab-content">
+          {{ t('about.what_we_do_desc') }}
+        </p>
+      </div>
+
+      <!-- Tab 3: What We Stand For -->
+      <div class="tab-item" data-tab="stand">
+        <div class="tab-progress mb-4"></div>
+        <h3 class="text-2xl font-medium tab-title mb-4">{{ t('about.what_we_stand_for') }}</h3>
+        <p class="text-xl text-dark leading-relaxed text-justify tab-content">
+          {{ t('about.what_we_stand_for_desc') }}
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Core Values Section -->
+<section class="bg-cream py-16">
+  <div class="mx-[117px]">
+    <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('about.core_values_title_1') }}<br>{{ t('about.core_values_title_2') }}</h2>
+  </div>
+
+  <div class="core-values-container relative">
+    <!-- Outer Circle -->
+    <div class="values-circle values-circle-outer"></div>
+    <!-- Middle Circle -->
+    <div class="values-circle values-circle-middle"></div>
+    <!-- Inner Circle -->
+    <div class="values-circle values-circle-inner"></div>
+    <!-- Core -->
+    <div class="values-core">
+      {{ t('about.core_values') }}
+    </div>
+
+    <!-- Value Labels -->
+    <div class="value-label" style="top: 70px; left: 50%; transform: translateX(-50%);">{{ t('about.value_social') }}</div>
+    <div class="value-label" style="top: 145px; left: 50%; transform: translateX(-50%);">{{ t('about.value_responsibility') }}</div>
+    <div class="value-label" style="top: 230px; left: 50%; transform: translateX(-50%);">{{ t('about.value_integrity') }}</div>
+
+    <!-- Orbiting dots on circle circumferences -->
+    <div class="orbit orbit-outer" style="top: 350px;">
+      <div class="value-dot"></div>
+    </div>
+    <div class="orbit orbit-middle" style="top: 350px;">
+      <div class="value-dot"></div>
+    </div>
+    <div class="orbit orbit-inner" style="top: 350px;">
+      <div class="value-dot"></div>
+    </div>
+
+    <!-- Gradient fade -->
+    <div class="values-fade"></div>
+  </div>
+</section>
+
+<!-- About Us FAQ Section -->
+<section id="faq" class="bg-cream py-20">
+  <div class="mx-[57px]">
+    <div class="line-div"></div>
+  </div>
+  <div class="mx-[117px] pt-16">
+    <div class="flex gap-16">
+      <!-- Left -->
+      <div class="w-1/3">
+        <span class="text-xl text-dark block mb-3">{{ t('about.faq_label') }}</span>
+        <h2 class="text-4xl font-medium text-dark font-geist mb-6">{{ t('about.faq_title_1') }}<br>{{ t('about.faq_title_2') }}<br>{{ t('about.faq_title_3') }}</h2>
+        <div class="border-t border-text-gray/50 pt-4 w-[474px]">
+          <p class="text-xl text-dark leading-relaxed text-justify">
+            {{ t('about.faq_description') }}
+          </p>
+        </div>
+      </div>
+
+      <!-- Right: Accordion -->
+      <div class="w-2/3 pt-8">
+        <div class="faq-item border-t border-dark">
+          <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+            <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('about.faq_q1') }}</span>
+            <img src="{{ url_for('static', filename='assets/about_us/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+          </div>
+          <div class="faq-answer">
+            <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('about.faq_a1') }}</p>
+          </div>
+        </div>
+        <div class="faq-item border-t border-dark">
+          <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+            <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('about.faq_q2') }}</span>
+            <img src="{{ url_for('static', filename='assets/about_us/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+          </div>
+          <div class="faq-answer">
+            <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('about.faq_a2') }}</p>
+          </div>
+        </div>
+        <div class="faq-item border-t border-dark border-b">
+          <div class="faq-header py-8 flex justify-between items-center cursor-pointer group">
+            <span class="text-2xl font-light text-dark group-hover:text-brand-blue transition">{{ t('about.faq_q3') }}</span>
+            <img src="{{ url_for('static', filename='assets/about_us/Group 2294.svg') }}" alt="Toggle" class="faq-toggle w-6 h-6 transition-transform duration-300">
+          </div>
+          <div class="faq-answer">
+            <p class="text-xl text-text-gray leading-relaxed pb-8">{{ t('about.faq_a3') }}</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  // FAQ Accordion functionality
+  document.querySelectorAll('.faq-header').forEach(header => {
+    header.addEventListener('click', () => {
+      const faqItem = header.parentElement;
+      const isActive = faqItem.classList.contains('active');
+
+      // Close all other FAQ items
+      document.querySelectorAll('.faq-item').forEach(item => {
+        item.classList.remove('active');
+      });
+
+      // Toggle current item
+      if (!isActive) {
+        faqItem.classList.add('active');
+      }
+    });
+  });
+
+  // Tab navigation functionality
+  document.querySelectorAll('.tab-item').forEach(tab => {
+    tab.addEventListener('click', () => {
+      // Remove active from all tabs
+      document.querySelectorAll('.tab-item').forEach(t => t.classList.remove('active'));
+      // Add active to clicked tab
+      tab.classList.add('active');
+    });
+  });
+</script>
+{% endblock %}

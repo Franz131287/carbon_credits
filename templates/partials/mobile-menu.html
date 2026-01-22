@@ -1,0 +1,27 @@
+<!-- Mobile Menu -->
+<div class="mobile-menu">
+  <div class="mobile-menu-header">
+    <a href="{{ url_for('index') }}">
+      <img src="{{ url_for('static', filename='assets/94d0d6730246139872060a008f181662efeece0e.png') }}" alt="Logo" class="h-8 w-auto object-contain brightness-0">
+    </a>
+    <div class="mobile-menu-close">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M18 6L6 18M6 6L18 18" stroke="#28282A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+  </div>
+  <nav class="mobile-menu-nav">
+    <a href="{{ url_for('index') }}" {% if request.endpoint == 'index' %}class="active"{% endif %}>{{ t('nav.overview') }}</a>
+    <a href="{{ url_for('dashboard') }}" {% if request.endpoint in ['dashboard', 'portfolio', 'checkout'] %}class="active"{% endif %}>{{ t('nav.carbon_portfolio') }}</a>
+    <a href="{{ url_for('about_us') }}" {% if request.endpoint == 'about_us' %}class="active"{% endif %}>{{ t('nav.about_us') }}</a>
+    <a href="{{ url_for('get_in_touch') }}" {% if request.endpoint == 'get_in_touch' %}class="active"{% endif %}>{{ t('nav.get_in_touch') }}</a>
+  </nav>
+  <div class="mobile-menu-actions">
+    {% if current_user.is_authenticated %}
+      <button class="logout-btn w-full" onclick="window.location.href='{{ url_for('logout') }}'">{{ t('nav.logout') }}</button>
+    {% else %}
+      <a href="{{ url_for('login') }}" class="text-center font-geist font-semibold text-dark border border-dark rounded-full px-6 py-3 hover:bg-dark hover:text-white transition uppercase">{{ t('nav.login') }}</a>
+      <a href="{{ url_for('login') }}#register" class="text-center bg-brand-blue text-white font-geist font-semibold px-6 py-3 rounded-full hover:bg-blue-600 transition uppercase">{{ t('nav.create_account') }}</a>
+    {% endif %}
+  </div>
+</div>
