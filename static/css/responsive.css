@@ -1953,9 +1953,13 @@
     width: 100% !important;
   }
 
-  /* Adopt Tree - About section grid */
-  .about-green-sidebar {
+  /* Adopt Tree - Page wrapper and sidebar */
+  .adopt-green-sidebar {
     display: none !important;
+  }
+
+  .hero-banner-wrapper {
+    margin-right: 0 !important;
   }
 
   .about-section-grid {
@@ -1969,6 +1973,11 @@
   }
 
   .about-stats-column {
+    width: 100% !important;
+    flex-direction: column !important;
+  }
+
+  .stats-left {
     width: 100% !important;
   }
 
@@ -1989,12 +1998,13 @@
     gap: 24px !important;
   }
 
-  .adopt-cta-section {
+  .adopt-cta-column {
+    width: 100% !important;
     background-color: #31F995 !important;
     padding: 20px !important;
-    margin-left: 0 !important;
     border-radius: 10px !important;
     text-align: center !important;
+    margin-top: 24px !important;
   }
 
   .adopt-cta-link {
