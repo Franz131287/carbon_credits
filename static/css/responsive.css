@@ -64,8 +64,74 @@
     font-size: 22px !important;
   }
 
-  p, span, a {
-    font-size: inherit;
+  /* Base text sizes */
+  p {
+    font-size: 15px !important;
+  }
+
+  /* Cards */
+  .category-card h2,
+  .category-card-overlay h2 {
+    font-size: 24px !important;
+  }
+
+  /* Tables */
+  table th {
+    font-size: 14px !important;
+  }
+
+  table td {
+    font-size: 14px !important;
+  }
+
+  .projects-table th,
+  .projects-table td,
+  .order-table th,
+  .order-table td {
+    font-size: 14px !important;
+    padding: 14px 16px !important;
+  }
+
+  /* Filter buttons */
+  .filter-btn {
+    font-size: 15px !important;
+  }
+
+  /* Status badges */
+  .status-badge {
+    font-size: 12px !important;
+  }
+
+  /* Stats */
+  .stat-value {
+    font-size: 42px !important;
+  }
+
+  .stat-label {
+    font-size: 14px !important;
+  }
+
+  .stat-unit {
+    font-size: 16px !important;
+  }
+
+  /* Links and buttons */
+  .btn, button {
+    font-size: 15px !important;
+  }
+
+  /* Secondary nav */
+  .py-5.flex.gap-8 a {
+    font-size: 15px !important;
+  }
+
+  /* FAQ */
+  .faq-header span {
+    font-size: 18px !important;
+  }
+
+  .faq-answer p {
+    font-size: 15px !important;
   }
 
   /* === FOOTER === */
