@@ -1139,6 +1139,13 @@ def adopt_tree():
     return render_template('adopt-tree.html')
 
 
+@app.route('/adopt-tree/checkout')
+@login_required
+def adopt_tree_checkout():
+    """Pagină checkout pentru adoptare copaci"""
+    return render_template('adopt-tree-checkout.html')
+
+
 @app.route('/get-in-touch', methods=['GET', 'POST'])
 def get_in_touch():
     """Pagină contact"""
