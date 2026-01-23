@@ -415,6 +415,34 @@
   .auth-title {
     font-size: 36px !important;
   }
+
+  /* === ADOPT TREE PAGE === */
+  .adopt-green-sidebar {
+    right: 60px !important;
+    width: 350px !important;
+  }
+
+  .hero-banner-wrapper {
+    margin-right: calc(350px + 32px) !important;
+  }
+
+  .about-stats-column {
+    margin-right: calc(350px + 32px) !important;
+  }
+
+  .adopt-cta-column {
+    right: 60px !important;
+    width: 350px !important;
+    top: calc(280px + 64px + 32px + 64px) !important;
+  }
+
+  .adopt-cta-link {
+    font-size: 36px !important;
+  }
+
+  .stats-row-value {
+    font-size: 40px !important;
+  }
 }
 
 /* ============================================
