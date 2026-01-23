@@ -1417,14 +1417,13 @@
   }
 
   /* === HEADER - Small Mobile Layout === */
-  header > div > .mx-\[117px\] {
+  header > div > div {
     margin-left: 16px !important;
     margin-right: 16px !important;
-    padding-top: 12px !important;
-    padding-bottom: 12px !important;
+    padding: 10px 0 !important;
   }
 
-  header .flex.items-center img.h-8 {
+  header > div > div > .flex.items-center:first-child img {
     height: 24px !important;
   }
 
