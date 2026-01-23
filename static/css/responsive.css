@@ -1027,11 +1027,6 @@
   }
 
   /* === DASHBOARD === */
-  main .flex.justify-between {
-    flex-direction: column !important;
-    gap: 32px !important;
-  }
-
   h1[style*="width: 452px"],
   p[style*="width: 521px"] {
     width: 100% !important;
