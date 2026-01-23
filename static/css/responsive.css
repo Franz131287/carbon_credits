@@ -1195,7 +1195,29 @@
   #impact > div > div[style*="display: flex"] > div {
     flex: none !important;
     width: 100% !important;
-    height: 250px !important;
+    height: 220px !important;
+  }
+
+  /* Stats Cards - Icon container (top left badge) */
+  #impact > div > div[style*="display: flex"] > div > div[style*="top: 0"][style*="left: 40px"] {
+    width: 70px !important;
+    height: 60px !important;
+    left: 20px !important;
+  }
+
+  #impact > div > div[style*="display: flex"] > div > div[style*="top: 0"][style*="left: 40px"] img {
+    width: 35px !important;
+    height: 35px !important;
+  }
+
+  /* Stats Cards - Text container (move up) */
+  #impact > div > div[style*="display: flex"] > div > div[style*="bottom: 80px"] {
+    bottom: 50px !important;
+  }
+
+  /* Stats Cards - Bottom line */
+  #impact > div > div[style*="display: flex"] > div > div[style*="bottom: 20px"][style*="height: 5px"] {
+    bottom: 12px !important;
   }
 
   .tab-items-container.grid-cols-3 {
