@@ -50,24 +50,27 @@
     position: relative;
   }
 
-  /* Green sidebar - continuous from hero to about */
+  /* Green sidebar - exact dimensions: 464x653 */
   .adopt-green-sidebar {
     position: absolute;
-    right: 117px;
+    right: 0;
     top: -40px; /* starts above hero */
     width: 464px;
+    height: 653px;
     background-color: #31F995;
     border-radius: 10px 10px 0 0;
     z-index: 0; /* behind hero */
-    /* Height will be set to reach end of "Adoptă acum" */
-    height: 620px;
   }
 
-  /* Hero banner wrapper - leaves gap before green sidebar */
+  /* Hero banner wrapper - exact width: 1694px (total width minus sidebar minus gap) */
   .hero-banner-wrapper {
     position: relative;
-    margin-right: calc(464px + 48px); /* sidebar width + gap */
+    width: calc(100% - 464px - 48px); /* leaves gap before green sidebar */
     z-index: 2; /* above green sidebar */
+  }
+
+  .hero-banner-wrapper .hero-banner-container {
+    height: 320px;
   }
 
   /* About Section Layout - text left, stats right */
