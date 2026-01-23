@@ -231,17 +231,34 @@
   /* === METHODOLOGY & PROJECT PAGES === */
   .about-section {
     margin-left: 60px !important;
-    max-width: 550px !important;
+    max-width: 420px !important;
   }
 
   .details-section {
     margin-left: 60px !important;
-    max-width: 550px !important;
+    max-width: 420px !important;
   }
 
   .content-divider {
     margin-left: 60px !important;
     margin-right: 60px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: auto 350px !important;
+    gap: 32px 40px !important;
+  }
+
+  .stat-value {
+    font-size: 48px !important;
+  }
+
+  .stat-label {
+    font-size: 16px !important;
+  }
+
+  .stat-unit {
+    font-size: 18px !important;
   }
 
   /* === SDG Section === */
