@@ -553,3 +553,47 @@
   <div class="line-div mt-8"></div>
 </main>
 {% endblock %}
+
+{% block extra_js %}
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  // Filter toggle functionality
+  const filterToggles = document.querySelectorAll('.filter-toggle');
+
+  filterToggles.forEach(toggle => {
+    toggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const thContent = this.closest('.th-content');
+      const filterType = thContent.dataset.filter;
+      const dropdown = document.getElementById('filter-' + filterType);
+
+      // Close all other dropdowns
+      document.querySelectorAll('.filter-dropdown').forEach(d => {
+        if (d !== dropdown) {
+          d.classList.remove('active');
+        }
+      });
+
+      // Toggle current dropdown
+      dropdown.classList.toggle('active');
+    });
+  });
+
+  // Close dropdowns when clicking outside
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('.th-wrapper')) {
+      document.querySelectorAll('.filter-dropdown').forEach(d => {
+        d.classList.remove('active');
+      });
+    }
+  });
+
+  // Prevent dropdown from closing when clicking inside
+  document.querySelectorAll('.filter-dropdown').forEach(dropdown => {
+    dropdown.addEventListener('click', function(e) {
+      e.stopPropagation();
+    });
+  });
+});
+</script>
+{% endblock %}
