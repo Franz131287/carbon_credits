@@ -390,7 +390,7 @@
         <p class="text-dark text-[20px] font-normal mb-8 text-justify font-jost">
           {{ t('adopt_tree.hero_description') }}
         </p>
-        <a href="#adopt" class="bg-brand-blue text-white text-sm font-geist font-semibold rounded-full flex items-center justify-center gap-3 hover:bg-blue-600 transition uppercase w-[242px] h-[52px]">
+        <a href="#adopt" class="bg-brand-blue text-white text-sm font-geist font-semibold rounded-full inline-flex items-center justify-center gap-3 hover:bg-blue-600 transition uppercase px-8 py-4">
           {{ t('adopt_tree.cta_adopt') }}
           <span class="bg-white rounded-full w-6 h-6 flex items-center justify-center">
             <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow" class="w-3 h-3">
@@ -401,82 +401,72 @@
   </div>
 </section>
 
-<!-- Hero Section with Banner and Green Background (matching portfolio.html) -->
-<div class="adopt-hero-section">
-  <!-- Green background behind hero banner -->
-  <div class="adopt-green-background"></div>
-
-  <div class="adopt-hero-content mx-[117px]">
-    <div class="adopt-hero-gradient-wrapper">
-      <!-- Hero Banner -->
-      <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
-        <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
-        <div class="hero-blob"></div>
-      </div>
+<!-- Hero Banner -->
+<section class="bg-cream pb-16">
+  <div class="mx-[57px]">
+    <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+      <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+      <div class="hero-blob"></div>
     </div>
   </div>
-</div>
+</section>
 
-<!-- Stats Section (matching portfolio.html design) -->
-<div class="adopt-content-section bg-cream">
-  <!-- Green sidebar extending from hero -->
-  <div class="adopt-stats-sidebar"></div>
-
-  <div class="mx-[117px] adopt-stats-grid">
-    <!-- Trees Planted Card -->
-    <div class="adopt-stats-card">
-      <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('adopt_tree.trees_planted_label') }}">
-      <div class="adopt-stats-card-info">
-        <span class="adopt-stats-card-label">{{ t('adopt_tree.trees_planted_label') }}</span>
-        <div>
-          <span class="adopt-stats-card-value">21.560</span>
-          <span class="adopt-stats-card-unit">{{ t('adopt_tree.trees_unit') }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- CO2 & Oxygen Card -->
-    <div class="adopt-stats-card">
-      <img src="{{ url_for('static', filename='assets/about_us/photosynthesis (2) 6.svg') }}" alt="CO2" style="background-color: #e8f5e9; padding: 20px;">
-      <div class="adopt-stats-card-info">
-        <span class="adopt-stats-card-label">{{ t('adopt_tree.co2_label') }}</span>
-        <div>
-          <span class="adopt-stats-card-value">~21</span>
-          <span class="adopt-stats-card-unit">kg / {{ t('adopt_tree.per_tree') }}</span>
-        </div>
-        <span class="adopt-stats-card-label" style="margin-top: 12px;">{{ t('adopt_tree.oxygen_label') }}</span>
-        <div>
-          <span class="adopt-stats-card-value">~118</span>
-          <span class="adopt-stats-card-unit">kg / {{ t('adopt_tree.per_tree') }}</span>
-        </div>
-      </div>
-    </div>
-
-    <!-- Adopt Now - on green sidebar -->
-    <div class="adopt-total-offset">
-      <a href="#adopt" class="adopt-cta-link">
-        {{ t('adopt_tree.adopt_now_cta') }}
-        <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </a>
-    </div>
-  </div>
-</div>
-
-<!-- About Section -->
-<section class="bg-cream py-16">
+<!-- About Section with Stats (planteaza.html design) -->
+<section class="bg-cream py-8">
   <div class="mx-[117px]">
     <div class="line-div mb-16"></div>
 
-    <div style="max-width: 800px;">
-      <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
-      <p class="text-xl text-dark leading-relaxed text-justify mb-6">
-        {{ t('adopt_tree.about_p1') }}
-      </p>
-      <p class="text-xl text-dark leading-relaxed text-justify">
-        {{ t('adopt_tree.about_p2') }}
-      </p>
+    <div class="about-section-grid">
+      <!-- Left: About Text -->
+      <div class="about-text-column">
+        <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
+        <p class="text-xl text-dark leading-relaxed text-justify mb-6">
+          {{ t('adopt_tree.about_p1') }}
+        </p>
+        <p class="text-xl text-dark leading-relaxed text-justify">
+          {{ t('adopt_tree.about_p2') }}
+        </p>
+      </div>
+
+      <!-- Right: Stats -->
+      <div class="about-stats-column">
+        <!-- Trees planted -->
+        <div class="stats-row">
+          <p class="stats-row-label">{{ t('adopt_tree.trees_planted_label') }}</p>
+          <div>
+            <span class="stats-row-value">21.560</span>
+            <span class="stats-row-unit">{{ t('adopt_tree.trees_unit') }}</span>
+          </div>
+        </div>
+
+        <!-- CO2 and Oxygen row -->
+        <div class="stats-two-cols">
+          <div>
+            <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
+            <div>
+              <span class="stats-row-value">~21</span>
+              <span class="stats-row-unit">kg</span>
+            </div>
+          </div>
+          <div>
+            <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
+            <div>
+              <span class="stats-row-value">~118</span>
+              <span class="stats-row-unit">kg</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Adopt Now Box - Green -->
+        <div class="adopt-green-box">
+          <a href="#adopt" class="adopt-cta-link">
+            {{ t('adopt_tree.adopt_now_cta') }}
+            <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
