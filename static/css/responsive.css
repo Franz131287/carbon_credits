@@ -1980,7 +1980,8 @@
   }
 
   /* Adopt Tree - Page wrapper and sidebar */
-  .adopt-green-sidebar {
+  .adopt-green-sidebar,
+  .adopt-green-sidebar-about {
     display: none !important;
   }
 
