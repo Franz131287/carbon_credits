@@ -417,13 +417,18 @@
   }
 
   /* === ADOPT TREE PAGE === */
-  .adopt-green-sidebar,
-  .adopt-green-sidebar-about {
+  .adopt-green-sidebar {
     width: 350px !important;
+    right: 60px !important;
+  }
+
+  .hero-banner-wrapper {
+    margin-right: calc(350px + 32px) !important;
   }
 
   .adopt-cta-column {
     width: 350px !important;
+    top: calc(40px + 280px + 48px + 40px) !important;
   }
 
   .adopt-cta-link {
