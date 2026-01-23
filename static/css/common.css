@@ -596,6 +596,12 @@ footer a:hover {
   border-top: 1px solid #28282A;
 }
 
+/* === Platform Attributes Left Content === */
+.attributes-left-content {
+  width: 500px;
+  flex-shrink: 0;
+}
+
 /* ============================================
    NOTE: All responsive styles are now centralized
    in /static/css/responsive.css
