@@ -73,73 +73,52 @@
     height: 320px;
   }
 
-  /* About Section Layout - similar to portfolio */
-  .about-section-grid {
+  /* About Section Layout - like forest-revitalization */
+  .about-section {
+    max-width: 649px;
+  }
+
+  /* Stats grid - 2 columns, 2 rows like forest-revitalization */
+  .stats-grid {
+    position: absolute;
+    right: 0;
+    top: 0;
     display: grid;
-    grid-template-columns: 649px 1fr 464px;
-    gap: 32px;
+    grid-template-columns: auto 464px;
+    grid-template-rows: auto auto;
+    gap: 48px 60px;
+  }
+
+  .stat-item-inline {
+    white-space: nowrap;
+    padding-left: 20px;
+  }
+
+  .stat-on-green {
     position: relative;
-    z-index: 2;
-    align-items: start;
+    z-index: 1;
+    padding-left: 20px;
   }
 
-  .about-text-column {
-    padding-right: 16px;
-  }
-
-  /* Stats column - middle */
-  .about-stats-column {
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* Stats rows - no border between them */
-  .stats-row {
-    margin-bottom: 24px;
-  }
-
-  .stats-row:last-child {
-    margin-bottom: 0;
-  }
-
-  /* Border under all stats */
-  .about-stats-column {
-    border-bottom: 1px solid #28282A;
-    padding-bottom: 24px;
-  }
-
-  .stats-row-label {
+  .stat-label {
     font-size: 24px;
-    font-weight: 400;
-    color: #28282A;
-    margin-bottom: 8px;
-  }
-
-  .stats-row-value {
-    font-size: 40px;
     font-weight: 500;
-    font-family: 'Jost', sans-serif;
+    color: #28282A;
+    margin-bottom: 12px;
+  }
+
+  .stat-value {
+    font-size: 50px;
+    font-weight: 500;
+    font-family: 'Geist', sans-serif;
     color: #28282A;
   }
 
-  .stats-row-unit {
-    font-size: 20px;
-    font-family: 'Jost', sans-serif;
+  .stat-unit {
+    font-size: 24px;
+    font-family: 'Geist', sans-serif;
     color: #28282A;
     margin-left: 8px;
-  }
-
-  /* Two columns for CO2 and Oxygen */
-  .stats-row-two-cols {
-    display: flex;
-    gap: 64px;
-  }
-
-  /* Adopt Now CTA - third column, on green sidebar */
-  .adopt-cta-column {
-    padding-left: 24px;
-    padding-top: 8px;
-    z-index: 3;
   }
 
   .adopt-cta-link {
