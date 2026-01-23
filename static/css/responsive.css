@@ -134,14 +134,18 @@
   }
 
   /* === DASHBOARD - Category Cards === */
-  .category-card-left,
-  .category-card-right {
-    width: 550px !important;
-    height: 320px !important;
-  }
-
   .category-cards-staggered {
     gap: 30px !important;
+    justify-content: space-between !important;
+    padding-left: 60px !important;
+    padding-right: 60px !important;
+  }
+
+  .category-card-left,
+  .category-card-right {
+    width: calc(50% - 15px) !important;
+    height: 320px !important;
+    flex: none !important;
   }
 
   /* === DASHBOARD - Stats === */
