@@ -278,20 +278,23 @@
   .sdg-columns-container {
     display: flex;
     gap: 32px;
-    align-items: stretch; /* Allow columns to have equal height for progress bars */
+    height: 700px; /* Fixed height like index attributes */
+    align-items: flex-end;
   }
 
   .sdg-column {
     cursor: pointer;
     flex: 1;
+    height: 100%;
     display: flex;
     flex-direction: row;
-    align-items: stretch; /* Allow progress bar to stretch full height */
+    padding-right: 40px;
   }
 
   .sdg-column > .flex-1 {
     display: flex;
     flex-direction: column;
+    height: 100%;
   }
 
   .sdg-column .sdg-number {
