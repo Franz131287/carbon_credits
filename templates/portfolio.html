@@ -565,25 +565,50 @@
      PORTFOLIO - RESPONSIVE STYLES
      ============================================ */
 
-  /* Small Laptop (MacBook Air 13", 1280px-1440px) */
-  @media (max-width: 1440px) {
-    .mx-\[117px\] {
-      margin-left: 60px !important;
-      margin-right: 60px !important;
-    }
-
+  /* Small Laptop (1280px-1536px) */
+  @media (max-width: 1536px) {
     .hero-gradient-wrapper {
       margin-right: 60px;
     }
 
     .green-background,
     .stats-sidebar {
-      width: 320px;
+      width: 300px;
       right: 60px;
     }
 
     .portfolio-stats-grid {
-      grid-template-columns: 1fr 1fr 320px;
+      grid-template-columns: auto 300px;
+      gap: 24px 30px;
+    }
+
+    .stats-card img {
+      width: 120px;
+      height: 120px;
+    }
+
+    .stats-card-label {
+      font-size: 18px;
+    }
+
+    .stats-card-value {
+      font-size: 32px;
+    }
+
+    .stats-card-unit {
+      font-size: 16px;
+    }
+
+    .total-offset-label {
+      font-size: 18px;
+    }
+
+    .total-offset-value {
+      font-size: 32px;
+    }
+
+    .total-offset-unit {
+      font-size: 16px;
     }
   }
 
