@@ -45,53 +45,137 @@
     75% { background: #4AC599; }
   }
 
-  /* About Section - Stats Layout */
-  .stats-sidebar {
+  /* About Section - Stats Layout (matching portfolio.html) */
+  .about-stats-section {
     position: relative;
+    margin-top: 40px;
   }
 
-  .stat-row {
+  .about-stats-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 350px;
+    gap: 0;
+    padding: 40px 0;
+    position: relative;
+    align-items: start;
+  }
+
+  .about-stats-sidebar {
+    position: absolute;
+    right: 0;
+    top: -80px;
+    width: 350px;
+    background-color: #31F995;
+    height: calc(100% + 160px);
+    border-radius: 10px 10px 0 0;
+    z-index: 0;
+  }
+
+  .about-stats-card {
     display: flex;
-    justify-content: space-between;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #28282A;
-    margin-bottom: 24px;
+    align-items: center;
+    gap: 20px;
+    position: relative;
+    z-index: 1;
   }
 
-  .stat-row:last-child {
-    border-bottom: none;
-    margin-bottom: 0;
+  .about-stats-card img {
+    width: 150px;
+    height: 150px;
+    border-radius: 8px;
+    object-fit: cover;
   }
 
-  .stat-item-label {
+  .about-stats-card-info {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .about-stats-card-label {
     font-size: 24px;
-    font-weight: 500;
-    color: #000;
-  }
-
-  .stat-item-value {
-    font-size: 50px;
-    font-weight: 500;
-    font-family: 'Geist', sans-serif;
     color: #28282A;
   }
 
-  .stat-item-unit {
-    font-size: 24px;
-    font-family: 'Geist', sans-serif;
+  .about-stats-card-value {
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    color: #28282A;
+  }
+
+  .about-stats-card-unit {
+    font-size: 20px;
+    font-family: 'Jost', sans-serif;
     color: #28282A;
     margin-left: 8px;
   }
 
-  .adopt-now-box {
-    background-color: #31F995;
-    border-radius: 10px 10px 0 0;
-    padding: 32px;
-    margin-top: 24px;
+  /* Total offset - on green sidebar */
+  .about-total-offset {
+    padding-left: 20px;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-top: 20px;
+    position: relative;
   }
 
-  .adopt-now-box .stat-item-value {
-    font-size: 50px;
+  .about-total-offset-label {
+    font-size: 24px;
+    color: #28282A;
+    white-space: nowrap;
+  }
+
+  .about-total-offset-value {
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    color: #28282A;
+  }
+
+  .about-total-offset-unit {
+    font-size: 20px;
+    font-family: 'Jost', sans-serif;
+    color: #28282A;
+    margin-left: 8px;
+  }
+
+  .adopt-cta-button {
+    margin-top: 24px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    background-color: #28282A;
+    color: white;
+    padding: 16px 32px;
+    border-radius: 100px;
+    font-size: 14px;
+    font-weight: 600;
+    font-family: 'Geist', sans-serif;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: background-color 0.3s ease;
+  }
+
+  .adopt-cta-button:hover {
+    background-color: #4D9EFD;
+  }
+
+  .adopt-cta-button span {
+    background-color: white;
+    border-radius: 50%;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .adopt-cta-button span img {
+    width: 12px;
+    height: 12px;
   }
 
   /* Community Section - Feature columns style */
