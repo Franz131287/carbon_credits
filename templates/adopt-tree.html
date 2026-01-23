@@ -135,11 +135,12 @@
     gap: 64px;
   }
 
-  /* Adopt Now CTA - positioned on green sidebar */
+  /* Adopt Now CTA - positioned on green sidebar, aligned with stats */
   .adopt-cta-column {
     position: absolute;
     right: 0;
-    top: 40px;
+    /* pt-10 (40px) + hero (320px) + my-12 (48px) + some offset for alignment */
+    top: calc(40px + 320px + 48px + 40px);
     width: 464px;
     display: flex;
     align-items: flex-start;
