@@ -1977,9 +1977,12 @@
   }
 
   /* Adopt Tree - Page wrapper and sidebar */
-  .adopt-green-sidebar,
-  .adopt-green-sidebar-about {
+  .adopt-green-sidebar {
     display: none !important;
+  }
+
+  .hero-banner-wrapper {
+    margin-right: 0 !important;
   }
 
   .about-section-grid {
