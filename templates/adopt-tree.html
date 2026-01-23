@@ -286,7 +286,7 @@
     flex: 1;
     display: flex;
     flex-direction: row;
-    align-items: flex-end;
+    align-items: stretch; /* Allow progress bar to stretch full height */
   }
 
   .sdg-column > .flex-1 {
@@ -327,6 +327,7 @@
   .sdg-progress-bar {
     position: relative;
     overflow: hidden;
+    align-self: stretch; /* Ensure bar stretches full height */
   }
 
   .sdg-progress-bar::after {
