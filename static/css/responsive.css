@@ -1929,6 +1929,143 @@
     font-size: 24px !important;
   }
 
+  /* === ADOPT TREE PAGE === */
+  .adopt-hero {
+    flex-direction: column !important;
+    gap: 24px !important;
+    padding-top: 32px !important;
+    padding-bottom: 32px !important;
+  }
+
+  .adopt-hero-left,
+  .adopt-hero-right {
+    max-width: 100% !important;
+  }
+
+  .adopt-hero-title {
+    font-size: 28px !important;
+  }
+
+  .adopt-hero-right p {
+    font-size: 16px !important;
+  }
+
+  .adopt-cta-btn {
+    padding: 12px 20px !important;
+    font-size: 12px !important;
+  }
+
+  .adopt-hero-image {
+    height: 200px !important;
+  }
+
+  .about-project-section {
+    flex-direction: column !important;
+    gap: 32px !important;
+    padding: 32px 0 !important;
+  }
+
+  .about-project-left,
+  .about-project-right {
+    max-width: 100% !important;
+  }
+
+  .stat-card-large .stat-value {
+    font-size: 36px !important;
+  }
+
+  .adopt-now-card a {
+    font-size: 24px !important;
+  }
+
+  .small-stats-row {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .community-section {
+    padding: 32px 0 !important;
+  }
+
+  .community-cards {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .steps-section {
+    padding: 32px 0 !important;
+  }
+
+  .steps-cards {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .step-icon-container {
+    height: 150px !important;
+  }
+
+  .adopt-sdg-section {
+    flex-direction: column !important;
+    margin-top: 32px !important;
+  }
+
+  .adopt-sdg-left,
+  .adopt-sdg-right {
+    flex: none !important;
+    width: 100% !important;
+  }
+
+  .adopt-sdg-left {
+    padding: 0 !important;
+    padding-bottom: 32px !important;
+  }
+
+  .sdg-tabs {
+    flex-direction: column !important;
+  }
+
+  .sdg-tab {
+    border-radius: 0 !important;
+    border: 1px solid #28282A !important;
+    border-bottom: none !important;
+  }
+
+  .sdg-tab:first-child {
+    border-radius: 10px 10px 0 0 !important;
+  }
+
+  .sdg-tab:last-child {
+    border-radius: 0 !important;
+    border-bottom: 1px solid #28282A !important;
+  }
+
+  .sdg-tab-content {
+    padding: 24px !important;
+  }
+
+  .sdg-icon-box {
+    width: 80px !important;
+    height: 80px !important;
+  }
+
+  .adopt-faq-section {
+    padding: 32px 0 !important;
+  }
+
+  .adopt-faq-section .flex {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  .adopt-faq-left {
+    max-width: 100% !important;
+  }
+
+  .adopt-faq-header span {
+    font-size: 16px !important;
+  }
+
   /* === MAX WIDTHS === */
   .max-w-xl,
   .max-w-lg,
