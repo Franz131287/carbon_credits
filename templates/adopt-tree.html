@@ -45,10 +45,29 @@
     75% { background: #4AC599; }
   }
 
+  /* About Section with Green Sidebar */
+  .about-wrapper {
+    position: relative;
+  }
+
+  /* Green sidebar extending from hero banner down */
+  .about-green-sidebar {
+    position: absolute;
+    right: 0;
+    top: -400px;
+    width: 464px;
+    height: calc(100% + 400px);
+    background-color: #31F995;
+    border-radius: 10px 10px 0 0;
+    z-index: 0;
+  }
+
   /* About Section Layout - text left, stats right */
   .about-section-grid {
     display: flex;
     gap: 64px;
+    position: relative;
+    z-index: 1;
   }
 
   .about-text-column {
@@ -62,14 +81,16 @@
 
   /* Stats rows */
   .stats-row {
-    margin-bottom: 24px;
+    margin-bottom: 32px;
+    padding-bottom: 32px;
+    border-bottom: 1px solid #28282A;
   }
 
   .stats-row-label {
     font-size: 24px;
     font-weight: 500;
     color: #000;
-    margin-bottom: 8px;
+    margin-bottom: 16px;
   }
 
   .stats-row-value {
@@ -89,18 +110,16 @@
   /* Two columns for CO2 and Oxygen */
   .stats-two-cols {
     display: flex;
-    gap: 64px;
-    padding-bottom: 24px;
+    gap: 80px;
+    padding-bottom: 32px;
     border-bottom: 1px solid #28282A;
-    margin-bottom: 24px;
+    margin-bottom: 0;
   }
 
-  /* Green box for Adopt Now */
-  .adopt-green-box {
-    background-color: #31F995;
-    border-radius: 10px 10px 0 0;
-    padding: 32px;
-    margin-top: 24px;
+  /* Adopt Now CTA - on green sidebar */
+  .adopt-cta-section {
+    padding: 32px 0 32px 32px;
+    margin-left: -32px;
   }
 
   .adopt-cta-link {
