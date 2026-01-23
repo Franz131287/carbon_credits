@@ -617,46 +617,46 @@
         </p>
       </div>
 
-      <!-- Right: SDG Tabs -->
-      <div class="flex-1">
-        <div class="sdg-container">
-          <div class="sdg-sidebar">
-            <div class="sdg-sidebar-active" id="sdg-active-bar"></div>
+      <!-- Right: SDG Columns (like index attributes) -->
+      <div class="flex-1 flex gap-0 sdg-columns-container">
+        <!-- Column 1 - SDG 11 (Teal) -->
+        <div class="sdg-column active flex" data-color="#41b2ac" data-sdg="11">
+          <div class="w-[2px] bg-text-gray/50 sdg-progress-bar mr-6"></div>
+          <div class="flex-1 flex flex-col">
+            <span class="text-2xl font-medium sdg-number mb-2 block">01</span>
+            <h3 class="text-2xl sdg-column-title mb-4">{{ t('adopt_tree.sdg_11_title') }}</h3>
+            <p class="text-xl leading-relaxed sdg-column-text mb-8 max-w-[350px]">{{ t('adopt_tree.sdg_11_desc') }}</p>
+            <div class="sdg-visual-wrapper">
+              <div class="sdg-visual-block bg-gradient-to-br from-[#41b2ac] to-[#3ae2b6] rounded-3xl">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_11 1.png') }}" alt="SDG 11" class="sdg-icon-img">
+              </div>
+            </div>
           </div>
-          <div class="sdg-tabs-vertical">
-            <!-- Tab 1 - Active -->
-            <div class="sdg-tab-item active" data-sdg="11">
-              <span class="tab-number">01</span>
-              <div>
-                <h3 class="tab-title">{{ t('adopt_tree.sdg_11_title') }}</h3>
-                <p class="tab-description">{{ t('adopt_tree.sdg_11_desc') }}</p>
+        </div>
+
+        <!-- Column 2 - SDG 13 (Orange) -->
+        <div class="sdg-column flex" data-color="#db6e3c" data-sdg="13">
+          <div class="w-[2px] bg-text-gray/50 sdg-progress-bar mr-6"></div>
+          <div class="flex-1 flex flex-col">
+            <span class="text-2xl font-medium sdg-number mb-2 block">02</span>
+            <h3 class="text-2xl sdg-column-title mb-4">{{ t('adopt_tree.sdg_13_title') }}</h3>
+            <div class="sdg-visual-wrapper">
+              <div class="sdg-visual-block bg-gradient-to-br from-[#db6e3c] to-[#eadb3a] rounded-3xl">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_13.png') }}" alt="SDG 13" class="sdg-icon-img">
               </div>
             </div>
+          </div>
+        </div>
 
-            <!-- Tab 2 -->
-            <div class="sdg-tab-item inactive" data-sdg="13">
-              <span class="tab-number">02</span>
-              <div>
-                <h3 class="tab-title">{{ t('adopt_tree.sdg_13_title') }}</h3>
-                <p class="tab-description">{{ t('adopt_tree.sdg_13_desc') }}</p>
-              </div>
-            </div>
-
-            <!-- Tab 3 -->
-            <div class="sdg-tab-item inactive" data-sdg="15">
-              <span class="tab-number">03</span>
-              <div>
-                <h3 class="tab-title">{{ t('adopt_tree.sdg_15_title') }}</h3>
-                <p class="tab-description">{{ t('adopt_tree.sdg_15_desc') }}</p>
-              </div>
-            </div>
-
-            <!-- SDG Images -->
-            <div class="sdg-image-container" id="sdg-images">
-              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_11 1.png') }}" alt="SDG 11" id="sdg-main-image" style="border-radius: 10px;">
-              <div class="sdg-small-images">
-                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_13.png') }}" alt="SDG 13">
-                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_15.png') }}" alt="SDG 15">
+        <!-- Column 3 - SDG 15 (Purple) -->
+        <div class="sdg-column flex" data-color="#7a5af0" data-sdg="15">
+          <div class="w-[2px] bg-text-gray/50 sdg-progress-bar mr-6"></div>
+          <div class="flex-1 flex flex-col">
+            <span class="text-2xl font-medium sdg-number mb-2 block">03</span>
+            <h3 class="text-2xl sdg-column-title mb-4">{{ t('adopt_tree.sdg_15_title') }}</h3>
+            <div class="sdg-visual-wrapper">
+              <div class="sdg-visual-block bg-gradient-to-br from-[#7a5af0] to-[#57b3ec] rounded-3xl">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/E_PRINT_15.png') }}" alt="SDG 15" class="sdg-icon-img">
               </div>
             </div>
           </div>
