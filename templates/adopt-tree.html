@@ -45,13 +45,55 @@
     75% { background: #4AC599; }
   }
 
-  /* About Section - Stats Layout (matching portfolio.html) */
-  .about-stats-section {
+  /* Hero Section Layout (matching portfolio.html) */
+  .adopt-hero-section {
     position: relative;
-    margin-top: 40px;
+    margin-bottom: 0;
   }
 
-  .about-stats-grid {
+  .adopt-hero-content {
+    position: relative;
+    z-index: 10;
+  }
+
+  .adopt-hero-gradient-wrapper {
+    position: relative;
+    margin-right: 80px;
+  }
+
+  /* Green background starting from hero */
+  .adopt-green-background {
+    position: absolute;
+    right: 117px;
+    top: 0;
+    width: 350px;
+    height: calc(100% + 80px);
+    transform: translateY(-80px);
+    background-color: #31F995;
+    border-radius: 10px 10px 0 0;
+    z-index: 1;
+  }
+
+  /* Content Section Layout */
+  .adopt-content-section {
+    position: relative;
+    min-height: 200px;
+  }
+
+  /* Green sidebar extending from hero to stats */
+  .adopt-stats-sidebar {
+    position: absolute;
+    right: 117px;
+    top: -320px;
+    width: 350px;
+    background-color: #31F995;
+    height: 520px;
+    border-radius: 10px 10px 0 0;
+    z-index: 0;
+  }
+
+  /* Stats grid - 3 cards in a row */
+  .adopt-stats-grid {
     display: grid;
     grid-template-columns: 1fr 1fr 350px;
     gap: 0;
@@ -60,50 +102,38 @@
     align-items: start;
   }
 
-  .about-stats-sidebar {
-    position: absolute;
-    right: 0;
-    top: -80px;
-    width: 350px;
-    background-color: #31F995;
-    height: calc(100% + 160px);
-    border-radius: 10px 10px 0 0;
-    z-index: 0;
-  }
-
-  .about-stats-card {
+  /* Stats cards */
+  .adopt-stats-card {
     display: flex;
     align-items: center;
     gap: 20px;
-    position: relative;
-    z-index: 1;
   }
 
-  .about-stats-card img {
+  .adopt-stats-card img {
     width: 150px;
     height: 150px;
     border-radius: 8px;
     object-fit: cover;
   }
 
-  .about-stats-card-info {
+  .adopt-stats-card-info {
     display: flex;
     flex-direction: column;
   }
 
-  .about-stats-card-label {
+  .adopt-stats-card-label {
     font-size: 24px;
     color: #28282A;
   }
 
-  .about-stats-card-value {
+  .adopt-stats-card-value {
     font-size: 40px;
     font-weight: 500;
     font-family: 'Jost', sans-serif;
     color: #28282A;
   }
 
-  .about-stats-card-unit {
+  .adopt-stats-card-unit {
     font-size: 20px;
     font-family: 'Jost', sans-serif;
     color: #28282A;
@@ -111,71 +141,54 @@
   }
 
   /* Total offset - on green sidebar */
-  .about-total-offset {
+  .adopt-total-offset {
     padding-left: 20px;
     z-index: 1;
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
     padding-top: 20px;
-    position: relative;
   }
 
-  .about-total-offset-label {
+  .adopt-total-offset-label {
     font-size: 24px;
     color: #28282A;
     white-space: nowrap;
   }
 
-  .about-total-offset-value {
+  .adopt-total-offset-value {
     font-size: 40px;
     font-weight: 500;
     font-family: 'Jost', sans-serif;
     color: #28282A;
   }
 
-  .about-total-offset-unit {
+  .adopt-total-offset-unit {
     font-size: 20px;
     font-family: 'Jost', sans-serif;
     color: #28282A;
     margin-left: 8px;
   }
 
-  .adopt-cta-button {
-    margin-top: 24px;
+  .adopt-cta-link {
     display: inline-flex;
     align-items: center;
-    justify-content: center;
-    gap: 12px;
-    background-color: #28282A;
-    color: white;
-    padding: 16px 32px;
-    border-radius: 100px;
-    font-size: 14px;
-    font-weight: 600;
-    font-family: 'Geist', sans-serif;
-    text-transform: uppercase;
+    gap: 8px;
+    font-size: 40px;
+    font-weight: 500;
+    font-family: 'Jost', sans-serif;
+    color: #28282A;
     text-decoration: none;
-    transition: background-color 0.3s ease;
+    transition: color 0.3s ease;
   }
 
-  .adopt-cta-button:hover {
-    background-color: #4D9EFD;
+  .adopt-cta-link:hover {
+    color: #4D9EFD;
   }
 
-  .adopt-cta-button span {
-    background-color: white;
-    border-radius: 50%;
+  .adopt-cta-link svg {
     width: 24px;
     height: 24px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-
-  .adopt-cta-button span img {
-    width: 12px;
-    height: 12px;
   }
 
   /* Community Section - Feature columns style */
