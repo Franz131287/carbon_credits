@@ -85,19 +85,19 @@
   }
 
   .attribute-column .visual-block {
-    width: 160px !important;
-    height: 160px !important;
+    width: 230px !important;
+    height: 230px !important;
   }
 
   .attribute-column.active .visual-block,
   .attribute-column:hover .visual-block {
-    width: 240px !important;
-    height: 240px !important;
+    width: 290px !important;
+    height: 290px !important;
   }
 
   .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .visual-block {
-    width: 160px !important;
-    height: 160px !important;
+    width: 230px !important;
+    height: 230px !important;
   }
 
   .visual-block-wrapper {
