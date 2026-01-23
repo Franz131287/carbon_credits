@@ -1953,56 +1953,45 @@
     width: 100% !important;
   }
 
-  /* Adopt Tree - Hero section */
-  .adopt-hero-gradient-wrapper {
-    margin-right: 0 !important;
-  }
-
-  .adopt-green-background {
-    display: none !important;
-  }
-
-  .adopt-stats-sidebar {
-    display: none !important;
-  }
-
-  /* Stats grid (portfolio style) */
-  .adopt-stats-grid {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-
-  .adopt-stats-card {
+  /* Adopt Tree - About section grid */
+  .about-section-grid {
     flex-direction: column !important;
-    align-items: flex-start !important;
-    gap: 16px !important;
+    gap: 32px !important;
   }
 
-  .adopt-stats-card img {
+  .about-text-column {
+    flex: none !important;
     width: 100% !important;
-    height: 150px !important;
   }
 
-  .adopt-stats-card-value {
-    font-size: 28px !important;
+  .about-stats-column {
+    width: 100% !important;
   }
 
-  .adopt-stats-card-label {
+  .stats-row-value {
+    font-size: 36px !important;
+  }
+
+  .stats-row-unit {
     font-size: 18px !important;
   }
 
-  .adopt-stats-card-unit {
-    font-size: 16px !important;
+  .stats-row-label {
+    font-size: 18px !important;
   }
 
-  .adopt-total-offset {
-    background-color: #31F995 !important;
-    padding: 20px !important;
-    border-radius: 10px !important;
+  .stats-two-cols {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  .adopt-green-box {
+    text-align: center !important;
   }
 
   .adopt-cta-link {
-    font-size: 28px !important;
+    font-size: 32px !important;
+    justify-content: center !important;
   }
 
   /* Community columns - single column */
