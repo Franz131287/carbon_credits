@@ -2000,6 +2000,9 @@
   }
 
   .adopt-cta-column {
+    position: relative !important;
+    right: auto !important;
+    top: auto !important;
     width: 100% !important;
     background-color: #31F995 !important;
     padding: 20px !important;
