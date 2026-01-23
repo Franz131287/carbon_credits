@@ -1401,6 +1401,18 @@
     margin-right: 16px !important;
   }
 
+  /* === HEADER - Small Mobile Layout === */
+  header > div > .mx-\[117px\] {
+    margin-left: 16px !important;
+    margin-right: 16px !important;
+    padding-top: 12px !important;
+    padding-bottom: 12px !important;
+  }
+
+  header .flex.items-center img.h-8 {
+    height: 24px !important;
+  }
+
   /* === TYPOGRAPHY === */
   .text-\[70px\] {
     font-size: 28px !important;
