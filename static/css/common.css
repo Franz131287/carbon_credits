@@ -598,7 +598,7 @@ footer a:hover {
 
 /* === Platform Attributes Left Content === */
 .attributes-left-content {
-  width: 500px;
+  width: 300px;
   flex-shrink: 0;
 }
 
