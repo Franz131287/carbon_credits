@@ -1954,6 +1954,10 @@
   }
 
   /* Adopt Tree - About section grid */
+  .about-green-sidebar {
+    display: none !important;
+  }
+
   .about-section-grid {
     flex-direction: column !important;
     gap: 32px !important;
@@ -1985,12 +1989,16 @@
     gap: 24px !important;
   }
 
-  .adopt-green-box {
+  .adopt-cta-section {
+    background-color: #31F995 !important;
+    padding: 20px !important;
+    margin-left: 0 !important;
+    border-radius: 10px !important;
     text-align: center !important;
   }
 
   .adopt-cta-link {
-    font-size: 32px !important;
+    font-size: 28px !important;
     justify-content: center !important;
   }
 
