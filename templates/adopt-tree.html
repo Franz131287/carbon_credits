@@ -347,7 +347,8 @@
 
   .sdg-visual-wrapper {
     margin-top: auto;
-    height: 522px; /* Fixed height to prevent layout shift */
+    width: 522px;
+    height: 522px; /* Fixed size to prevent layout shift and hover loop */
     display: flex;
     align-items: flex-end;
     justify-content: flex-start;
@@ -365,7 +366,7 @@
     height: 522px;
   }
 
-  /* Hover effects for SDG columns - only on direct hover, not during animation */
+  /* Hover effects for SDG columns */
   .sdg-column:hover .sdg-number {
     color: var(--active-color, #41b2ac);
   }
