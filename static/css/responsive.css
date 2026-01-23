@@ -1953,56 +1953,56 @@
     width: 100% !important;
   }
 
-  /* About section - stats grid (portfolio style) */
-  .about-stats-grid {
+  /* Adopt Tree - Hero section */
+  .adopt-hero-gradient-wrapper {
+    margin-right: 0 !important;
+  }
+
+  .adopt-green-background {
+    display: none !important;
+  }
+
+  .adopt-stats-sidebar {
+    display: none !important;
+  }
+
+  /* Stats grid (portfolio style) */
+  .adopt-stats-grid {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
   }
 
-  .about-stats-sidebar {
-    display: none !important;
-  }
-
-  .about-stats-card {
+  .adopt-stats-card {
     flex-direction: column !important;
     align-items: flex-start !important;
     gap: 16px !important;
   }
 
-  .about-stats-card img {
+  .adopt-stats-card img {
     width: 100% !important;
     height: 150px !important;
   }
 
-  .about-stats-card-value {
+  .adopt-stats-card-value {
     font-size: 28px !important;
   }
 
-  .about-stats-card-label {
+  .adopt-stats-card-label {
     font-size: 18px !important;
   }
 
-  .about-stats-card-unit {
+  .adopt-stats-card-unit {
     font-size: 16px !important;
   }
 
-  .about-total-offset {
+  .adopt-total-offset {
     background-color: #31F995 !important;
     padding: 20px !important;
     border-radius: 10px !important;
   }
 
-  .about-total-offset-value {
+  .adopt-cta-link {
     font-size: 28px !important;
-  }
-
-  .about-total-offset-label {
-    font-size: 18px !important;
-  }
-
-  .adopt-cta-button {
-    width: 100% !important;
-    text-align: center !important;
   }
 
   /* Community columns - single column */
