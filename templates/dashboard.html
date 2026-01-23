@@ -42,6 +42,65 @@
     gap: 8px;
   }
 
+  /* Project Name header - full width distribution */
+  .projects-table th:nth-child(2) .th-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+  }
+
+  .th-content-center {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Search bar above table */
+  .table-search-container {
+    position: relative;
+    margin-bottom: 0;
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.3s ease, margin-bottom 0.3s ease;
+  }
+
+  .table-search-container.active {
+    max-height: 60px;
+    margin-bottom: 16px;
+  }
+
+  .table-search-input {
+    width: 100%;
+    padding: 14px 20px 14px 50px;
+    border: 1px solid rgba(40, 40, 42, 0.3);
+    border-radius: 30px;
+    font-size: 16px;
+    font-family: 'Geist', sans-serif;
+    background-color: white;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2328282A' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'%3E%3C/circle%3E%3Cline x1='21' y1='21' x2='16.65' y2='16.65'%3E%3C/line%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: 18px center;
+  }
+
+  .table-search-input:focus {
+    outline: none;
+    border-color: #4D9EFD;
+  }
+
+  .table-search-input::placeholder {
+    color: rgba(40, 40, 42, 0.5);
+  }
+
+  /* Search icon in header - clickable */
+  .search-toggle {
+    cursor: pointer;
+    transition: opacity 0.2s;
+  }
+
+  .search-toggle:hover {
+    opacity: 0.7;
+  }
+
   .projects-table th .filter-icon {
     width: 20px;
     height: 20px;
