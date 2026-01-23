@@ -241,10 +241,30 @@
       </colgroup>
       <thead>
         <tr>
-          <th>{{ t('dashboard.project_id') }}</th>
-          <th>{{ t('dashboard.project_name') }}</th>
-          <th>{{ t('dashboard.methodology') }}</th>
-          <th>{{ t('dashboard.status') }}</th>
+          <th>
+            <span class="th-content">
+              {{ t('dashboard.project_id') }}
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+            </span>
+          </th>
+          <th>
+            <span class="th-content">
+              {{ t('dashboard.project_name') }}
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+            </span>
+          </th>
+          <th>
+            <span class="th-content">
+              {{ t('dashboard.methodology') }}
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+            </span>
+          </th>
+          <th>
+            <span class="th-content">
+              {{ t('dashboard.status') }}
+              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+            </span>
+          </th>
         </tr>
       </thead>
       <tbody>
