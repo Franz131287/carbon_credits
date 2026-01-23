@@ -1022,27 +1022,10 @@
     margin-top: 0 !important;
   }
 
-  .table-filters {
-    display: none !important;
-  }
-
-  .projects-table thead,
-  .order-table thead {
-    display: table-header-group !important;
-  }
-
-  .projects-table thead tr,
-  .order-table thead tr {
-    background-color: #4D9EFD !important;
-  }
-
   .projects-table thead th,
   .order-table thead th {
-    color: white !important;
-    font-weight: 600 !important;
     padding: 16px 12px !important;
     font-size: 14px !important;
-    text-align: left !important;
   }
 
   .table-wrapper {
