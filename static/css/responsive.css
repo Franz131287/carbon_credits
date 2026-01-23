@@ -352,7 +352,7 @@
   }
 
   .stats-grid {
-    grid-template-columns: auto 300px !important;
+    grid-template-columns: auto 350px !important;
     gap: 24px 30px !important;
   }
 
