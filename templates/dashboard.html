@@ -20,8 +20,8 @@
     font-weight: 500;
     font-family: 'Jost', sans-serif;
     padding: 20px 24px;
-    text-align: left;
     font-size: 20px;
+    text-align: center;
   }
 
   .projects-table th:first-child {
@@ -32,32 +32,33 @@
     border-radius: 0 10px 0 0;
   }
 
+  .projects-table th:nth-child(2) {
+    text-align: left;
+  }
+
+  .projects-table th .th-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .projects-table th .filter-icon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .projects-table th .filter-icon:hover {
+    opacity: 1;
+  }
+
   .projects-table td {
     padding: 20px 24px;
-    padding-right: 34px;
     border-bottom: 1px solid rgba(40, 40, 42, 0.5);
     font-size: 20px;
     text-align: center;
-  }
-
-  .projects-table td:last-child {
-    padding-right: 24px;
-  }
-
-  .projects-table colgroup col:first-child {
-    width: 18%;
-  }
-
-  .projects-table colgroup col:nth-child(2) {
-    width: 46%;
-  }
-
-  .projects-table colgroup col:nth-child(3) {
-    width: 18%;
-  }
-
-  .projects-table colgroup col:last-child {
-    width: 18%;
   }
 
   .projects-table td:nth-child(2) {
