@@ -45,21 +45,27 @@
     75% { background: #4AC599; }
   }
 
-  /* About Section with Green Sidebar */
-  .about-wrapper {
+  /* Page wrapper for green sidebar */
+  .adopt-page-wrapper {
     position: relative;
   }
 
-  /* Green sidebar extending from hero banner down */
-  .about-green-sidebar {
+  /* Green sidebar - starts from hero and extends down */
+  .adopt-green-sidebar {
     position: absolute;
-    right: 0;
-    top: -400px;
+    right: 117px;
+    top: 0;
     width: 464px;
-    height: calc(100% + 400px);
     background-color: #31F995;
     border-radius: 10px 10px 0 0;
-    z-index: 0;
+    z-index: 1;
+    height: 100%;
+  }
+
+  /* Hero banner wrapper to position correctly with sidebar */
+  .hero-banner-wrapper {
+    position: relative;
+    margin-right: 80px;
   }
 
   /* About Section Layout - text left, stats right */
@@ -67,30 +73,42 @@
     display: flex;
     gap: 64px;
     position: relative;
-    z-index: 1;
+    z-index: 2;
   }
 
   .about-text-column {
-    flex: 0 0 649px;
+    flex: 0 0 500px;
   }
 
   .about-stats-column {
     flex: 1;
+    display: flex;
     position: relative;
+  }
+
+  /* Stats left side (arbori, CO2, oxygen) */
+  .stats-left {
+    flex: 1;
   }
 
   /* Stats rows */
   .stats-row {
-    margin-bottom: 32px;
-    padding-bottom: 32px;
+    margin-bottom: 24px;
+    padding-bottom: 24px;
     border-bottom: 1px solid #28282A;
+  }
+
+  .stats-row:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+    padding-bottom: 0;
   }
 
   .stats-row-label {
     font-size: 24px;
     font-weight: 500;
     color: #000;
-    margin-bottom: 16px;
+    margin-bottom: 8px;
   }
 
   .stats-row-value {
@@ -110,16 +128,17 @@
   /* Two columns for CO2 and Oxygen */
   .stats-two-cols {
     display: flex;
-    gap: 80px;
-    padding-bottom: 32px;
-    border-bottom: 1px solid #28282A;
-    margin-bottom: 0;
+    gap: 64px;
   }
 
   /* Adopt Now CTA - on green sidebar */
-  .adopt-cta-section {
-    padding: 32px 0 32px 32px;
-    margin-left: -32px;
+  .adopt-cta-column {
+    width: 464px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: flex-start;
+    padding-left: 48px;
+    padding-top: 0;
   }
 
   .adopt-cta-link {
