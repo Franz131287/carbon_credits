@@ -1722,8 +1722,10 @@
   }
 
   .core-values-container {
-    height: 250px !important;
-    transform: scale(0.4) !important;
+    height: 350px !important;
+    transform: scale(0.45) !important;
+    overflow: visible !important;
+    margin-bottom: -180px !important;
   }
 
   /* === GET IN TOUCH === */
