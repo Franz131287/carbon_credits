@@ -134,14 +134,17 @@
     gap: 64px;
   }
 
-  /* Adopt Now CTA - on green sidebar */
+  /* Adopt Now CTA - positioned on green sidebar */
   .adopt-cta-column {
+    position: absolute;
+    right: 0;
+    top: 0;
     width: 464px;
-    flex-shrink: 0;
     display: flex;
     align-items: flex-start;
-    padding-left: 48px;
-    padding-top: 0;
+    justify-content: center;
+    padding-top: 24px;
+    z-index: 3;
   }
 
   .adopt-cta-link {
