@@ -1256,12 +1256,16 @@
     font-size: 18px !important;
   }
 
-  /* === ABOUT US - Our Mission Section === */
-  #mission div[style*="width: 500px"] {
+  /* === ABOUT US - Text Containers with Fixed Width === */
+  #impact div[style*="width: 500px"],
+  #mission div[style*="width: 500px"],
+  div[style*="width: 500px"] {
     width: 100% !important;
   }
 
-  #mission .line-div-light {
+  #impact .line-div-light,
+  #mission .line-div-light,
+  .line-div-light[style*="width: 250px"] {
     width: 100% !important;
   }
 
