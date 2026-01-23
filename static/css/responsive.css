@@ -67,7 +67,7 @@
     gap: 30px !important;
   }
 
-  #attributes .flex.gap-16 > div[style*="width: 500px"] {
+  #attributes .attributes-left-content {
     width: 300px !important;
     flex-shrink: 0 !important;
   }
