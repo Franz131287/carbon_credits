@@ -254,15 +254,19 @@
     font-size: 20px !important;
   }
 
-  /* === METHODOLOGY PAGES (Forest & Agriculture) - Stats === */
-  .content-section .stats-sidebar {
-    width: 300px !important;
+  /* === PORTFOLIO - Green Sidebar === */
+  .green-background,
+  .stats-sidebar {
+    width: 350px !important;
     right: 60px !important;
   }
 
-  .content-section .stats-grid {
-    grid-template-columns: auto 300px !important;
-    gap: 24px 30px !important;
+  .stats-grid {
+    right: 60px !important;
+  }
+
+  .hero-gradient-wrapper {
+    margin-right: 60px !important;
   }
 
   /* === CHECKOUT === */
@@ -347,21 +351,20 @@
     margin-right: 60px !important;
   }
 
-  /* Methodology pages stats grid (not portfolio) */
-  .content-section .stats-grid {
+  .stats-grid {
     grid-template-columns: auto 300px !important;
-    gap: 24px 40px !important;
+    gap: 24px 30px !important;
   }
 
-  .stat-item-inline .stat-value {
+  .stat-value {
     font-size: 42px !important;
   }
 
-  .stat-item-inline .stat-label {
+  .stat-label {
     font-size: 14px !important;
   }
 
-  .stat-item-inline .stat-unit {
+  .stat-unit {
     font-size: 16px !important;
   }
 
@@ -589,7 +592,7 @@
 
   .stats-grid {
     grid-template-columns: 1fr 1fr 280px !important;
-    right: 20px !important;
+    right: 40px !important;
   }
 
   .hero-gradient-wrapper {
