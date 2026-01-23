@@ -876,6 +876,15 @@
     gap: 8px !important;
   }
 
+  /* === HEADER - Mobile Layout === */
+  header > div > .mx-\[117px\] {
+    margin-left: 20px !important;
+    margin-right: 20px !important;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+  }
+
   /* === SHOW MOBILE MENU === */
   .mobile-menu-btn {
     display: flex !important;
