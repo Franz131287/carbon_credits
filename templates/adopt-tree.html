@@ -439,78 +439,88 @@
   </div>
 </section>
 
-<!-- Hero Banner -->
-<section class="bg-cream pb-16">
-  <div class="mx-[57px]">
-    <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
-      <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
-      <div class="hero-blob"></div>
-    </div>
-  </div>
-</section>
+<!-- Hero Banner + About Section with Green Sidebar -->
+<div class="adopt-page-wrapper bg-cream">
+  <!-- Green sidebar spanning from hero to stats -->
+  <div class="adopt-green-sidebar"></div>
 
-<!-- About Section with Stats (planteaza.html design) -->
-<section class="bg-cream py-8">
-  <div class="mx-[117px] about-wrapper">
-    <!-- Green sidebar extending from hero -->
-    <div class="about-green-sidebar"></div>
-
-    <div class="line-div mb-16"></div>
-
-    <div class="about-section-grid">
-      <!-- Left: About Text -->
-      <div class="about-text-column">
-        <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
-        <p class="text-xl text-dark leading-relaxed text-justify mb-6">
-          {{ t('adopt_tree.about_p1') }}
-        </p>
-        <p class="text-xl text-dark leading-relaxed text-justify">
-          {{ t('adopt_tree.about_p2') }}
-        </p>
-      </div>
-
-      <!-- Right: Stats -->
-      <div class="about-stats-column">
-        <!-- Trees planted -->
-        <div class="stats-row">
-          <p class="stats-row-label">{{ t('adopt_tree.trees_planted_label') }}</p>
-          <div>
-            <span class="stats-row-value">21.560</span>
-            <span class="stats-row-unit">{{ t('adopt_tree.trees_unit') }}</span>
-          </div>
-        </div>
-
-        <!-- CO2 and Oxygen row -->
-        <div class="stats-two-cols">
-          <div>
-            <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
-            <div>
-              <span class="stats-row-value">~21</span>
-              <span class="stats-row-unit">kg</span>
-            </div>
-          </div>
-          <div>
-            <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
-            <div>
-              <span class="stats-row-value">~118</span>
-              <span class="stats-row-unit">kg</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Adopt Now CTA - on green sidebar -->
-        <div class="adopt-cta-section">
-          <a href="#adopt" class="adopt-cta-link">
-            {{ t('adopt_tree.adopt_now_cta') }}
-            <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-            </svg>
-          </a>
+  <!-- Hero Banner -->
+  <section class="pb-16">
+    <div class="mx-[117px]">
+      <div class="hero-banner-wrapper">
+        <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+          <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+          <div class="hero-blob"></div>
         </div>
       </div>
     </div>
-  </div>
-</section>
+  </section>
+
+  <!-- About Section with Stats -->
+  <section class="py-8">
+    <div class="mx-[117px]">
+      <div class="line-div mb-16"></div>
+
+      <div class="about-section-grid">
+        <!-- Left: About Text -->
+        <div class="about-text-column">
+          <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
+          <p class="text-xl text-dark leading-relaxed text-justify mb-6">
+            {{ t('adopt_tree.about_p1') }}
+          </p>
+          <p class="text-xl text-dark leading-relaxed text-justify">
+            {{ t('adopt_tree.about_p2') }}
+          </p>
+        </div>
+
+        <!-- Right: Stats + Adopt CTA -->
+        <div class="about-stats-column">
+          <!-- Stats (arbori, CO2, oxygen) -->
+          <div class="stats-left">
+            <!-- Trees planted -->
+            <div class="stats-row">
+              <p class="stats-row-label">{{ t('adopt_tree.trees_planted_label') }}</p>
+              <div>
+                <span class="stats-row-value">21.560</span>
+                <span class="stats-row-unit">{{ t('adopt_tree.trees_unit') }}</span>
+              </div>
+            </div>
+
+            <!-- CO2 and Oxygen row -->
+            <div class="stats-row">
+              <div class="stats-two-cols">
+                <div>
+                  <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
+                  <div>
+                    <span class="stats-row-value">~21</span>
+                    <span class="stats-row-unit">kg</span>
+                  </div>
+                </div>
+                <div>
+                  <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
+                  <div>
+                    <span class="stats-row-value">~118</span>
+                    <span class="stats-row-unit">kg</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Adopt Now CTA - on green sidebar -->
+          <div class="adopt-cta-column">
+            <a href="#adopt" class="adopt-cta-link">
+              {{ t('adopt_tree.adopt_now_cta') }}
+              <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
 
 <!-- Community Section -->
 <section class="bg-cream py-16">
