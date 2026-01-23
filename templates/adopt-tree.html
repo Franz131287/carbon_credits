@@ -484,7 +484,7 @@
         </p>
       </div>
 
-      <!-- Column 2: Stats (Trees + CO2) -->
+      <!-- Column 2: Stats (Trees + CO2 + Oxygen) -->
       <div class="about-stats-column">
         <!-- Trees planted -->
         <div class="stats-row">
@@ -495,28 +495,27 @@
           </div>
         </div>
 
-        <!-- CO2 absorbed -->
-        <div class="stats-row">
-          <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
+        <!-- CO2 and Oxygen row -->
+        <div class="stats-row stats-row-two-cols">
           <div>
-            <span class="stats-row-value">~21</span>
-            <span class="stats-row-unit">kg</span>
+            <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
+            <div>
+              <span class="stats-row-value">~21</span>
+              <span class="stats-row-unit">kg</span>
+            </div>
+          </div>
+          <div>
+            <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
+            <div>
+              <span class="stats-row-value">~118</span>
+              <span class="stats-row-unit">kg</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Column 3: Oxygen + Adopt CTA - on green sidebar -->
+      <!-- Column 3: Adopt CTA - on green sidebar -->
       <div class="adopt-cta-column">
-        <!-- Oxygen produced -->
-        <div class="oxygen-stat">
-          <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
-          <div>
-            <span class="stats-row-value">~118</span>
-            <span class="stats-row-unit">kg</span>
-          </div>
-        </div>
-
-        <!-- Adopt Now CTA -->
         <a href="#adopt" class="adopt-cta-link">
           {{ t('adopt_tree.adopt_now_cta') }}
           <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
