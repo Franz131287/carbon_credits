@@ -1212,6 +1212,59 @@
     width: 100% !important;
   }
 
+  /* === ABOUT US - Logo Ticker === */
+  .logo-ticker-wrapper {
+    position: relative !important;
+    right: 0 !important;
+    top: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    margin-top: 24px !important;
+  }
+
+  .logo-ticker-item img {
+    height: 40px !important;
+  }
+
+  .logo-ticker {
+    gap: 40px !important;
+  }
+
+  /* === ABOUT US - Recognized By Section === */
+  #partners > div > .flex.items-center {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
+  }
+
+  #partners > div > .flex.items-center h2 {
+    font-size: 28px !important;
+  }
+
+  /* === ABOUT US - FAQ Section === */
+  #faq .flex.gap-16 {
+    flex-direction: column !important;
+    gap: 32px !important;
+  }
+
+  #faq .w-1\/3,
+  #faq .w-2\/3 {
+    width: 100% !important;
+  }
+
+  .faq-header span {
+    font-size: 18px !important;
+  }
+
+  /* === ABOUT US - Our Mission Section === */
+  #mission div[style*="width: 500px"] {
+    width: 100% !important;
+  }
+
+  #mission .line-div-light {
+    width: 100% !important;
+  }
+
   /* === GET IN TOUCH === */
   .grid.grid-cols-3 {
     grid-template-columns: 1fr !important;
