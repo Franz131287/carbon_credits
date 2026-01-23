@@ -351,20 +351,21 @@
     margin-right: 60px !important;
   }
 
-  .stats-grid {
-    grid-template-columns: auto 300px !important;
-    gap: 24px 30px !important;
+  /* Stats grid - ONLY for methodology pages (forest & agriculture) */
+  .content-section .stats-grid {
+    grid-template-columns: auto 350px !important;
+    gap: 80px 60px !important;
   }
 
-  .stat-value {
+  .stat-item-inline .stat-value {
     font-size: 42px !important;
   }
 
-  .stat-label {
+  .stat-item-inline .stat-label {
     font-size: 14px !important;
   }
 
-  .stat-unit {
+  .stat-item-inline .stat-unit {
     font-size: 16px !important;
   }
 
