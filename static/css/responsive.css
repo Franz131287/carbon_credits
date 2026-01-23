@@ -254,14 +254,14 @@
     font-size: 20px !important;
   }
 
-  /* === METHODOLOGY PAGES (Forest & Agriculture) - Green Sidebar === */
+  /* === METHODOLOGY PAGES (Forest & Agriculture) - Stats === */
   .content-section .stats-sidebar {
-    width: 280px !important;
+    width: 300px !important;
     right: 60px !important;
   }
 
   .content-section .stats-grid {
-    grid-template-columns: auto 280px !important;
+    grid-template-columns: auto 300px !important;
     gap: 24px 30px !important;
   }
 
