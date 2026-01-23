@@ -137,8 +137,7 @@
   .category-cards-staggered {
     gap: 30px !important;
     justify-content: space-between !important;
-    padding-left: 60px !important;
-    padding-right: 60px !important;
+ 
   }
 
   .category-card-left,
