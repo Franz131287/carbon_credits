@@ -1931,109 +1931,155 @@
 
   /* === ADOPT TREE PAGE === */
 
-  /* Stats cards - match about-us style */
-  #about > div > div[style*="display: flex"][style*="gap: 20px"] {
-    flex-direction: column !important;
+  /* Hero banner */
+  .hero-banner-container {
+    height: 200px !important;
   }
 
-  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div {
-    flex: none !important;
+  .hero-blob {
+    width: 200px !important;
+    height: 200px !important;
+    filter: blur(50px) !important;
+  }
+
+  /* Hero section - stack columns */
+  section:has(.hero-banner-container) > div:first-child > .flex {
+    flex-direction: column !important;
+    gap: 24px !important;
+  }
+
+  section:has(.hero-banner-container) > div:first-child > .flex > div[style*="width: 698px"],
+  section:has(.hero-banner-container) > div:first-child > .flex > div[style*="width: 581px"] {
     width: 100% !important;
-    height: 220px !important;
   }
 
-  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div > div[style*="bottom: 80px"] {
-    bottom: 50px !important;
-  }
-
-  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div span[style*="font-size: 64px"] {
-    font-size: 40px !important;
-  }
-
-  /* Adopt Now CTA Card */
-  #about > div > div[style*="background-color: #31F995"] {
+  /* About section - stack layout */
+  section:has(.stat-item-value) > div > .flex.gap-16 {
     flex-direction: column !important;
-    gap: 16px !important;
+    gap: 32px !important;
+  }
+
+  section:has(.stat-item-value) > div > .flex.gap-16 > div[style*="width: 649px"] {
+    width: 100% !important;
+  }
+
+  .stat-item-value {
+    font-size: 36px !important;
+  }
+
+  .stat-item-unit {
+    font-size: 18px !important;
+  }
+
+  .stat-item-label {
+    font-size: 18px !important;
+  }
+
+  .adopt-now-box {
     text-align: center !important;
   }
 
-  #about > div > div[style*="background-color: #31F995"] a {
-    font-size: 24px !important;
-    justify-content: center !important;
-  }
-
-  /* Community cards - grid to single column */
-  .community-cards-container {
+  /* Community columns - single column */
+  .community-columns-container {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
   }
 
-  /* Steps columns - grid to single column */
-  .steps-columns-container {
+  /* Step cards - single column */
+  section:has(.step-card) .grid.grid-cols-3 {
     grid-template-columns: 1fr !important;
     gap: 24px !important;
+  }
+
+  .step-card-header {
+    height: 140px !important;
+  }
+
+  .step-card-icon {
+    width: 120px !important;
+  }
+
+  .step-card-icon img {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  .step-card-number {
+    font-size: 28px !important;
+  }
+
+  .step-card-title {
+    font-size: 18px !important;
+  }
+
+  .step-card-text {
+    font-size: 16px !important;
   }
 
   /* SDG Section */
-  #sdg > div > .flex.gap-16 {
+  section:has(.sdg-container) > div > .flex.gap-16 {
     flex-direction: column !important;
     gap: 32px !important;
   }
 
-  #sdg .w-1\/3 {
+  section:has(.sdg-container) > div > .flex.gap-16 > div[style*="width: 504px"] {
     width: 100% !important;
   }
 
-  #sdg .flex-1 {
+  .sdg-container {
+    flex-direction: column !important;
+  }
+
+  .sdg-sidebar {
+    display: none !important;
+  }
+
+  .sdg-tab-item {
+    flex-direction: column !important;
+    gap: 8px !important;
+    border-bottom: 1px solid rgba(141, 154, 193, 0.3) !important;
+    padding-bottom: 16px !important;
+    margin-bottom: 16px !important;
+  }
+
+  .sdg-tab-item .tab-number {
+    font-size: 18px !important;
+  }
+
+  .sdg-tab-item .tab-title {
+    font-size: 18px !important;
+  }
+
+  .sdg-tab-item .tab-description {
+    font-size: 16px !important;
+  }
+
+  .sdg-image-container img {
+    max-width: 100% !important;
+  }
+
+  .sdg-small-images {
+    flex-direction: column !important;
+    gap: 16px !important;
+  }
+
+  .sdg-small-images img {
     width: 100% !important;
-  }
-
-  /* SDG Tabs - stack vertically */
-  #sdg .flex-1 > .flex {
-    flex-direction: column !important;
-  }
-
-  .sdg-tab-btn {
-    border-radius: 0 !important;
-    border: 1px solid #28282A !important;
-    border-bottom: none !important;
-  }
-
-  .sdg-tab-btn:first-child {
-    border-radius: 10px 10px 0 0 !important;
-  }
-
-  .sdg-tab-btn:last-child {
-    border-radius: 0 0 10px 10px !important;
-    border-bottom: 1px solid #28282A !important;
-  }
-
-  .sdg-content-panel {
-    padding: 24px !important;
-  }
-
-  .sdg-content-panel .flex.gap-8 {
-    flex-direction: column !important;
-  }
-
-  .sdg-content-panel img {
-    width: 80px !important;
-    height: 80px !important;
+    height: auto !important;
   }
 
   /* FAQ Section */
-  #faq > div > .flex.gap-16 {
+  section:has(.faq-question-row) > div:last-child > .flex.gap-16 {
     flex-direction: column !important;
     gap: 32px !important;
   }
 
-  #faq .w-1\/3,
-  #faq .w-2\/3 {
+  section:has(.faq-question-row) > div:last-child > .flex.gap-16 > div[style*="width: 500px"] {
     width: 100% !important;
   }
 
-  #faq .w-2\/3 {
-    padding-top: 0 !important;
+  .faq-question-row span {
+    font-size: 18px !important;
   }
 
   /* === MAX WIDTHS === */
