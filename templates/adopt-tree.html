@@ -45,138 +45,71 @@
     75% { background: #4AC599; }
   }
 
-  /* Hero Section Layout (matching portfolio.html) */
-  .adopt-hero-section {
-    position: relative;
-    margin-bottom: 0;
-  }
-
-  .adopt-hero-content {
-    position: relative;
-    z-index: 10;
-  }
-
-  .adopt-hero-gradient-wrapper {
-    position: relative;
-    margin-right: 80px;
-  }
-
-  /* Green background starting from hero */
-  .adopt-green-background {
-    position: absolute;
-    right: 117px;
-    top: 0;
-    width: 350px;
-    height: calc(100% + 80px);
-    transform: translateY(-80px);
-    background-color: #31F995;
-    border-radius: 10px 10px 0 0;
-    z-index: 1;
-  }
-
-  /* Content Section Layout */
-  .adopt-content-section {
-    position: relative;
-    min-height: 200px;
-  }
-
-  /* Green sidebar extending from hero to stats */
-  .adopt-stats-sidebar {
-    position: absolute;
-    right: 117px;
-    top: -320px;
-    width: 350px;
-    background-color: #31F995;
-    height: 520px;
-    border-radius: 10px 10px 0 0;
-    z-index: 0;
-  }
-
-  /* Stats grid - 3 cards in a row */
-  .adopt-stats-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr 350px;
-    gap: 0;
-    padding: 40px 0;
-    position: relative;
-    align-items: start;
-  }
-
-  /* Stats cards */
-  .adopt-stats-card {
+  /* About Section Layout - text left, stats right */
+  .about-section-grid {
     display: flex;
-    align-items: center;
-    gap: 20px;
+    gap: 64px;
   }
 
-  .adopt-stats-card img {
-    width: 150px;
-    height: 150px;
-    border-radius: 8px;
-    object-fit: cover;
+  .about-text-column {
+    flex: 0 0 649px;
   }
 
-  .adopt-stats-card-info {
-    display: flex;
-    flex-direction: column;
+  .about-stats-column {
+    flex: 1;
+    position: relative;
   }
 
-  .adopt-stats-card-label {
+  /* Stats rows */
+  .stats-row {
+    margin-bottom: 24px;
+  }
+
+  .stats-row-label {
     font-size: 24px;
-    color: #28282A;
-  }
-
-  .adopt-stats-card-value {
-    font-size: 40px;
     font-weight: 500;
-    font-family: 'Jost', sans-serif;
+    color: #000;
+    margin-bottom: 8px;
+  }
+
+  .stats-row-value {
+    font-size: 50px;
+    font-weight: 500;
+    font-family: 'Geist', sans-serif;
     color: #28282A;
   }
 
-  .adopt-stats-card-unit {
-    font-size: 20px;
-    font-family: 'Jost', sans-serif;
+  .stats-row-unit {
+    font-size: 24px;
+    font-family: 'Geist', sans-serif;
     color: #28282A;
     margin-left: 8px;
   }
 
-  /* Total offset - on green sidebar */
-  .adopt-total-offset {
-    padding-left: 20px;
-    z-index: 1;
+  /* Two columns for CO2 and Oxygen */
+  .stats-two-cols {
     display: flex;
-    flex-direction: column;
-    justify-content: flex-start;
-    padding-top: 20px;
+    gap: 64px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #28282A;
+    margin-bottom: 24px;
   }
 
-  .adopt-total-offset-label {
-    font-size: 24px;
-    color: #28282A;
-    white-space: nowrap;
-  }
-
-  .adopt-total-offset-value {
-    font-size: 40px;
-    font-weight: 500;
-    font-family: 'Jost', sans-serif;
-    color: #28282A;
-  }
-
-  .adopt-total-offset-unit {
-    font-size: 20px;
-    font-family: 'Jost', sans-serif;
-    color: #28282A;
-    margin-left: 8px;
+  /* Green box for Adopt Now */
+  .adopt-green-box {
+    background-color: #31F995;
+    border-radius: 10px 10px 0 0;
+    padding: 32px;
+    margin-top: 24px;
   }
 
   .adopt-cta-link {
     display: inline-flex;
     align-items: center;
-    gap: 8px;
-    font-size: 40px;
+    gap: 12px;
+    font-size: 50px;
     font-weight: 500;
-    font-family: 'Jost', sans-serif;
+    font-family: 'Geist', sans-serif;
     color: #28282A;
     text-decoration: none;
     transition: color 0.3s ease;
