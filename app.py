@@ -581,7 +581,7 @@ TRANSLATIONS = {
         'adopt_tree.about_p2': 'Adopting a tree allows you to directly support Planting in Romania, choosing the project and the number of trees you want to adopt. Contribute to tree planting and care, forest protection, soil and biodiversity, and promote biodiversification. After adoption, you receive a personalized annual diploma certifying the number of trees adopted and the projects you support.',
         'adopt_tree.trees_planted_label': 'Trees planted through the program',
         'adopt_tree.trees_unit': 'trees',
-        'adopt_tree.adopt_now_label': '',
+        'adopt_tree.adopt_now_label': 'Make a difference today',
         'adopt_tree.adopt_now_cta': 'Adopt now',
         'adopt_tree.co2_label': 'CO₂ captured annually',
         'adopt_tree.oxygen_label': 'Oxygen produced annually',
