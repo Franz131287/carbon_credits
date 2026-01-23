@@ -764,23 +764,16 @@
 
 {% block extra_js %}
 <script>
-  // SDG Tab functionality
-  document.querySelectorAll('.sdg-tab-item').forEach(tab => {
-    tab.addEventListener('click', () => {
-      // Remove active from all
-      document.querySelectorAll('.sdg-tab-item').forEach(t => {
-        t.classList.remove('active');
-        t.classList.add('inactive');
+  // SDG Column functionality (like index attributes)
+  document.querySelectorAll('.sdg-column').forEach(column => {
+    column.addEventListener('click', () => {
+      // Remove active from all columns
+      document.querySelectorAll('.sdg-column').forEach(c => {
+        c.classList.remove('active');
       });
 
-      // Add active to clicked
-      tab.classList.remove('inactive');
-      tab.classList.add('active');
-
-      // Update sidebar position
-      const index = Array.from(document.querySelectorAll('.sdg-tab-item')).indexOf(tab);
-      const activeBar = document.getElementById('sdg-active-bar');
-      activeBar.style.top = (index * 100) + 'px';
+      // Add active to clicked column
+      column.classList.add('active');
     });
   });
 </script>
