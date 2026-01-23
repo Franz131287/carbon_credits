@@ -337,18 +337,21 @@
 
   .sdg-visual-wrapper {
     margin-top: auto;
+    height: 522px; /* Fixed height to prevent layout shift */
+    display: flex;
+    align-items: flex-end;
   }
 
   .sdg-icon-simple {
-    width: 150px;
-    height: 150px;
+    width: 236px;
+    height: 236px;
     object-fit: contain;
     transition: all 0.5s ease;
   }
 
   .sdg-column.active .sdg-icon-simple {
-    width: 200px;
-    height: 200px;
+    width: 522px;
+    height: 522px;
   }
 
   /* Hover effects for SDG columns */
@@ -370,8 +373,8 @@
   }
 
   .sdg-column:hover .sdg-icon-simple {
-    width: 200px;
-    height: 200px;
+    width: 522px;
+    height: 522px;
   }
 
   /* Reset active when hovering siblings */
@@ -393,8 +396,8 @@
   }
 
   .sdg-columns-container:has(.sdg-column:hover) .sdg-column.active:not(:hover) .sdg-icon-simple {
-    width: 150px;
-    height: 150px;
+    width: 236px;
+    height: 236px;
   }
 
   /* Set colors per column */
