@@ -1930,140 +1930,110 @@
   }
 
   /* === ADOPT TREE PAGE === */
-  .adopt-hero {
+
+  /* Stats cards - match about-us style */
+  #about > div > div[style*="display: flex"][style*="gap: 20px"] {
     flex-direction: column !important;
+  }
+
+  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div {
+    flex: none !important;
+    width: 100% !important;
+    height: 220px !important;
+  }
+
+  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div > div[style*="bottom: 80px"] {
+    bottom: 50px !important;
+  }
+
+  #about > div > div[style*="display: flex"][style*="gap: 20px"] > div span[style*="font-size: 64px"] {
+    font-size: 40px !important;
+  }
+
+  /* Adopt Now CTA Card */
+  #about > div > div[style*="background-color: #31F995"] {
+    flex-direction: column !important;
+    gap: 16px !important;
+    text-align: center !important;
+  }
+
+  #about > div > div[style*="background-color: #31F995"] a {
+    font-size: 24px !important;
+    justify-content: center !important;
+  }
+
+  /* Community cards - grid to single column */
+  .community-cards-container {
+    grid-template-columns: 1fr !important;
     gap: 24px !important;
-    padding-top: 32px !important;
-    padding-bottom: 32px !important;
   }
 
-  .adopt-hero-left,
-  .adopt-hero-right {
-    max-width: 100% !important;
+  /* Steps columns - grid to single column */
+  .steps-columns-container {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
   }
 
-  .adopt-hero-title {
-    font-size: 28px !important;
-  }
-
-  .adopt-hero-right p {
-    font-size: 16px !important;
-  }
-
-  .adopt-cta-btn {
-    padding: 12px 20px !important;
-    font-size: 12px !important;
-  }
-
-  .adopt-hero-image {
-    height: 200px !important;
-  }
-
-  .about-project-section {
+  /* SDG Section */
+  #sdg > div > .flex.gap-16 {
     flex-direction: column !important;
     gap: 32px !important;
-    padding: 32px 0 !important;
   }
 
-  .about-project-left,
-  .about-project-right {
-    max-width: 100% !important;
-  }
-
-  .stat-card-large .stat-value {
-    font-size: 36px !important;
-  }
-
-  .adopt-now-card a {
-    font-size: 24px !important;
-  }
-
-  .small-stats-row {
-    flex-direction: column !important;
-    gap: 24px !important;
-  }
-
-  .community-section {
-    padding: 32px 0 !important;
-  }
-
-  .community-cards {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-
-  .steps-section {
-    padding: 32px 0 !important;
-  }
-
-  .steps-cards {
-    grid-template-columns: 1fr !important;
-    gap: 24px !important;
-  }
-
-  .step-icon-container {
-    height: 150px !important;
-  }
-
-  .adopt-sdg-section {
-    flex-direction: column !important;
-    margin-top: 32px !important;
-  }
-
-  .adopt-sdg-left,
-  .adopt-sdg-right {
-    flex: none !important;
+  #sdg .w-1\/3 {
     width: 100% !important;
   }
 
-  .adopt-sdg-left {
-    padding: 0 !important;
-    padding-bottom: 32px !important;
+  #sdg .flex-1 {
+    width: 100% !important;
   }
 
-  .sdg-tabs {
+  /* SDG Tabs - stack vertically */
+  #sdg .flex-1 > .flex {
     flex-direction: column !important;
   }
 
-  .sdg-tab {
+  .sdg-tab-btn {
     border-radius: 0 !important;
     border: 1px solid #28282A !important;
     border-bottom: none !important;
   }
 
-  .sdg-tab:first-child {
+  .sdg-tab-btn:first-child {
     border-radius: 10px 10px 0 0 !important;
   }
 
-  .sdg-tab:last-child {
-    border-radius: 0 !important;
+  .sdg-tab-btn:last-child {
+    border-radius: 0 0 10px 10px !important;
     border-bottom: 1px solid #28282A !important;
   }
 
-  .sdg-tab-content {
+  .sdg-content-panel {
     padding: 24px !important;
   }
 
-  .sdg-icon-box {
+  .sdg-content-panel .flex.gap-8 {
+    flex-direction: column !important;
+  }
+
+  .sdg-content-panel img {
     width: 80px !important;
     height: 80px !important;
   }
 
-  .adopt-faq-section {
-    padding: 32px 0 !important;
-  }
-
-  .adopt-faq-section .flex {
+  /* FAQ Section */
+  #faq > div > .flex.gap-16 {
     flex-direction: column !important;
     gap: 32px !important;
   }
 
-  .adopt-faq-left {
-    max-width: 100% !important;
+  #faq .w-1\/3,
+  #faq .w-2\/3 {
+    width: 100% !important;
   }
 
-  .adopt-faq-header span {
-    font-size: 16px !important;
+  #faq .w-2\/3 {
+    padding-top: 0 !important;
   }
 
   /* === MAX WIDTHS === */
