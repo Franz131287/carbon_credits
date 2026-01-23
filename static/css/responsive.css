@@ -257,16 +257,51 @@
   /* === PORTFOLIO - Green Sidebar === */
   .green-background,
   .stats-sidebar {
-    width: 350px !important;
+    width: 280px !important;
     right: 60px !important;
   }
 
   .stats-grid {
-    right: 60px !important;
+    grid-template-columns: 1fr 1fr 280px !important;
+    gap: 20px !important;
   }
 
   .hero-gradient-wrapper {
     margin-right: 60px !important;
+  }
+
+  .hero-gradient {
+    height: 320px !important;
+  }
+
+  /* Portfolio stats cards */
+  .stats-card img {
+    width: 120px !important;
+    height: 120px !important;
+  }
+
+  .stats-card-label {
+    font-size: 18px !important;
+  }
+
+  .stats-card-value {
+    font-size: 32px !important;
+  }
+
+  .stats-card-unit {
+    font-size: 16px !important;
+  }
+
+  .total-offset-label {
+    font-size: 18px !important;
+  }
+
+  .total-offset-value {
+    font-size: 32px !important;
+  }
+
+  .total-offset-unit {
+    font-size: 16px !important;
   }
 
   /* === CHECKOUT === */
