@@ -901,13 +901,45 @@
       <!-- Order Table -->
       <div class="table-wrapper">
       <table class="order-table">
+        <colgroup>
+          <col style="width: 18%;">
+          <col style="width: 28%;">
+          <col style="width: 18%;">
+          <col style="width: 18%;">
+          <col style="width: 18%;">
+        </colgroup>
         <thead>
           <tr>
-            <th>{{ t('portfolio.transaction_id') }}</th>
-            <th>{{ t('portfolio.carbon_credits_num') }}</th>
-            <th>{{ t('portfolio.order_total') }}</th>
-            <th>{{ t('dashboard.methodology') }}</th>
-            <th>{{ t('dashboard.status') }}</th>
+            <th>
+              <span class="th-content">
+                {{ t('portfolio.transaction_id') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+              </span>
+            </th>
+            <th>
+              <span class="th-content">
+                {{ t('portfolio.carbon_credits_num') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+              </span>
+            </th>
+            <th>
+              <span class="th-content">
+                {{ t('portfolio.order_total') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+              </span>
+            </th>
+            <th>
+              <span class="th-content">
+                {{ t('dashboard.methodology') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+              </span>
+            </th>
+            <th>
+              <span class="th-content">
+                {{ t('dashboard.status') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
+              </span>
+            </th>
           </tr>
         </thead>
         <tbody>
