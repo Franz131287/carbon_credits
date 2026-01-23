@@ -135,16 +135,17 @@
     gap: 64px;
   }
 
-  /* Adopt Now CTA - positioned on green sidebar */
+  /* Adopt Now CTA - positioned on green sidebar, aligned with stats */
   .adopt-cta-column {
     position: absolute;
-    right: 0;
-    top: 0;
+    right: 117px;
+    /* Position: hero banner (320px) + pb-16 (64px) + py-8 (32px) + line-div margin (64px) */
+    top: calc(320px + 64px + 32px + 64px);
     width: 464px;
     display: flex;
     align-items: flex-start;
     justify-content: center;
-    padding-top: 24px;
+    padding-top: 0;
     z-index: 3;
   }
 
