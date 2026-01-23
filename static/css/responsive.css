@@ -1990,21 +1990,17 @@
   }
 
   .about-section-grid {
+    display: flex !important;
     flex-direction: column !important;
     gap: 32px !important;
   }
 
   .about-text-column {
-    flex: none !important;
     width: 100% !important;
+    padding-right: 0 !important;
   }
 
   .about-stats-column {
-    width: 100% !important;
-    flex-direction: column !important;
-  }
-
-  .stats-left {
     width: 100% !important;
   }
 
