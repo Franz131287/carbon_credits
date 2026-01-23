@@ -1007,6 +1007,12 @@ def about_us():
     return render_template('about-us.html')
 
 
+@app.route('/adopt-tree')
+def adopt_tree():
+    """Pagină Adoptă un arbore - Plantează în România"""
+    return render_template('adopt-tree.html')
+
+
 @app.route('/get-in-touch', methods=['GET', 'POST'])
 def get_in_touch():
     """Pagină contact"""
