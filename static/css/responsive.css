@@ -1225,9 +1225,24 @@
   }
 
   .core-values-container {
-    height: 300px !important;
-    transform: scale(0.5) !important;
+    height: 400px !important;
+    transform: scale(0.55) !important;
     transform-origin: top center !important;
+    overflow: visible !important;
+    margin-bottom: -150px !important;
+  }
+
+  .values-circle-outer,
+  .values-circle-middle,
+  .values-circle-inner,
+  .orbit-outer,
+  .orbit-middle,
+  .orbit-inner {
+    opacity: 1 !important;
+  }
+
+  .values-fade {
+    display: none !important;
   }
 
   #faq .w-\[474px\] {
