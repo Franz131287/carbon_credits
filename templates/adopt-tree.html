@@ -440,9 +440,9 @@
 {% endblock %}
 
 {% block content %}
-<!-- Hero Section -->
-<section class="bg-cream pt-20 pb-16">
-  <div class="mx-[117px] mb-16">
+<!-- Hero Text Section -->
+<section class="bg-cream pt-20 pb-8">
+  <div class="mx-[117px]">
     <div class="flex justify-between items-start">
       <!-- Left: Headline -->
       <div style="width: 698px;">
@@ -466,25 +466,77 @@
       </div>
     </div>
   </div>
-
-  <!-- Hero Banner -->
-  <div class="mx-[57px]">
-    <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
-      <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
-      <div class="hero-blob"></div>
-    </div>
-  </div>
 </section>
 
-<!-- About Section with Stats (matching portfolio.html design) -->
-<section class="bg-cream py-8">
+<!-- Hero Section with Banner and Green Background (matching portfolio.html) -->
+<div class="adopt-hero-section">
+  <!-- Green background behind hero banner -->
+  <div class="adopt-green-background"></div>
+
+  <div class="adopt-hero-content mx-[117px]">
+    <div class="adopt-hero-gradient-wrapper">
+      <!-- Hero Banner -->
+      <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+        <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+        <div class="hero-blob"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Stats Section (matching portfolio.html design) -->
+<div class="adopt-content-section bg-cream">
+  <!-- Green sidebar extending from hero -->
+  <div class="adopt-stats-sidebar"></div>
+
+  <div class="mx-[117px] adopt-stats-grid">
+    <!-- Trees Planted Card -->
+    <div class="adopt-stats-card">
+      <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('adopt_tree.trees_planted_label') }}">
+      <div class="adopt-stats-card-info">
+        <span class="adopt-stats-card-label">{{ t('adopt_tree.trees_planted_label') }}</span>
+        <div>
+          <span class="adopt-stats-card-value">21.560</span>
+          <span class="adopt-stats-card-unit">{{ t('adopt_tree.trees_unit') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- CO2 & Oxygen Card -->
+    <div class="adopt-stats-card">
+      <img src="{{ url_for('static', filename='assets/about_us/photosynthesis (2) 6.svg') }}" alt="CO2" style="background-color: #e8f5e9; padding: 20px;">
+      <div class="adopt-stats-card-info">
+        <span class="adopt-stats-card-label">{{ t('adopt_tree.co2_label') }}</span>
+        <div>
+          <span class="adopt-stats-card-value">~21</span>
+          <span class="adopt-stats-card-unit">kg / {{ t('adopt_tree.per_tree') }}</span>
+        </div>
+        <span class="adopt-stats-card-label" style="margin-top: 12px;">{{ t('adopt_tree.oxygen_label') }}</span>
+        <div>
+          <span class="adopt-stats-card-value">~118</span>
+          <span class="adopt-stats-card-unit">kg / {{ t('adopt_tree.per_tree') }}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Adopt Now - on green sidebar -->
+    <div class="adopt-total-offset">
+      <a href="#adopt" class="adopt-cta-link">
+        {{ t('adopt_tree.adopt_now_cta') }}
+        <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- About Section -->
+<section class="bg-cream py-16">
   <div class="mx-[117px]">
     <div class="line-div mb-16"></div>
-  </div>
 
-  <div class="mx-[117px]">
-    <!-- About Text -->
-    <div class="mb-8" style="max-width: 800px;">
+    <div style="max-width: 800px;">
       <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
       <p class="text-xl text-dark leading-relaxed text-justify mb-6">
         {{ t('adopt_tree.about_p1') }}
@@ -492,54 +544,6 @@
       <p class="text-xl text-dark leading-relaxed text-justify">
         {{ t('adopt_tree.about_p2') }}
       </p>
-    </div>
-
-    <!-- Stats Section (portfolio style) -->
-    <div class="about-stats-section">
-      <!-- Green sidebar -->
-      <div class="about-stats-sidebar"></div>
-
-      <div class="about-stats-grid">
-        <!-- Trees Planted Card -->
-        <div class="about-stats-card">
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="{{ t('adopt_tree.trees_planted_label') }}">
-          <div class="about-stats-card-info">
-            <span class="about-stats-card-label">{{ t('adopt_tree.trees_planted_label') }}</span>
-            <div>
-              <span class="about-stats-card-value">21.560</span>
-              <span class="about-stats-card-unit">{{ t('adopt_tree.trees_unit') }}</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- CO2 & Oxygen Card -->
-        <div class="about-stats-card">
-          <img src="{{ url_for('static', filename='assets/about_us/photosynthesis (2) 6.svg') }}" alt="CO2" style="background-color: #e8f5e9; padding: 20px;">
-          <div class="about-stats-card-info">
-            <span class="about-stats-card-label">{{ t('adopt_tree.co2_label') }} / {{ t('adopt_tree.oxygen_label') }}</span>
-            <div>
-              <span class="about-stats-card-value">~21</span>
-              <span class="about-stats-card-unit">kg CO₂</span>
-              <span class="about-stats-card-value" style="margin-left: 16px;">~118</span>
-              <span class="about-stats-card-unit">kg O₂</span>
-            </div>
-          </div>
-        </div>
-
-        <!-- Adopt Now - on green sidebar -->
-        <div class="about-total-offset">
-          <p class="about-total-offset-label">{{ t('adopt_tree.adopt_now_label') }}</p>
-          <div>
-            <span class="about-total-offset-value">{{ t('adopt_tree.adopt_now_cta') }}</span>
-          </div>
-          <a href="#adopt" class="adopt-cta-button">
-            {{ t('adopt_tree.cta_adopt') }}
-            <span>
-              <img src="{{ url_for('static', filename='assets/Group 2292.svg') }}" alt="Arrow">
-            </span>
-          </a>
-        </div>
-      </div>
     </div>
   </div>
 </section>
