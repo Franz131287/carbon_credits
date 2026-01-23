@@ -419,11 +419,11 @@
   /* === ADOPT TREE PAGE === */
   .adopt-green-sidebar {
     width: 350px !important;
-    right: 60px !important;
+    height: 550px !important;
   }
 
   .hero-banner-wrapper {
-    margin-right: calc(350px + 32px) !important;
+    width: calc(100% - 350px - 32px) !important;
   }
 
   .adopt-cta-column {
