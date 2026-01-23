@@ -1953,29 +1953,55 @@
     width: 100% !important;
   }
 
-  /* About section - stack layout */
-  section:has(.stat-item-value) > div > .flex.gap-16 {
+  /* About section - stats grid (portfolio style) */
+  .about-stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 24px !important;
+  }
+
+  .about-stats-sidebar {
+    display: none !important;
+  }
+
+  .about-stats-card {
     flex-direction: column !important;
-    gap: 32px !important;
+    align-items: flex-start !important;
+    gap: 16px !important;
   }
 
-  section:has(.stat-item-value) > div > .flex.gap-16 > div[style*="width: 649px"] {
+  .about-stats-card img {
     width: 100% !important;
+    height: 150px !important;
   }
 
-  .stat-item-value {
-    font-size: 36px !important;
+  .about-stats-card-value {
+    font-size: 28px !important;
   }
 
-  .stat-item-unit {
+  .about-stats-card-label {
     font-size: 18px !important;
   }
 
-  .stat-item-label {
+  .about-stats-card-unit {
+    font-size: 16px !important;
+  }
+
+  .about-total-offset {
+    background-color: #31F995 !important;
+    padding: 20px !important;
+    border-radius: 10px !important;
+  }
+
+  .about-total-offset-value {
+    font-size: 28px !important;
+  }
+
+  .about-total-offset-label {
     font-size: 18px !important;
   }
 
-  .adopt-now-box {
+  .adopt-cta-button {
+    width: 100% !important;
     text-align: center !important;
   }
 
