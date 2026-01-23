@@ -461,9 +461,9 @@
     <!-- Spacer between divider and about section -->
     <div class="h-12"></div>
 
-    <!-- About Section with Stats -->
+    <!-- About Section with Stats - 3 column grid like portfolio -->
     <div class="about-section-grid pb-16">
-      <!-- Left: About Text -->
+      <!-- Column 1: About Text -->
       <div class="about-text-column">
         <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
         <p class="text-xl text-dark leading-relaxed text-justify mb-6">
@@ -474,38 +474,46 @@
         </p>
       </div>
 
-      <!-- Right: Stats -->
+      <!-- Column 2: Stats -->
       <div class="about-stats-column">
-        <div class="stats-left">
-          <!-- Trees planted -->
-          <div class="stats-row">
-            <p class="stats-row-label">{{ t('adopt_tree.trees_planted_label') }}</p>
-            <div>
-              <span class="stats-row-value">21.560</span>
-              <span class="stats-row-unit">{{ t('adopt_tree.trees_unit') }}</span>
-            </div>
+        <!-- Trees planted -->
+        <div class="stats-row">
+          <p class="stats-row-label">{{ t('adopt_tree.trees_planted_label') }}</p>
+          <div>
+            <span class="stats-row-value">21.560</span>
+            <span class="stats-row-unit">{{ t('adopt_tree.trees_unit') }}</span>
           </div>
+        </div>
 
-          <!-- CO2 and Oxygen row -->
-          <div class="stats-row">
-            <div class="stats-two-cols">
+        <!-- CO2 and Oxygen row -->
+        <div class="stats-row">
+          <div class="stats-two-cols">
+            <div>
+              <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
               <div>
-                <p class="stats-row-label">{{ t('adopt_tree.co2_label') }}</p>
-                <div>
-                  <span class="stats-row-value">~21</span>
-                  <span class="stats-row-unit">kg</span>
-                </div>
+                <span class="stats-row-value">~21</span>
+                <span class="stats-row-unit">kg</span>
               </div>
+            </div>
+            <div>
+              <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
               <div>
-                <p class="stats-row-label">{{ t('adopt_tree.oxygen_label') }}</p>
-                <div>
-                  <span class="stats-row-value">~118</span>
-                  <span class="stats-row-unit">kg</span>
-                </div>
+                <span class="stats-row-value">~118</span>
+                <span class="stats-row-unit">kg</span>
               </div>
             </div>
           </div>
         </div>
+      </div>
+
+      <!-- Column 3: Adopt Now CTA - on green sidebar -->
+      <div class="adopt-cta-column">
+        <a href="#adopt" class="adopt-cta-link">
+          {{ t('adopt_tree.adopt_now_cta') }}
+          <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
       </div>
     </div>
   </div>
