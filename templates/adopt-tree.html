@@ -451,6 +451,16 @@
   <!-- Green sidebar spanning from hero to stats -->
   <div class="adopt-green-sidebar"></div>
 
+  <!-- Adopt Now CTA - positioned on green sidebar -->
+  <div class="adopt-cta-column">
+    <a href="#adopt" class="adopt-cta-link">
+      {{ t('adopt_tree.adopt_now_cta') }}
+      <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </a>
+  </div>
+
   <!-- Hero Banner -->
   <section class="pb-16">
     <div class="mx-[117px]">
@@ -466,7 +476,7 @@
   <!-- About Section with Stats -->
   <section class="py-8">
     <div class="mx-[117px]">
-      <div class="line-div mb-16"></div>
+      <div class="line-div mb-16" style="margin-right: calc(464px + 48px);"></div>
 
       <div class="about-section-grid">
         <!-- Left: About Text -->
@@ -480,9 +490,8 @@
           </p>
         </div>
 
-        <!-- Right: Stats + Adopt CTA -->
+        <!-- Right: Stats -->
         <div class="about-stats-column">
-          <!-- Stats (arbori, CO2, oxygen) -->
           <div class="stats-left">
             <!-- Trees planted -->
             <div class="stats-row">
@@ -512,16 +521,6 @@
                 </div>
               </div>
             </div>
-          </div>
-
-          <!-- Adopt Now CTA - on green sidebar -->
-          <div class="adopt-cta-column">
-            <a href="#adopt" class="adopt-cta-link">
-              {{ t('adopt_tree.adopt_now_cta') }}
-              <svg width="24" height="24" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M1 13L13 1M13 1H3M13 1V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-            </a>
           </div>
         </div>
       </div>
