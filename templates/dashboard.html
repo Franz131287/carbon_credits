@@ -370,29 +370,103 @@
       </colgroup>
       <thead>
         <tr>
+          <!-- Project ID Column -->
           <th>
-            <span class="th-content">
-              {{ t('dashboard.project_id') }}
-              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-            </span>
+            <div class="th-wrapper">
+              <span class="th-content" data-filter="project-id">
+                {{ t('dashboard.project_id') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon filter-toggle">
+              </span>
+              <div class="filter-dropdown" id="filter-project-id">
+                <label class="filter-option">
+                  <input type="radio" name="sort-id" value="latest" class="filter-radio" checked>
+                  <span>Latest</span>
+                </label>
+                <label class="filter-option">
+                  <input type="radio" name="sort-id" value="earliest" class="filter-radio">
+                  <span>Earliest</span>
+                </label>
+              </div>
+            </div>
           </th>
+          <!-- Project Name Column -->
           <th>
-            <span class="th-content">
-              {{ t('dashboard.project_name') }}
-              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-            </span>
+            <div class="th-wrapper">
+              <span class="th-content" data-filter="project-name">
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/search-icon-white.svg') }}" alt="Search" class="filter-icon" style="width: 18px; height: 18px;">
+                {{ t('dashboard.project_name') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon filter-toggle">
+              </span>
+              <div class="filter-dropdown" id="filter-project-name" style="min-width: 220px;">
+                <input type="text" class="filter-search" placeholder="Search...">
+                <label class="filter-option">
+                  <input type="radio" name="sort-name" value="latest" class="filter-radio" checked>
+                  <span>Latest</span>
+                </label>
+                <label class="filter-option">
+                  <input type="radio" name="sort-name" value="earliest" class="filter-radio">
+                  <span>Earliest</span>
+                </label>
+                <label class="filter-option">
+                  <input type="radio" name="sort-name" value="az" class="filter-radio">
+                  <span>Alphabetical A-Z</span>
+                </label>
+                <label class="filter-option">
+                  <input type="radio" name="sort-name" value="za" class="filter-radio">
+                  <span>Alphabetical Z-A</span>
+                </label>
+              </div>
+            </div>
           </th>
+          <!-- Methodology Column -->
           <th>
-            <span class="th-content">
-              {{ t('dashboard.methodology') }}
-              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-            </span>
+            <div class="th-wrapper">
+              <span class="th-content" data-filter="methodology">
+                {{ t('dashboard.methodology') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon filter-toggle">
+              </span>
+              <div class="filter-dropdown" id="filter-methodology">
+                <label class="filter-option">
+                  <input type="checkbox" value="forest" class="filter-checkbox" checked>
+                  <span>Forest Revitalization</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="agriculture" class="filter-checkbox" checked>
+                  <span>Regenerative Agriculture</span>
+                </label>
+              </div>
+            </div>
           </th>
+          <!-- Status Column -->
           <th>
-            <span class="th-content">
-              {{ t('dashboard.status') }}
-              <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-            </span>
+            <div class="th-wrapper">
+              <span class="th-content" data-filter="status">
+                {{ t('dashboard.status') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon filter-toggle">
+              </span>
+              <div class="filter-dropdown" id="filter-status">
+                <label class="filter-option">
+                  <input type="checkbox" value="credited" class="filter-checkbox" checked>
+                  <span>Credited</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="validated" class="filter-checkbox" checked>
+                  <span>Validated</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="retired" class="filter-checkbox" checked>
+                  <span>Retired</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="pending" class="filter-checkbox" checked>
+                  <span>In pending</span>
+                </label>
+                <label class="filter-option">
+                  <input type="checkbox" value="cancelled" class="filter-checkbox" checked>
+                  <span>Cancelled</span>
+                </label>
+              </div>
+            </div>
           </th>
         </tr>
       </thead>
