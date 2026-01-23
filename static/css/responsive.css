@@ -589,7 +589,7 @@
 
   .stats-grid {
     grid-template-columns: 1fr 1fr 280px !important;
-    right: 40px !important;
+    right: 20px !important;
   }
 
   .hero-gradient-wrapper {
