@@ -1032,7 +1032,7 @@ TRANSLATIONS = {
         'adopt_tree.about_p2': 'Adopția unui arbore îți permite să susții direct Împădurirea în România, alegând proiectul și numărul de arbori pe care vrei să îi adopți. Contribuie la plantarea și îngrijirea arborilor, protejarea solului și a biodiversității, și promovează biodiversificarea. După adopție, primești o diplomă anuală personalizată care atestă numărul de arbori adoptați și proiectele pe care le susții.',
         'adopt_tree.trees_planted_label': 'Arbori plantați prin program',
         'adopt_tree.trees_unit': 'arbori',
-        'adopt_tree.adopt_now_label': '',
+        'adopt_tree.adopt_now_label': 'Fă o diferență astăzi',
         'adopt_tree.adopt_now_cta': 'Adoptă acum',
         'adopt_tree.co2_label': 'CO₂ capturat anual',
         'adopt_tree.oxygen_label': 'Oxigen produs anual',
