@@ -48,6 +48,7 @@
   /* Page wrapper for green sidebar */
   .adopt-page-wrapper {
     position: relative;
+    min-height: 100%;
   }
 
   /* Green sidebar - starts from hero and extends down */
@@ -59,13 +60,15 @@
     background-color: #31F995;
     border-radius: 10px 10px 0 0;
     z-index: 1;
-    height: 100%;
+    /* Calculate height to reach bottom of about section */
+    bottom: 0;
   }
 
-  /* Hero banner wrapper to position correctly with sidebar */
+  /* Hero banner wrapper - leaves space for green sidebar */
   .hero-banner-wrapper {
     position: relative;
-    margin-right: 80px;
+    margin-right: calc(464px + 48px); /* sidebar width + gap */
+    z-index: 2;
   }
 
   /* About Section Layout - text left, stats right */
