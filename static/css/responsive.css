@@ -1847,21 +1847,61 @@
   }
 
   /* === METHODOLOGY & PROJECT PAGES === */
+  .hero-image {
+    height: 180px !important;
+  }
+
+  .stats-grid {
+    grid-template-columns: 1fr !important;
+    gap: 12px !important;
+  }
+
+  .stat-item-inline,
+  .stat-on-green {
+    padding: 12px !important;
+  }
+
   .stat-value {
-    font-size: 28px !important;
+    font-size: 24px !important;
+  }
+
+  .stat-label {
+    font-size: 12px !important;
+  }
+
+  .stat-unit {
+    font-size: 12px !important;
   }
 
   .sdg-icons-row {
-    gap: 16px !important;
+    gap: 12px !important;
   }
 
   .sdg-icon-large {
+    width: 55px !important;
+    height: 55px !important;
+  }
+
+  .sdg-header .sdg-icon-large {
     width: 60px !important;
     height: 60px !important;
   }
 
+  .sdg-title {
+    font-size: 16px !important;
+  }
+
+  .sdg-description {
+    font-size: 14px !important;
+  }
+
+  .tag-pill {
+    font-size: 12px !important;
+    padding: 4px 10px !important;
+  }
+
   h1[style*="font-size: 40px"] {
-    font-size: 28px !important;
+    font-size: 24px !important;
   }
 
   /* === LOGIN === */
