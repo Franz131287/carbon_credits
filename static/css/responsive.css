@@ -353,7 +353,7 @@
 
   .stats-grid {
     grid-template-columns: auto 350px !important;
-    gap: 24px 30px !important;
+    gap: 120px 30px !important;
   }
 
   .stat-value {
