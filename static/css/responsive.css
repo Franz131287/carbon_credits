@@ -939,9 +939,18 @@
   }
 
   /* === FLEX DIRECTION CHANGES === */
-  .flex.justify-between {
+  /* Exclude header from column direction */
+  main .flex.justify-between,
+  section .flex.justify-between,
+  .content-section .flex.justify-between {
     flex-direction: column !important;
     gap: 24px !important;
+  }
+
+  /* Keep header row direction */
+  header .flex.justify-between {
+    flex-direction: row !important;
+    flex-wrap: nowrap !important;
   }
 
   /* === MAX WIDTHS === */
