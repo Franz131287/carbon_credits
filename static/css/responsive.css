@@ -1975,6 +1975,7 @@
   .about-stats-column {
     width: 100% !important;
     flex-direction: column !important;
+    margin-right: 0 !important;
   }
 
   .stats-left {
