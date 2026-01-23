@@ -423,20 +423,24 @@
   }
 
   .hero-banner-wrapper {
-    width: calc(100% - 350px - 32px) !important;
+    width: calc(100% - 350px - 16px) !important;
   }
 
-  .adopt-cta-column {
-    width: 350px !important;
-    top: calc(40px + 280px + 48px + 40px) !important;
+  .about-section-grid {
+    grid-template-columns: 400px 1fr 350px !important;
+    gap: 32px !important;
   }
 
   .adopt-cta-link {
-    font-size: 36px !important;
+    font-size: 32px !important;
   }
 
   .stats-row-value {
-    font-size: 40px !important;
+    font-size: 36px !important;
+  }
+
+  .stats-row-label {
+    font-size: 20px !important;
   }
 }
 
