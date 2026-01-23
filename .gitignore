@@ -32,3 +32,6 @@ CRI/
 
 # Claude
 .claude/
+
+# Auto-commit script
+auto-commit.sh
