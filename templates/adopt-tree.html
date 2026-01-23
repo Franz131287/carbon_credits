@@ -445,27 +445,11 @@
   </div>
 </section>
 
-<!-- Hero Banner + About Section with Green Sidebar -->
-<section class="adopt-page-wrapper bg-cream">
+<!-- Hero Banner + About Section with Green Sidebar (single wrapper for continuous sidebar) -->
+<div class="adopt-hero-about-wrapper bg-cream">
   <div class="mx-[117px] relative">
-    <!-- Green sidebar - positioned alongside hero and stats -->
+    <!-- Green sidebar - continuous from hero through about -->
     <div class="adopt-green-sidebar"></div>
-
-    <!-- Hero Banner -->
-    <div class="hero-banner-wrapper">
-      <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
-        <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
-        <div class="hero-blob"></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- About Section with Stats -->
-<section class="adopt-about-section bg-cream py-8">
-  <div class="mx-[117px] relative">
-    <!-- Green sidebar continues here -->
-    <div class="adopt-green-sidebar-about"></div>
 
     <!-- Adopt Now CTA - positioned on green sidebar -->
     <div class="adopt-cta-column">
@@ -477,9 +461,19 @@
       </a>
     </div>
 
-    <div class="line-div mb-16"></div>
+    <!-- Hero Banner -->
+    <div class="hero-banner-wrapper pt-10">
+      <div class="w-full h-[320px] rounded-[10px] overflow-hidden relative hero-banner-container">
+        <img src="{{ url_for('static', filename='assets/Desktop - 4.svg') }}" alt="" class="w-full h-full object-cover">
+        <div class="hero-blob"></div>
+      </div>
+    </div>
 
-    <div class="about-section-grid">
+    <!-- Divider -->
+    <div class="line-div my-12" style="margin-right: calc(464px + 48px);"></div>
+
+    <!-- About Section with Stats -->
+    <div class="about-section-grid pb-16">
       <!-- Left: About Text -->
       <div class="about-text-column">
         <span class="text-2xl font-medium text-dark block mb-8">{{ t('adopt_tree.about_label') }}</span>
@@ -526,7 +520,7 @@
       </div>
     </div>
   </div>
-</section>
+</div>
 
 <!-- Community Section -->
 <section class="bg-cream py-16">
