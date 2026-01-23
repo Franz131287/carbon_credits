@@ -359,12 +359,13 @@
     width: 236px;
     height: 236px;
     object-fit: contain;
-    transition: width 0.5s ease, height 0.5s ease;
+    transition: width 0.5s ease 0.15s, height 0.5s ease 0.15s; /* Delay on shrink */
   }
 
   .sdg-column.active .sdg-icon-simple {
     width: 422px;
     height: 422px;
+    transition: width 0.5s ease, height 0.5s ease; /* No delay when active */
   }
 
   /* Hover effects for SDG columns */
@@ -388,6 +389,7 @@
   .sdg-column:hover .sdg-icon-simple {
     width: 422px;
     height: 422px;
+    transition: width 0.5s ease, height 0.5s ease; /* No delay on grow */
   }
 
   /* Reset active when hovering siblings */
