@@ -93,17 +93,19 @@
     flex-direction: column;
   }
 
-  /* Stats rows */
+  /* Stats rows - no border between them */
   .stats-row {
     margin-bottom: 24px;
-    padding-bottom: 24px;
-    border-bottom: 1px solid #28282A;
   }
 
   .stats-row:last-child {
     margin-bottom: 0;
-    padding-bottom: 0;
-    border-bottom: none;
+  }
+
+  /* Border under all stats */
+  .about-stats-column {
+    border-bottom: 1px solid #28282A;
+    padding-bottom: 24px;
   }
 
   .stats-row-label {
