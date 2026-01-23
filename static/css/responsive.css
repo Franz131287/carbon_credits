@@ -420,6 +420,7 @@
   .adopt-green-sidebar {
     right: 60px !important;
     width: 350px !important;
+    top: calc(64px + 280px) !important; /* Adjusted for smaller hero */
   }
 
   .hero-banner-wrapper {
@@ -433,7 +434,7 @@
   .adopt-cta-column {
     right: 60px !important;
     width: 350px !important;
-    top: calc(280px + 64px + 32px + 64px) !important;
+    top: calc(280px + 64px + 32px + 64px + 24px) !important;
   }
 
   .adopt-cta-link {
