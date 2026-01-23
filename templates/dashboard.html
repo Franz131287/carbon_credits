@@ -452,12 +452,11 @@
           <th>
             <div class="th-wrapper">
               <span class="th-content" data-filter="project-name">
-                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/search-icon-white.svg') }}" alt="Search" class="filter-icon" style="width: 18px; height: 18px;">
-                {{ t('dashboard.project_name') }}
+                <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/search-icon-white.svg') }}" alt="Search" class="filter-icon search-toggle" id="search-toggle">
+                <span class="th-content-center">{{ t('dashboard.project_name') }}</span>
                 <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon filter-toggle">
               </span>
               <div class="filter-dropdown" id="filter-project-name" style="min-width: 220px;">
-                <input type="text" class="filter-search" placeholder="Search...">
                 <label class="filter-option">
                   <input type="radio" name="sort-name" value="latest" class="filter-radio" checked>
                   <span>Latest</span>
