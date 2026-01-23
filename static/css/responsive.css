@@ -771,23 +771,6 @@
     margin-bottom: 24px !important;
   }
 
-  /* === TABLE FILTERS === */
-  .table-filters {
-    flex-wrap: wrap !important;
-  }
-
-  .filter-btn {
-    flex: 1 1 calc(50% - 5px) !important;
-    min-width: calc(50% - 5px) !important;
-    font-size: 16px !important;
-    height: 60px !important;
-    padding: 0 16px !important;
-  }
-
-  .filter-btn.filter-btn-search {
-    flex: 1 1 100% !important;
-  }
-
   /* === PAGINATION === */
   .pagination-container {
     flex-direction: column !important;
