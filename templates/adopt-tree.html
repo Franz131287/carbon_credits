@@ -45,40 +45,39 @@
     75% { background: #4AC599; }
   }
 
-  /* Page wrapper for green sidebar */
+  /* Page wrapper */
   .adopt-page-wrapper {
     position: relative;
-    padding-bottom: 64px;
+    padding-bottom: 0;
   }
 
-  /* Green sidebar - hero section */
+  /* Green sidebar - starts above hero and extends down */
   .adopt-green-sidebar {
     position: absolute;
     right: 0;
-    top: 0;
+    top: -40px; /* starts above hero */
     width: 464px;
     background-color: #31F995;
     border-radius: 10px 10px 0 0;
-    z-index: 1;
-    height: calc(100% + 64px); /* extend past section */
+    z-index: 0; /* behind hero */
+    height: calc(100% + 40px); /* compensate for negative top */
   }
 
-  /* Green sidebar - about section (continues from hero) */
+  /* Green sidebar - about section (continues from hero, ends after CTA) */
   .adopt-green-sidebar-about {
     position: absolute;
     right: 0;
     top: 0;
     width: 464px;
     background-color: #31F995;
-    z-index: 1;
-    bottom: 0;
+    z-index: 0;
+    height: 180px; /* only extends to cover "Adoptă acum" */
   }
 
-  /* Hero banner wrapper - leaves space for green sidebar */
+  /* Hero banner wrapper - full width, displayed above green sidebar */
   .hero-banner-wrapper {
     position: relative;
-    margin-right: calc(464px + 48px); /* sidebar width + gap */
-    z-index: 2;
+    z-index: 2; /* above green sidebar */
   }
 
   /* About Section Layout - text left, stats right */
