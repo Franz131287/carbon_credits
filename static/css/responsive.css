@@ -1977,10 +1977,6 @@
     display: none !important;
   }
 
-  .hero-banner-wrapper {
-    margin-right: 0 !important;
-  }
-
   .about-section-grid {
     flex-direction: column !important;
     gap: 32px !important;
@@ -1994,7 +1990,6 @@
   .about-stats-column {
     width: 100% !important;
     flex-direction: column !important;
-    margin-right: 0 !important;
   }
 
   .stats-left {
