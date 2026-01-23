@@ -194,6 +194,7 @@
   .order-table {
     width: 100%;
     border-collapse: collapse;
+    table-layout: fixed;
   }
 
   .order-table th {
@@ -203,15 +204,38 @@
     font-size: 20px;
     font-weight: 500;
     padding: 20px 24px;
-    text-align: left;
+    text-align: center;
   }
 
   .order-table th:first-child {
     border-radius: 10px 0 0 0;
+    text-align: left;
+  }
+
+  .order-table th:nth-child(2) {
+    text-align: left;
   }
 
   .order-table th:last-child {
     border-radius: 0 10px 0 0;
+  }
+
+  .order-table th .th-content {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .order-table th .filter-icon {
+    width: 20px;
+    height: 20px;
+    cursor: pointer;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+  }
+
+  .order-table th .filter-icon:hover {
+    opacity: 1;
   }
 
   .order-table td {
@@ -220,6 +244,14 @@
     color: #28282A;
     border-bottom: 1px solid rgba(40, 40, 42, 0.5);
     text-align: center;
+  }
+
+  .order-table td:first-child {
+    text-align: left;
+  }
+
+  .order-table td:nth-child(2) {
+    text-align: left;
   }
 
   .order-table tbody tr:last-child td {
