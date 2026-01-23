@@ -68,7 +68,7 @@
   }
 
   #attributes .flex.gap-16 > div[style*="width: 500px"] {
-    width: 320px !important;
+    width: 300px !important;
     flex-shrink: 0 !important;
   }
 
