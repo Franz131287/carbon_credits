@@ -64,55 +64,58 @@
 
   /* === INDEX PAGE - Platform Attributes === */
   #attributes .flex.gap-16 {
-    gap: 40px !important;
+    gap: 30px !important;
   }
 
   #attributes .flex.gap-16 > div[style*="width: 500px"] {
-    width: 380px !important;
+    width: 320px !important;
     flex-shrink: 0 !important;
   }
 
   .attribute-columns-container {
-    height: 600px !important;
+    height: 550px !important;
     gap: 0 !important;
+    overflow: hidden !important;
   }
 
   .attribute-column {
-    padding-right: 24px !important;
+    padding-right: 16px !important;
+    flex: 1 !important;
+    min-width: 0 !important;
   }
 
   .attribute-column .visual-block {
-    width: 180px !important;
-    height: 180px !important;
+    width: 160px !important;
+    height: 160px !important;
   }
 
   .attribute-column.active .visual-block,
   .attribute-column:hover .visual-block {
-    width: 280px !important;
-    height: 280px !important;
+    width: 240px !important;
+    height: 240px !important;
   }
 
   .attribute-columns-container:has(.attribute-column:hover) .attribute-column.active:not(:hover) .visual-block {
-    width: 180px !important;
-    height: 180px !important;
+    width: 160px !important;
+    height: 160px !important;
   }
 
   .visual-block-wrapper {
-    max-height: 400px !important;
-    padding-top: 24px !important;
+    max-height: 350px !important;
+    padding-top: 20px !important;
   }
 
   .attribute-number {
-    font-size: 20px !important;
+    font-size: 18px !important;
   }
 
   .attribute-title {
-    font-size: 20px !important;
+    font-size: 18px !important;
   }
 
   .attribute-text {
-    font-size: 16px !important;
-    max-width: 280px !important;
+    font-size: 14px !important;
+    max-width: 220px !important;
   }
 
   /* === INDEX PAGE - Who Can Benefit === */
