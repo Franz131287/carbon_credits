@@ -877,17 +877,32 @@
   }
 
   /* === HEADER - Mobile Layout === */
-  header > div > .mx-\[117px\] {
+  header > div > div {
     margin-left: 20px !important;
     margin-right: 20px !important;
     display: flex !important;
+    flex-direction: row !important;
     justify-content: space-between !important;
     align-items: center !important;
+    flex-wrap: nowrap !important;
+    padding: 12px 0 !important;
+    min-height: auto !important;
+  }
+
+  /* Logo container - stay inline */
+  header > div > div > .flex.items-center:first-child {
+    flex-shrink: 0 !important;
+  }
+
+  header > div > div > .flex.items-center:first-child img {
+    height: 28px !important;
+    width: auto !important;
   }
 
   /* === SHOW MOBILE MENU === */
   .mobile-menu-btn {
     display: flex !important;
+    flex-shrink: 0 !important;
   }
 
   header nav.hidden.md\:flex {
