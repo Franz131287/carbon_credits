@@ -73,61 +73,56 @@
     height: 320px;
   }
 
-  /* About Section Layout - text left, stats right */
+  /* About Section Layout - similar to portfolio */
   .about-section-grid {
-    display: flex;
-    gap: 64px;
+    display: grid;
+    grid-template-columns: 500px 1fr 464px;
+    gap: 48px;
     position: relative;
     z-index: 2;
+    align-items: start;
   }
 
   .about-text-column {
-    flex: 0 0 500px;
+    /* First column */
   }
 
+  /* Stats column - middle */
   .about-stats-column {
-    flex: 1;
     display: flex;
-    position: relative;
+    flex-direction: column;
   }
 
-  /* Stats left side (arbori, CO2, oxygen) */
-  .stats-left {
-    flex: 1;
-  }
-
-  /* Stats rows - no border between them */
+  /* Stats rows */
   .stats-row {
     margin-bottom: 24px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid #28282A;
   }
 
   .stats-row:last-child {
     margin-bottom: 0;
-  }
-
-  /* Border after all stats */
-  .stats-left {
-    border-bottom: 1px solid #28282A;
-    padding-bottom: 24px;
+    padding-bottom: 0;
+    border-bottom: none;
   }
 
   .stats-row-label {
     font-size: 24px;
-    font-weight: 500;
-    color: #000;
+    font-weight: 400;
+    color: #28282A;
     margin-bottom: 8px;
   }
 
   .stats-row-value {
-    font-size: 50px;
+    font-size: 40px;
     font-weight: 500;
-    font-family: 'Geist', sans-serif;
+    font-family: 'Jost', sans-serif;
     color: #28282A;
   }
 
   .stats-row-unit {
-    font-size: 24px;
-    font-family: 'Geist', sans-serif;
+    font-size: 20px;
+    font-family: 'Jost', sans-serif;
     color: #28282A;
     margin-left: 8px;
   }
@@ -138,16 +133,10 @@
     gap: 64px;
   }
 
-  /* Adopt Now CTA - positioned on green sidebar, aligned with stats */
+  /* Adopt Now CTA - third column, on green sidebar */
   .adopt-cta-column {
-    position: absolute;
-    right: 0;
-    /* pt-10 (40px) + hero (320px) + my-12 (48px) + some offset for alignment */
-    top: calc(40px + 320px + 48px + 40px);
-    width: 464px;
-    display: flex;
-    align-items: flex-start;
-    justify-content: center;
+    padding-left: 24px;
+    padding-top: 8px;
     z-index: 3;
   }
 
