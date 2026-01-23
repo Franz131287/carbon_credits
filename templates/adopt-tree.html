@@ -336,18 +336,34 @@
     height: 100%;
   }
 
+  .sdg-columns-container {
+    align-items: flex-end; /* Align all columns to bottom */
+  }
+
+  .sdg-column {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-end; /* Align content to bottom of column */
+  }
+
+  .sdg-column > .flex-1 {
+    display: flex;
+    flex-direction: column;
+  }
+
   .sdg-visual-wrapper {
     margin-top: auto;
     height: 522px; /* Fixed height to prevent layout shift */
     display: flex;
     align-items: flex-end;
+    justify-content: flex-start;
   }
 
   .sdg-icon-simple {
     width: 236px;
     height: 236px;
     object-fit: contain;
-    transition: all 0.5s ease;
+    transition: width 0.5s ease, height 0.5s ease;
   }
 
   .sdg-column.active .sdg-icon-simple {
@@ -355,7 +371,7 @@
     height: 522px;
   }
 
-  /* Hover effects for SDG columns */
+  /* Hover effects for SDG columns - only on direct hover, not during animation */
   .sdg-column:hover .sdg-number {
     color: var(--active-color, #41b2ac);
   }
