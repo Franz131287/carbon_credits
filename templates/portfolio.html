@@ -925,34 +925,10 @@
       <p class="text-sm text-dark/60 mb-2">{{ t('portfolio.explore_collection') }}</p>
       <h2 style="font-size: 32px;" class="font-medium font-geist text-dark mb-8">{{ t('portfolio.order_history') }}</h2>
 
-      <!-- Filter Headers -->
-      <div class="table-filters">
-        <div class="filter-btn">
-          <span>{{ t('portfolio.transaction_id') }}</span>
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-        </div>
-        <div class="filter-btn">
-          <span>{{ t('portfolio.carbon_credits_num') }}</span>
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-        </div>
-        <div class="filter-btn">
-          <span>{{ t('portfolio.order_total') }}</span>
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-        </div>
-        <div class="filter-btn">
-          <span>{{ t('dashboard.methodology') }}</span>
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-        </div>
-        <div class="filter-btn">
-          <span>{{ t('dashboard.status') }}</span>
-          <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/Group 2379.svg') }}" alt="Filter" class="filter-icon">
-        </div>
-      </div>
-
       <!-- Order Table -->
       <div class="table-wrapper">
       <table class="order-table">
-        <thead style="display: none;">
+        <thead>
           <tr>
             <th>{{ t('portfolio.transaction_id') }}</th>
             <th>{{ t('portfolio.carbon_credits_num') }}</th>
