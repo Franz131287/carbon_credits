@@ -620,6 +620,21 @@
 {% block extra_js %}
 <script>
 document.addEventListener('DOMContentLoaded', function() {
+  // Search toggle functionality
+  const searchToggle = document.getElementById('search-toggle');
+  const searchContainer = document.getElementById('table-search-container');
+  const searchInput = document.getElementById('table-search-input');
+
+  if (searchToggle && searchContainer) {
+    searchToggle.addEventListener('click', function(e) {
+      e.stopPropagation();
+      searchContainer.classList.toggle('active');
+      if (searchContainer.classList.contains('active')) {
+        searchInput.focus();
+      }
+    });
+  }
+
   // Filter toggle functionality
   const filterToggles = document.querySelectorAll('.filter-toggle');
 
