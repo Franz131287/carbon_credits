@@ -48,17 +48,28 @@
   /* Page wrapper for green sidebar */
   .adopt-page-wrapper {
     position: relative;
-    min-height: 100%;
+    padding-bottom: 64px;
   }
 
-  /* Green sidebar - starts at hero level and extends down */
+  /* Green sidebar - hero section */
   .adopt-green-sidebar {
     position: absolute;
-    right: 117px;
+    right: 0;
     top: 0;
     width: 464px;
     background-color: #31F995;
     border-radius: 10px 10px 0 0;
+    z-index: 1;
+    height: calc(100% + 64px); /* extend past section */
+  }
+
+  /* Green sidebar - about section (continues from hero) */
+  .adopt-green-sidebar-about {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 464px;
+    background-color: #31F995;
     z-index: 1;
     bottom: 0;
   }
