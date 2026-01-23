@@ -1052,7 +1052,9 @@
 
   /* === DASHBOARD === */
   h1[style*="width: 452px"],
-  p[style*="width: 521px"] {
+  p[style*="width: 521px"],
+  div[style*="width: 521px"],
+  div[style*="width: 452px"] {
     width: 100% !important;
   }
 
