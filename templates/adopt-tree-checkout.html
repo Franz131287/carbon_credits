@@ -965,15 +965,16 @@
       <div class="checkout-step">
         <div class="step-title">
           <span class="step-number">3.</span>
-          <span class="step-text">Proiect selectat</span>
+          <span class="step-text">Selectează proiectul</span>
         </div>
 
         <div class="step-content">
-          <div class="project-card">
+          <div class="project-card" id="project-card-trigger">
             <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="Forest Revitalization" class="project-card-image">
             <div class="project-card-info">
               <h3 class="project-card-title">Forest Revitalization</h3>
-              <p class="project-card-price">Cost per copac: <span>5€</span></p>
+              <p class="project-card-price">Cost per arbore: <span>5€</span></p>
+              <p class="project-card-selected-name" id="selected-project-name">Acțiune de plantare în Șura Mare, Sibiu</p>
             </div>
           </div>
         </div>
