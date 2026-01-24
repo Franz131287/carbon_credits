@@ -1291,5 +1291,70 @@
 
   // Initial price calculation (without discount)
   updatePrices();
+
+  // ============================================
+  // PROJECT SELECTION MODAL
+  // ============================================
+
+  const projectCardTrigger = document.getElementById('project-card-trigger');
+  const projectModal = document.getElementById('project-modal');
+  const confirmProjectBtn = document.getElementById('confirm-project-btn');
+  const selectedProjectNameDisplay = document.getElementById('selected-project-name');
+  const projectItems = document.querySelectorAll('.project-item');
+
+  // Current selected project
+  let currentSelectedProject = 'sura-mare';
+
+  // Open modal when clicking project card
+  if (projectCardTrigger) {
+    projectCardTrigger.addEventListener('click', () => {
+      projectModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    });
+  }
+
+  // Close modal when clicking outside
+  if (projectModal) {
+    projectModal.addEventListener('click', (e) => {
+      if (e.target === projectModal) {
+        projectModal.classList.remove('active');
+        document.body.style.overflow = '';
+      }
+    });
+  }
+
+  // Select project item
+  projectItems.forEach(item => {
+    item.addEventListener('click', () => {
+      // Remove selected from all items
+      projectItems.forEach(i => i.classList.remove('selected'));
+      // Add selected to clicked item
+      item.classList.add('selected');
+      currentSelectedProject = item.dataset.project;
+    });
+  });
+
+  // Confirm project selection
+  if (confirmProjectBtn) {
+    confirmProjectBtn.addEventListener('click', () => {
+      // Update the displayed project name
+      const selectedItem = document.querySelector('.project-item.selected');
+      if (selectedItem && selectedProjectNameDisplay) {
+        const projectTitle = selectedItem.querySelector('.project-item-title').textContent;
+        selectedProjectNameDisplay.textContent = projectTitle;
+      }
+      // Close modal
+      projectModal.classList.remove('active');
+      document.body.style.overflow = '';
+    });
+  }
+
+  // Close modal with Escape key
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && projectModal.classList.contains('active')) {
+      projectModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+  });
 </script>
 {% endblock %}
