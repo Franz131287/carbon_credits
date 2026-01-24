@@ -1140,9 +1140,8 @@ def adopt_tree():
 
 
 @app.route('/adopt-tree/checkout')
-@login_required
 def adopt_tree_checkout():
-    """Pagină checkout pentru adoptare copaci"""
+    """Pagină checkout pentru adoptare copaci - accesibilă fără login"""
     return render_template('adopt-tree-checkout.html')
 
 
