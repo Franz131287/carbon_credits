@@ -1009,12 +1009,23 @@
     <!-- Left Column: Account Data + Payment -->
     <div class="account-section">
       <h3 class="form-section-title">Date cont</h3>
+      {% if current_user.is_authenticated %}
       <div class="account-field">
         <div class="account-value">{{ current_user.name }}</div>
       </div>
       <div class="account-field">
         <div class="account-value">{{ current_user.email }}</div>
       </div>
+      {% else %}
+      <div class="account-field">
+        <label class="card-field-label">Nume complet</label>
+        <input type="text" class="card-field-input" name="guest_name" placeholder="Introdu numele tău">
+      </div>
+      <div class="account-field">
+        <label class="card-field-label">Email</label>
+        <input type="email" class="card-field-input" name="guest_email" placeholder="Introdu adresa de email">
+      </div>
+      {% endif %}
 
       <!-- Payment Method -->
       <h3 class="form-section-title" style="margin-top: 32px;">Metodă de plată</h3>
