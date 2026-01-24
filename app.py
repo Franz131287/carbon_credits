@@ -1182,7 +1182,8 @@ def adopt_tree():
 @app.route('/adopt-tree/checkout')
 def adopt_tree_checkout():
     """Pagină checkout pentru adoptare copaci - accesibilă fără login"""
-    return render_template('adopt-tree-checkout.html')
+    planting_projects = crm.get_planting_projects()
+    return render_template('adopt-tree-checkout.html', planting_projects=planting_projects)
 
 
 @app.route('/get-in-touch', methods=['GET', 'POST'])
