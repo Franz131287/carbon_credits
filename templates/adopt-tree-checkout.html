@@ -1121,6 +1121,50 @@
   <!-- Section Divider after payment section -->
   <hr class="section-divider">
 
+  <!-- Project Selection Modal -->
+  <div class="project-modal-overlay" id="project-modal">
+    <div class="project-modal">
+      <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="Forest Revitalization" class="project-modal-image">
+
+      <div class="project-modal-content">
+        <h3 class="project-modal-header">Selectează proiectul</h3>
+        <p class="project-modal-price">Cost per arbore: <span>5€</span></p>
+
+        <div class="project-list">
+          <div class="project-item selected" data-project="sura-mare">
+            <div class="project-item-info">
+              <h4 class="project-item-title">Acțiune de plantare în Șura Mare, Sibiu</h4>
+              <p class="project-item-date">12 octombrie 2025</p>
+            </div>
+            <div class="project-item-indicator"></div>
+          </div>
+
+          <div class="project-item" data-project="timisoara">
+            <div class="project-item-info">
+              <h4 class="project-item-title">Plantare comunitară în Timișoara</h4>
+              <p class="project-item-date">16 octombrie 2025</p>
+            </div>
+            <div class="project-item-indicator"></div>
+          </div>
+
+          <div class="project-item" data-project="cumpana">
+            <div class="project-item-info">
+              <h4 class="project-item-title">Acțiune de reîmpădurire a comunei Cumpăna, Constanța</h4>
+              <p class="project-item-date">25 aprilie 2026</p>
+            </div>
+            <div class="project-item-indicator"></div>
+          </div>
+        </div>
+      </div>
+
+      <button class="project-modal-btn" id="confirm-project-btn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M5 12h14M12 5l7 7-7 7"/>
+        </svg>
+      </button>
+    </div>
+  </div>
+
 </main>
 {% endblock %}
 
