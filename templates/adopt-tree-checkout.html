@@ -969,8 +969,8 @@
             <img src="{{ url_for('static', filename='assets/dashboard/carbon_credit_pages/hanna-lazar-Xj_M0rwNkjU-unsplash 1.png') }}" alt="Forest Revitalization" class="project-card-image">
             <div class="project-card-info">
               <h3 class="project-card-title">Forest Revitalization</h3>
-              <p class="project-card-price">Cost per arbore: <span>5€</span></p>
-              <p class="project-card-selected-name" id="selected-project-name">Acțiune de plantare în Șura Mare, Sibiu</p>
+              <p class="project-card-price">Cost per arbore: <span>{{ planting_projects[0].price_per_tree if planting_projects else 5 }}€</span></p>
+              <p class="project-card-selected-name" id="selected-project-name">{{ planting_projects[0].name if planting_projects else 'Selectează un proiect' }}</p>
             </div>
           </div>
         </div>
