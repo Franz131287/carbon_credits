@@ -102,44 +102,60 @@ class CRMService:
         }
 
     @staticmethod
-    def get_planting_projects():
+    def get_planting_projects(only_future=True):
         """
         Obține lista de proiecte de plantare pentru adopt-tree
         TODO: Integrare cu endpoint real când va fi disponibil
+
+        Args:
+            only_future: Dacă True, returnează doar proiectele cu date viitoare
         """
+        from datetime import datetime
+
         # Date demo până la integrarea completă
-        return [
+        all_projects = [
             {
                 'id': 'sura-mare',
                 'name': 'Acțiune de plantare în Șura Mare, Sibiu',
                 'date': '12 octombrie 2025',
+                'date_raw': datetime(2025, 10, 12),
                 'price_per_tree': 5
             },
             {
                 'id': 'timisoara',
                 'name': 'Plantare comunitară în Timișoara',
                 'date': '16 octombrie 2025',
+                'date_raw': datetime(2025, 10, 16),
                 'price_per_tree': 5
             },
             {
                 'id': 'cumpana',
                 'name': 'Acțiune de reîmpădurire a comunei Cumpăna, Constanța',
                 'date': '25 aprilie 2026',
+                'date_raw': datetime(2026, 4, 25),
                 'price_per_tree': 5
             },
             {
                 'id': 'brasov',
                 'name': 'Reîmpădurire zona periurbană Brașov',
                 'date': '8 mai 2026',
+                'date_raw': datetime(2026, 5, 8),
                 'price_per_tree': 5
             },
             {
                 'id': 'cluj',
                 'name': 'Plantare în pădurea comunitară Cluj-Napoca',
                 'date': '15 mai 2026',
+                'date_raw': datetime(2026, 5, 15),
                 'price_per_tree': 5
             }
         ]
+
+        if only_future:
+            today = datetime.now()
+            return [p for p in all_projects if p['date_raw'] > today]
+
+        return all_projects
 
     @staticmethod
     def get_portfolio(user_id):
