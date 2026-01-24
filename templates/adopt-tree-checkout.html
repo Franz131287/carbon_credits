@@ -1138,29 +1138,15 @@
         <p class="project-modal-price">Cost per arbore: <span>5€</span></p>
 
         <div class="project-list">
-          <div class="project-item selected" data-project="sura-mare">
+          {% for project in planting_projects %}
+          <div class="project-item{% if loop.first %} selected{% endif %}" data-project="{{ project.id }}">
             <div class="project-item-info">
-              <h4 class="project-item-title">Acțiune de plantare în Șura Mare, Sibiu</h4>
-              <p class="project-item-date">12 octombrie 2025</p>
+              <h4 class="project-item-title">{{ project.name }}</h4>
+              <p class="project-item-date">{{ project.date }}</p>
             </div>
             <div class="project-item-indicator"></div>
           </div>
-
-          <div class="project-item" data-project="timisoara">
-            <div class="project-item-info">
-              <h4 class="project-item-title">Plantare comunitară în Timișoara</h4>
-              <p class="project-item-date">16 octombrie 2025</p>
-            </div>
-            <div class="project-item-indicator"></div>
-          </div>
-
-          <div class="project-item" data-project="cumpana">
-            <div class="project-item-info">
-              <h4 class="project-item-title">Acțiune de reîmpădurire a comunei Cumpăna, Constanța</h4>
-              <p class="project-item-date">25 aprilie 2026</p>
-            </div>
-            <div class="project-item-indicator"></div>
-          </div>
+          {% endfor %}
         </div>
       </div>
 
