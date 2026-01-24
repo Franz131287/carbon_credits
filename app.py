@@ -102,6 +102,46 @@ class CRMService:
         }
 
     @staticmethod
+    def get_planting_projects():
+        """
+        Obține lista de proiecte de plantare pentru adopt-tree
+        TODO: Integrare cu endpoint real când va fi disponibil
+        """
+        # Date demo până la integrarea completă
+        return [
+            {
+                'id': 'sura-mare',
+                'name': 'Acțiune de plantare în Șura Mare, Sibiu',
+                'date': '12 octombrie 2025',
+                'price_per_tree': 5
+            },
+            {
+                'id': 'timisoara',
+                'name': 'Plantare comunitară în Timișoara',
+                'date': '16 octombrie 2025',
+                'price_per_tree': 5
+            },
+            {
+                'id': 'cumpana',
+                'name': 'Acțiune de reîmpădurire a comunei Cumpăna, Constanța',
+                'date': '25 aprilie 2026',
+                'price_per_tree': 5
+            },
+            {
+                'id': 'brasov',
+                'name': 'Reîmpădurire zona periurbană Brașov',
+                'date': '8 mai 2026',
+                'price_per_tree': 5
+            },
+            {
+                'id': 'cluj',
+                'name': 'Plantare în pădurea comunitară Cluj-Napoca',
+                'date': '15 mai 2026',
+                'price_per_tree': 5
+            }
+        ]
+
+    @staticmethod
     def get_portfolio(user_id):
         """Obține portofoliul utilizatorului"""
         # Încearcă să obțină date reale din CRM
