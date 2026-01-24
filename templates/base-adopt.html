@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}Adoptă un Copac{% endblock %} - Creștem România Împreună</title>
+
+  <link href="{{ url_for('static', filename='css/output.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/common.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='css/responsive.css') }}" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Jost:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  {% block extra_css %}{% endblock %}
+
+  <style>
+    /* Simplified header for adopt pages */
+    .adopt-header {
+      width: 100%;
+      background-color: #FFFDF4;
+    }
+
+    .adopt-header-inner {
+      margin: 0 117px;
+      padding: 20px 0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 52px;
+    }
+
+    .adopt-header-logo img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .adopt-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .adopt-header-btn {
+      font-family: 'Geist', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      text-transform: uppercase;
+      padding: 12px 24px;
+      border-radius: 100px;
+      transition: all 0.2s ease;
+      text-decoration: none;
+    }
+
+    .adopt-header-btn-outline {
+      color: #28282A;
+      border: 1px solid #28282A;
+      background: transparent;
+    }
+
+    .adopt-header-btn-outline:hover {
+      background: #28282A;
+      color: white;
+    }
+
+    .adopt-header-btn-primary {
+      color: white;
+      background: #4D9EFD;
+      border: 1px solid #4D9EFD;
+    }
+
+    .adopt-header-btn-primary:hover {
+      background: #3d8ee6;
+    }
+
+    /* Language selector */
+    .adopt-language-selector {
+      position: relative;
+    }
+
+    .adopt-language-selector img {
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+    }
+
+    /* Mobile responsive */
+    @media (max-width: 1024px) {
+      .adopt-header-inner {
+        margin: 0 40px;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .adopt-header-inner {
+        margin: 0 20px;
+      }
+
+      .adopt-header-btn {
+        font-size: 12px;
+        padding: 10px 16px;
+      }
+
+      .adopt-header-logo img {
+        height: 32px;
+      }
+    }
+
+    @media (max-width: 479px) {
+      .adopt-header-inner {
+        margin: 0 16px;
+        flex-wrap: wrap;
+        gap: 12px;
+      }
+
+      .adopt-header-actions {
+        gap: 8px;
+      }
+
+      .adopt-header-btn {
+        font-size: 11px;
+        padding: 8px 12px;
+      }
+    }
+  </style>
+</head>
+<body class="bg-cream" data-lang="{{ lang }}">
+
+  <!-- Simplified Header for Adopt Pages -->
+  <header class="adopt-header">
+    <div class="adopt-header-inner">
+      <!-- Logo -->
+      <div class="adopt-header-logo">
+        <a href="{{ url_for('index') }}">
+          <img src="{{ url_for('static', filename='assets/plants/logo.png') }}" alt="Logo">
+        </a>
+      </div>
+
+      <!-- Auth Buttons & Language -->
+      <div class="adopt-header-actions">
+        {% if current_user.is_authenticated %}
+          <a href="{{ url_for('logout') }}" class="adopt-header-btn adopt-header-btn-outline">{{ t('nav.logout') }}</a>
+        {% else %}
+          <a href="{{ url_for('login') }}" class="adopt-header-btn adopt-header-btn-outline">Conectează-te</a>
+          <a href="{{ url_for('login') }}#register" class="adopt-header-btn adopt-header-btn-primary">Creează un cont</a>
+        {% endif %}
+
+        <div class="adopt-language-selector language-selector notranslate" translate="no">
+          <img src="{{ url_for('static', filename='assets/1431_880.svg') }}" alt="Language" id="language-toggle">
+          <div class="language-dropdown" id="language-dropdown">
+            <button class="language-option" data-lang="en">
+              <span>English</span>
+            </button>
+            <button class="language-option" data-lang="ro">
+              <span>Română</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="line-div"></div>
+  </header>
+
+  {% block content %}{% endblock %}
+
+  {% include 'partials/footer.html' %}
+
+  <script src="{{ url_for('static', filename='js/common.js') }}"></script>
+
+  {% block extra_js %}{% endblock %}
+</body>
+</html>
