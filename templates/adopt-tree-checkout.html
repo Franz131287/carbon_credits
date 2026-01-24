@@ -1135,7 +1135,7 @@
 
       <div class="project-modal-content">
         <h3 class="project-modal-header">Selectează proiectul</h3>
-        <p class="project-modal-price">Cost per arbore: <span>5€</span></p>
+        <p class="project-modal-price">Cost per arbore: <span>{{ planting_projects[0].price_per_tree if planting_projects else 5 }}€</span></p>
 
         <div class="project-list">
           {% for project in planting_projects %}
