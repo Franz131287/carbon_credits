@@ -1,0 +1,170 @@
+
+function make_cities(val){
+    string="";
+
+    $.ajax({
+        url: "libs/ajax/ajax.php?make_cities="+val,
+        type: 'POST',
+        data: string,
+        success:function(data){
+            $('select[name="localitate"]').html(data);
+        }
+    });
+}
+
+function openModal(id)
+{
+    //inscriere
+    $('#inscriere').modal('show');
+    $('#santiere option[value="' + id + '"]').prop('selected', true);
+}
+
+function showHarta()
+{
+    document.getElementById('fixedMapCont').style = "";
+   
+}
+
+function arbori()
+{
+    //inscriere
+    $('#utilizator').modal('show');
+     google.maps.event.trigger(map, "resize");
+        map.setCenter(48.222742, 16.342201);
+   
+}
+
+function sendForm(el){
+
+
+//    var form = $('#formLocation');
+    //var actionUrl = form.attr('action');
+    el.preventDefault();
+    $.ajax({
+        type: "POST",
+        crossDomain: true,
+        url: 'https://crm.cri.org.ro/api/add.php',
+        data: el.serialize(), // serializes the form's elements.
+        success: function(data)
+        {
+          alert(data); // show response from the php script.
+      }
+  });
+}
+
+function AddMagazin()
+{
+    alert('ok');
+}
+
+function openModalImage(el)
+{
+    //alert('ok');
+    //el = this;
+        $('#imagem').modal('show');
+    //alert($(el).attr("data-src"));
+    $("#pop_img").attr("src", $(el).attr("data-src"));
+}
+$(document).ready(function() {
+  $("#inscriere_voluntar").click(function(e) {
+    e.preventDefault();
+  var $form = $('#voluntar_add')[0];
+    if ($form.checkValidity()) {
+    console.log('valid');
+  
+  } 
+  
+  else {
+    console.log('not valid');
+    alert('Toate campurile sunt obligatorii');
+    return false;
+  }
+   $.ajax({
+      type: "POST",
+      url: "https://crm.cri.org.ro/api/add.php",
+      data: $('#voluntar_add').serialize(),
+      success: function(result) {
+        alert('Te-ai inscris cu succces');
+    },
+    error: function(result) {
+        alert('error');
+    }
+});
+});
+
+  $("#magazin").click(function(e) {
+    e.preventDefault();
+   var boxes = $('input[name=checkbox]:checked');
+   if(!boxes.length){
+    alert('Date obligatorii necompletate');
+    return false;
+   }
+    $.ajax({
+      type: "POST",
+      url: "libs/ajax/ajax.php",
+      data: $('#magazin_online').serialize(),
+      success: function(result) {
+        alert('Te-ai inscris cu succces');
+    },
+    error: function(result) {
+        alert('error');
+    }
+});
+});
+
+    $("#pachete_btn").click(function(e) {
+    e.preventDefault();
+   // alert('ok');
+   var boxes = $('input[name=checkbox]:checked');
+   if(!boxes.length){
+    alert('Date obligatorii necompletate');
+    return false;
+   }
+    $.ajax({
+      type: "POST",
+      url: "libs/ajax/ajax.php",
+      data: $('#pachete_frm').serialize(),
+      success: function(result) {
+        alert('Te-ai inscris cu succces');
+    },
+    error: function(result) {
+        alert('error');
+    }
+});
+});
+
+        $("#50_send").click(function(e) {
+    e.preventDefault();
+    var boxes = $('input[name=checkbox]:checked');
+   // if(boxes.length < 3){
+   //  alert('Date obligatorii necompletate');
+   //  return false;
+   // }
+    $.ajax({
+      type: "POST",
+      url: "libs/ajax/ajax.php",
+      data: $('#50_arbori').serialize(),
+      success: function(result) {
+        alert('Te-ai inscris cu succces');
+    },
+    error: function(result) {
+        alert('error');
+    }
+});
+});
+
+             $("#modalImage").click(function(e) {
+    e.preventDefault();
+    $('#imagem').modal('show');
+    
+});
+});
+function formcheck(formID) {
+  var fields = $('.ss-item-required').find('select, textarea, input').serializeArray();
+
+  $.each(fields, function (i, field) {
+    if (!field.value) alert(field.name + ' is required');
+  });
+  console.log(fields);
+}
+
